@@ -4335,3 +4335,430 @@ body.page-deutschland .city-modal-img img {
   display: block;
   filter: sepia(0.3) contrast(1.1); /* Легкий эффект старой фотографии */
 }
+
+/* ==========================================================================
+   PAGE 7: ITALIA (italia.html)
+   ========================================================================== */
+body.page-italia {
+  --g: #286747;
+  --r: #c43b3b;
+  --paper: #f2e7d5;
+  --cream: #fff8eb;
+  --ink: #25231f;
+  --gold: #c99d4a;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, serif;
+}
+
+body.page-italia header {
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 13px 4%;
+  z-index: 5;
+  border-bottom: 5px solid var(--r);
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  font: 0.8rem Arial, sans-serif;
+}
+
+body.page-italia nav {
+  display: flex;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+
+body.page-italia nav a {
+  color: var(--cream);
+  text-decoration: none;
+  opacity: 0.85;
+}
+
+body.page-italia nav a:hover,
+body.page-italia nav a.active {
+  color: var(--gold);
+  opacity: 1;
+}
+
+body.page-italia main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 24px;
+}
+
+body.page-italia .hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  min-height: 400px;
+}
+
+body.page-italia .kicker {
+  font: 700 0.75rem Arial, sans-serif;
+  letter-spacing: 0.17em;
+  color: var(--g);
+}
+
+body.page-italia h1 {
+  font-size: clamp(4rem, 9vw, 8rem);
+  line-height: 0.85;
+  margin: 18px 0;
+}
+
+body.page-italia h1 span {
+  color: var(--r);
+}
+
+body.page-italia h1 small {
+  display: block;
+  font: 700 0.2em Arial, sans-serif;
+  letter-spacing: 0.2em;
+  margin-top: 20px;
+}
+
+body.page-italia .hero p {
+  line-height: 1.7;
+}
+
+body.page-italia .art {
+  background: var(--cream);
+  padding: 25px;
+  border: 1px solid #c7b69b;
+  box-shadow: 9px 9px #d3c2a6;
+  transform: rotate(-1deg);
+}
+
+body.page-italia .flag {
+  height: 10px;
+  background: linear-gradient(90deg, var(--g) 33%, white 33% 66%, var(--r) 66%);
+}
+
+body.page-italia .ticket {
+  display: inline-block;
+  border: 2px dashed var(--r);
+  color: var(--r);
+  padding: 12px;
+  font: 700 0.8rem Arial, sans-serif;
+  letter-spacing: 0.1em;
+}
+
+body.page-italia .section {
+  margin: 55px 0;
+}
+
+body.page-italia .head {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: end;
+  border-bottom: 2px solid;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+
+body.page-italia h2 {
+  font-size: 2.3rem;
+  margin: 0;
+}
+
+body.page-italia .head p {
+  font: 0.85rem Arial, sans-serif;
+  max-width: 360px;
+  color: #666;
+}
+
+body.page-italia .cities {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+body.page-italia .city {
+  cursor: pointer;
+  background: var(--cream);
+  border: 1px solid #c4b49b;
+  padding: 16px;
+  min-height: 210px;
+  transition: 0.2s;
+  position: relative;
+}
+
+body.page-italia .city:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px #d3c2a6;
+}
+
+body.page-italia .city.visited {
+  border: 2px solid var(--gold);
+}
+
+body.page-italia .city h3 {
+  font-size: 1.7rem;
+  margin: 9px 0;
+}
+
+body.page-italia .city p {
+  font: 0.9rem/1.55 Arial, sans-serif;
+  color: #5b574f;
+}
+
+body.page-italia .city .tag {
+  font: 700 0.7rem Arial, sans-serif;
+  color: var(--r);
+  letter-spacing: 0.12em;
+}
+
+body.page-italia .city .emoji {
+  font-size: 1.8rem;
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+}
+
+body.page-italia .city .click {
+  font: 700 0.7rem Arial, sans-serif;
+  color: var(--g);
+  position: absolute;
+  bottom: 12px;
+}
+
+body.page-italia .map {
+  background: #263b2e;
+  color: #fff3dc;
+  padding: 22px;
+  border-left: 8px solid var(--r);
+}
+
+body.page-italia .route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+body.page-italia .station {
+  border: 1px solid #839183;
+  background: #30483a;
+  padding: 11px;
+  text-align: center;
+}
+
+body.page-italia .station b {
+  font: 700 0.8rem Arial, sans-serif;
+  display: block;
+}
+
+body.page-italia .station small {
+  color: #e4c277;
+}
+
+body.page-italia .arrow {
+  color: #d1a34d;
+}
+
+body.page-italia .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+body.page-italia .card {
+  background: var(--cream);
+  border: 1px dashed #ad9c80;
+  padding: 20px;
+}
+
+body.page-italia .progress {
+  height: 9px;
+  background: #d8cbb6;
+  border-radius: 8px;
+  margin: 13px 0;
+  overflow: hidden;
+}
+
+body.page-italia .progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--g);
+  transition: 0.3s;
+}
+
+body.page-italia .check {
+  display: block;
+  margin: 10px 0;
+  font: 0.9rem Arial, sans-serif;
+}
+
+body.page-italia .check input {
+  accent-color: var(--g);
+}
+
+body.page-italia .unlock {
+  display: none;
+  line-height: 1.7;
+  border-top: 1px dashed #aaa;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+body.page-italia .unlock.show {
+  display: block;
+}
+
+body.page-italia .game {
+  background: #e5d5bb;
+  padding: 22px;
+  border: 1px solid #b8a78b;
+}
+
+body.page-italia .buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+body.page-italia .btn {
+  border: 1px solid var(--ink);
+  background: var(--cream);
+  padding: 10px 13px;
+  cursor: pointer;
+  font: 700 0.82rem Arial, sans-serif;
+}
+
+body.page-italia .btn:hover {
+  background: var(--ink);
+  color: white;
+}
+
+body.page-italia .post {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  background: var(--cream);
+  padding: 22px;
+  border: 1px solid #c4b49b;
+}
+
+body.page-italia .letter {
+  min-height: 140px;
+  line-height: 1.8;
+}
+
+body.page-italia .stamp {
+  display: inline-block;
+  border: 3px double var(--g);
+  color: var(--g);
+  padding: 12px;
+  font: 700 0.75rem Arial, sans-serif;
+  transform: rotate(-5deg);
+}
+
+body.page-italia .secret {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+body.page-italia .secret p {
+  font: 0.9rem Arial, sans-serif;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+body.page-italia .secret button {
+  background: var(--gold);
+  border: 0;
+  padding: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+body.page-italia .secrettext {
+  display: none;
+  background: var(--cream);
+  padding: 18px;
+  line-height: 1.7;
+  border: 1px dashed #999;
+  margin-top: 10px;
+}
+
+body.page-italia .secrettext.show {
+  display: block;
+}
+
+body.page-italia footer {
+  text-align: center;
+  border-top: 1px solid #bba98b;
+  padding: 25px;
+  font: 0.8rem Arial, sans-serif;
+  letter-spacing: 0.1em;
+  color: #6d655a;
+}
+
+body.page-italia .modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0008;
+  z-index: 20;
+  place-items: center;
+  padding: 18px;
+}
+
+body.page-italia .modal.open {
+  display: grid;
+}
+
+body.page-italia .box {
+  max-width: 550px;
+  width: 100%;
+  background: var(--cream);
+  padding: 25px;
+  border: 4px double var(--g);
+  position: relative;
+}
+
+body.page-italia .box h3 {
+  font-size: 2rem;
+  margin: 0 0 10px;
+}
+
+body.page-italia .box p {
+  line-height: 1.7;
+}
+
+body.page-italia .close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@media (max-width: 800px) {
+  body.page-italia .hero { grid-template-columns: 1fr; }
+  body.page-italia .cities { grid-template-columns: 1fr 1fr; }
+  body.page-italia .two, body.page-italia .post { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 500px) {
+  body.page-italia main { padding: 15px; }
+  body.page-italia .cities { grid-template-columns: 1fr 1fr; }
+  body.page-italia .head { flex-direction: column; align-items: start; }
+}
