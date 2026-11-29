@@ -4311,3 +4311,27 @@ body.page-deutschland .heart-stamp.stamped {
   opacity: 0.9;
   transform: scale(1) rotate(-10deg);
 }
+
+/* Картинка в модальном окне города */
+body.page-deutschland .city-modal-img {
+  width: 100%;
+  background: #f8f0df;
+  border: 1px dashed #b8aa91;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 5px;
+  /* Убираем фиксированную высоту, чтобы картинка задавала её сама */
+}
+
+body.page-deutschland .city-modal-img img {
+  width: 100%;
+  height: auto;
+  max-height: 350px;
+  object-fit: contain;
+  display: block;
+  filter: sepia(0.3) contrast(1.1); /* Легкий эффект старой фотографии */
+}
