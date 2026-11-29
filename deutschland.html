@@ -198,12 +198,18 @@
 
   <footer>GUTE REISE · PASST AUF EINANDER AUF · <span style="color:var(--red)">DraWol & flupiy</span></footer>
 
-  <!-- Модальное окно -->
+    <!-- Модальное окно -->
   <div class="modal" id="modal">
     <div class="modalbox">
       <button class="close" onclick="closeModal()">×</button>
       <div class="kicker" id="modalKicker">REISEZIEL</div>
       <h3 id="modalTitle"></h3>
+      
+      <!-- НОВЫЙ КОНТЕЙНЕР ДЛЯ КАРТИНКИ -->
+      <div id="modalImageContainer" class="city-modal-img">
+        <img id="modalImage" src="" alt="" style="display: none;">
+      </div>
+
       <p id="modalText"></p>
       <p class="tiny" id="modalExtra"></p>
       <button class="action" id="stampBtn" onclick="collectStamp()">Поставить штамп в паспорт</button>
