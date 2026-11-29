@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25231f">
+  <title>ITALIA — Dolce viaggio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-italia">
+
+  <header>
+    <b>VIAGGIO·ITALIA</b>
+    <nav>
+      <a href="index.html">MAIN</a>
+      <a href="war-thunder.html">WAR THUNDER</a>
+      <a href="voyager.html">VOYAGER</a>
+      <a href="decepticon_archive.html">TRANSFORMERS</a>
+      <a href="deutschland.html">DEUTSCHLAND</a>
+      <a href="italia.html" class="active">ITALIA</a>
+      <a href="us.html">US</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="kicker">Un viaggio per due · маршрут для двоих</div>
+        <h1>ITAL<span>IA</span><small>ДНЕВНИК МАЛЕНЬКОГО ПУТЕШЕСТВИЯ</small></h1>
+        <p>Италия — красивые улицы, старые города, вкусная еда и неспешные вечера. Здесь маршрут можно менять, останавливаться на мороженое и иногда забывать, куда вообще собирались.</p>
+        <div class="flag"></div>
+        <p style="font:700 .8rem Arial;letter-spacing:.1em">VIAGGIATORI: DraWol & flupiy · POSTI: VICINI</p>
+      </div>
+      <div class="art">
+        <div class="ticket">BIGLIETTO · PER DUE</div>
+        <h2>Dolce viaggio.</h2>
+        <p>«Сладкое путешествие». Городские заметки, маленькие задания, вкусный интерактив и личные секреты. Билет действителен для двух пассажиров — места рядом.</p>
+        <div class="flag"></div>
+      </div>
+    </section>
+
+    <section class="section" id="cities">
+      <div class="head">
+        <h2>Le città</h2>
+        <p>Нажми на город, чтобы открыть заметку, задание и сувенирный штамп.</p>
+      </div>
+      <div class="cities">
+        <div class="city" data-city="Roma"><div class="tag">01 · LA CITTÀ ETERNA</div><h3>Roma</h3><p>Древние улицы, фонтаны, площади и история за каждым углом.</p><span class="emoji">🏛️</span><span class="click">ESPLORA →</span></div>
+        <div class="city" data-city="Venezia"><div class="tag">02 · SULL'ACQUA</div><h3>Venezia</h3><p>Каналы, мостики, лодки и маршрут без спешки.</p><span class="emoji">🚣</span><span class="click">ESPLORA →</span></div>
+        <div class="city" data-city="Firenze"><div class="tag">03 · ARTE</div><h3>Firenze</h3><p>Искусство, архитектура и улочки, на которых хочется задержаться.</p><span class="emoji">🎨</span><span class="click">ESPLORA →</span></div>
+        <div class="city" data-city="Napoli"><div class="tag">04 · SAPORI</div><h3>Napoli</h3><p>Южный темперамент, море, яркие улицы и пицца.</p><span class="emoji">🍕</span><span class="click">ESPLORA →</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head">
+        <h2>Il percorso</h2>
+        <p>Схема путешествия — и ни одного обязательного расписания.</p>
+      </div>
+      <div class="map">
+        <div class="kicker" style="color:#e5c477">ITINERARIO · TAPPA PER TAPPA</div>
+        <div class="route">
+          <div class="station"><b>ROMA</b><small>Storia</small></div>
+          <span class="arrow">━━▶</span>
+          <div class="station"><b>VENEZIA</b><small>Canali</small></div>
+          <span class="arrow">━━▶</span>
+          <div class="station"><b>FIRENZE</b><small>Arte</small></div>
+          <span class="arrow">━━▶</span>
+          <div class="station"><b>NAPOLI</b><small>Pizza</small></div>
+        </div>
+        <p style="font:.8rem Arial;color:#d2c8b7">Se il viaggio è bello, non serve correre. Если путешествие хорошее, торопиться незачем.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head">
+        <h2>Souvenir per due</h2>
+        <p>Собери четыре маленьких сувенира и открой секретную запись.</p>
+      </div>
+      <div class="two">
+        <div class="card">
+          <div class="kicker">Collezione privata</div>
+          <h3>Маленькие достижения</h3>
+          <div class="progress"><i id="meter"></i></div>
+          <div id="count" style="font:.8rem Arial">0 / 4</div>
+          <label class="check"><input type="checkbox" class="souvenir"> Сфотографировать красивый вид</label>
+          <label class="check"><input type="checkbox" class="souvenir"> Найти место, где хочется задержаться</label>
+          <label class="check"><input type="checkbox" class="souvenir"> Разделить что-нибудь вкусное</label>
+          <label class="check"><input type="checkbox" class="souvenir"> Сохранить смешной момент</label>
+          <div class="unlock" id="unlock">Коллекция собрана! Секретный сувенир: воспоминание, которое у вас общее. И желательно, чтобы к нему прилагался перекус.</div>
+        </div>
+        <div class="card">
+          <div class="kicker">Due persone · una squadra</div>
+          <h3>Места рядом</h3>
+          <p style="line-height:1.7">В каждом билете особая пометка: <b>DraWol + flupiy — seduti vicini</b> (сидят рядом). Если один остановился у витрины, другой может подождать. Если заблудились — это новый пункт маршрута. Если нашли вкусняшки — маршрут продлевается.</p>
+          <div class="stamp">POSTI VICINI<br>PER DUE ✦</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head">
+        <h2>La pizza perfetta</h2>
+        <p>Собери условную пиццу для путешественников — шуточная мини-игра.</p>
+      </div>
+      <div class="game">
+        <div class="kicker">Mini gioco · chef di coppia</div>
+        <h3>Что добавим?</h3>
+        <div class="buttons">
+          <button class="btn" onclick="add('🍅 Соус')">🍅 Соус</button>
+          <button class="btn" onclick="add('🧀 Сыр')">🧀 Сыр</button>
+          <button class="btn" onclick="add('🍄 Грибы')">🍄 Грибы</button>
+          <button class="btn" onclick="add('🍍 Ананас — спорно!')">🍍 Ананас</button>
+          <button class="btn" onclick="add('🌶️ Перец')">🌶️ Перец</button>
+          <button class="btn" onclick="add('🫒 Оливки')">🫒 Оливки</button>
+          <button class="btn" onclick="resetPizza()">Сначала ↺</button>
+        </div>
+        <div id="pizzaResult" style="font-size:1.1rem;line-height:1.5">Пока пусто — выберите ингредиенты.</div>
+        <div id="pizzaFeedback" style="color:var(--g);min-height:25px;font:.9rem Arial"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="head">
+        <h2>Cartolina</h2>
+        <p>Открытка из Италии. Нажми, чтобы прочитать.</p>
+      </div>
+      <div class="post">
+        <div>
+          <div class="kicker">Una cartolina per voi</div>
+          <h3>Ciao, viaggiatori!</h3>
+          <div class="letter" id="letter">Открытка пока не отправлена.</div>
+          <button class="btn" onclick="openLetter()">Открыть открытку</button>
+        </div>
+        <div>
+          <b style="font: .8rem Arial;letter-spacing:.1em">A: DraWol & flupiy</b>
+          <hr style="border:0;border-top:1px dashed #aaa;margin:20px 0">
+          <p style="font:.9rem/1.7 Arial">Saluti dall'Italia! Пусть у вас будет много дорог, смешных историй и остановок, которые не хочется заканчивать.</p>
+          <div class="stamp">POSTA<br>PER DUE</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="secret">
+        <div>
+          <div class="kicker" style="color:var(--gold)">Messaggio nascosto</div>
+          <h2>Секретная остановка</h2>
+          <p>Есть ещё одна остановка, которой нет на карте. Включи сигнал.</p>
+        </div>
+        <button onclick="toggleSecret()">Открыть секрет</button>
+      </div>
+      <div class="secrettext" id="secret">Секрет найден! На вашем маршруте уже отмечены <b>Mars ♡ Titan</b> — две разные точки, но одна история. Если путешествие утомило, можно устроить привал, укутаться в плед и поделиться чипсами. <br><i>Il posto migliore è accanto alla tua persona.</i> Самое лучшее место — рядом со своим человеком.</div>
+    </section>
+  </main>
+
+  <footer>BUON VIAGGIO · UN GELATO, DUE CUCCHIAINI · DraWol & flupiy</footer>
+
+  <!-- Модальное окно -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <button class="close" onclick="closeModal()">×</button>
+      <div class="kicker">TAPPA</div>
+      <h3 id="mt"></h3>
+      <p id="md"></p>
+      <p id="task" style="font:.85rem Arial;color:#686257"></p>
+      <button class="btn" onclick="markCity()">Добавить сувенирную отметку</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
