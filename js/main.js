@@ -875,6 +875,17 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById("modalText").textContent = c.text;
         document.getElementById("modalExtra").textContent = c.extra;
         document.getElementById("stampBtn").textContent = visited.has(activeCity) ? "Штамп уже в паспорте ✓" : "Поставить штамп в паспорт";
+
+        // Работа с картинкой
+        const imgEl = document.getElementById("modalImage");
+        if (c.image) {
+          imgEl.src = c.image;
+          imgEl.style.display = "block";
+        } else {
+          imgEl.src = "";
+          imgEl.style.display = "none";
+        }
+        
         document.getElementById("modal").classList.add("open");
       });
     });
