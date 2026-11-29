@@ -927,20 +927,26 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
     
     let qi = 0;
+    let correctAnswersCount = 0; // Счетчик правильных ответов
+
     window.renderQ = function() {
       let q = questions[qi];
       document.getElementById("qtitle").textContent = q.q;
       let box = document.getElementById("answers");
       box.innerHTML = "";
+      
       q.a.forEach((a, i) => {
         let b = document.createElement("button");
         b.textContent = a;
         b.onclick = () => {
+          // Блокируем кнопки после ответа
           box.querySelectorAll("button").forEach(x => x.disabled = true);
           let f = document.getElementById("feedback");
+          
           if (i === q.correct) {
             b.classList.add("correct");
             f.textContent = "Richtig! Верно. " + q.hint;
+            correctAnswersCount++; // Увеличиваем счетчик за правильный ответ
           } else {
             b.classList.add("wrong");
             box.children[q.correct].classList.add("correct");
@@ -953,8 +959,27 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     window.nextQuestion = function() {
-      qi = (qi + 1) % questions.length;
-      window.renderQ();
+      // Если все вопросы пройдены
+      if (qi >= questions.length - 1) {
+        // Проверяем, на все ли вопросы ответили верно
+        if (correctAnswersCount === questions.length) {
+          document.getElementById("quizReward").style.display = "block";
+          // Прокручиваем к награде
+          document.getElementById("quizReward").scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          // Если были ошибки, предлагаем попробовать снова
+          qi = 0; // Сбрасываем на первый вопрос
+          correctAnswersCount = 0; // Сбрасываем счетчик
+          document.getElementById("quizReward").style.display = "none"; // Скрываем награду
+          window.renderQ();
+          document.getElementById("feedback").textContent = "Попробуй еще раз, чтобы открыть секретный документ!";
+          return;
+        }
+      } else {
+        // Иначе переходим к следующему вопросу
+        qi++;
+        window.renderQ();
+      }
     };
 
     if (document.getElementById("qtitle")) {
