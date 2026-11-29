@@ -1012,6 +1012,83 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
   } // КОНЕЦ БЛОКА PAGE-DEUTSCHLAND
+
+    /* ========================================================================
+     7. ITALIA PAGE (italia.html)
+     ======================================================================== */
+  if (body.classList.contains('page-italia')) {
+    const info = {
+      Roma: ["Рим — древние сооружения, фонтаны, площади и прогулки, где можно свернуть с запланированного маршрута.", "Вы бы начали с долгой прогулки или сначала нашли кафе?"],
+      Venezia: ["Венеция — каналы, мостики и необычные маршруты. Даже дорога к следующему месту становится приключением.", "Что больше хочется: лодка или исследование улочек пешком?"],
+      Firenze: ["Флоренция — искусство, архитектура и красивые виды. Хорошо подходит для неспешного дня.", "Придумайте сувенир, который привезли бы домой и поставили на полку."],
+      Napoli: ["Неаполь — яркий южный город с морем, атмосферными улицами и знаменитой пиццей.", "Выберите две начинки, которые оба одобрили бы. Если не совпало — две пиццы!"]
+    };
+
+    let activeCity = null;
+
+    // Открытие модального окна города
+    document.querySelectorAll(".city").forEach(el => {
+      el.onclick = () => {
+        activeCity = el.dataset.city;
+        document.getElementById("mt").textContent = activeCity;
+        document.getElementById("md").textContent = info[activeCity][0];
+        document.getElementById("task").textContent = "Мини-задание: " + info[activeCity][1];
+        document.getElementById("modal").classList.add("open");
+      };
+    });
+
+    window.closeModal = function() {
+      document.getElementById("modal").classList.remove("open");
+    };
+
+    window.markCity = function() {
+      if (activeCity) {
+        let el = document.querySelector(`[data-city="${activeCity}"]`);
+        if (el) {
+          el.classList.add("visited");
+          const clickLabel = el.querySelector(".click");
+          if (clickLabel) clickLabel.textContent = "SOUVENIR ✓";
+        }
+      }
+      window.closeModal();
+    };
+
+    // Чекбоксы сувениров
+    document.querySelectorAll(".souvenir").forEach(c => {
+      c.onchange = () => {
+        let n = [...document.querySelectorAll(".souvenir")].filter(x => x.checked).length;
+        document.getElementById("meter").style.width = n / 4 * 100 + "%";
+        document.getElementById("count").textContent = n + " / 4";
+        if (n === 4) {
+          document.getElementById("unlock").classList.add("show");
+        }
+      };
+    });
+
+    // Мини-игра с пиццей
+    let pizza = [];
+    window.add = function(x) {
+      pizza.push(x);
+      document.getElementById("pizzaResult").textContent = "Ваш выбор: " + pizza.join(" · ");
+      document.getElementById("pizzaFeedback").textContent = pizza.length >= 4 ? "Шефы одобряют! Рецепт уникален — почти секретный." : "Добавлено! Можно выбрать ещё.";
+    };
+
+    window.resetPizza = function() {
+      pizza = [];
+      document.getElementById("pizzaResult").textContent = "Пока пусто — выберите ингредиенты.";
+      document.getElementById("pizzaFeedback").textContent = "";
+    };
+
+    // Открытка
+    window.openLetter = function() {
+      document.getElementById("letter").innerHTML = "Дорогие путешественники!<br><br>Пусть у вас будет много дорог, на которых можно смеяться над глупостями, выбирать случайные повороты, делить вкусняшки и делать фотографии, которые потом будут пересматривать с улыбкой. И пусть в каждом маршруте всегда найдётся место рядом друг с другом.<br><br><b>Un abbraccio per due. ❤️</b><br><small>Обнимаю вас двоих.</small>";
+    };
+
+    // Секрет
+    window.toggleSecret = function() {
+      document.getElementById("secret").classList.toggle("show");
+    };
+  } // КОНЕЦ БЛОКА PAGE-ITALIA
   
 }); // <-- ЗАКРЫВАЮЩАЯ СКОБКА ДЛЯ DOMContentLoaded
 
