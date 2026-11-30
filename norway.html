@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b14">
+  <title>NORGE · ПОД СИЯНИЕМ — ГЛАВА 08 / 10</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Стили NORGE встроены в css/style.css (PAGE 8) -->
+</head>
+<body class="page-norway">
+
+  <!-- СЕВЕРНОЕ НЕБО -->
+  <div class="nk-aurora" aria-hidden="true">
+    <span class="nk-ribbon nk-ribbon--one"></span>
+    <span class="nk-ribbon nk-ribbon--two"></span>
+    <span class="nk-ribbon nk-ribbon--three"></span>
+  </div>
+
+  <header class="nk-header">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">✦</div>
+      <div>
+        <div class="brand-name">НАША ВСЕЛЕННАЯ</div>
+        <div class="brand-sub">ЛИЧНАЯ КОСМИЧЕСКАЯ ПРОГРАММА</div>
+      </div>
+    </a>
+
+    <div class="nk-header-right">
+      <span class="nk-chapter">ГЛАВА 08 / 10</span>
+      <!-- Компактное оглавление вместо верхнего меню -->
+      <details class="nk-index">
+        <summary>ОГЛАВЛЕНИЕ МАРШРУТА</summary>
+        <div class="nk-index-menu">
+          <a href="index.html">01 · БАЗА</a>
+          <a href="war-thunder.html">02 · БОЙ</a>
+          <a href="voyager.html">03 · КОСМОС</a>
+          <a href="decepticons.html">04 · АРХИВ</a>
+          <a href="documents.html">05 · ДОКУМЕНТЫ</a>
+          <a href="deutschland.html">06 · DEUTSCHLAND</a>
+          <a href="italia.html">07 · ITALIA</a>
+          <span class="nk-index-current">08 · NORGE</span>
+          <a href="atlas.html">09 · АТЛАС ПУТЕШЕСТВИЙ</a>
+          <a href="us.html">10 · НАША ВСЕЛЕННАЯ</a>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="nk-hero">
+      <div class="nk-hero-copy">
+        <div class="nk-eyebrow">СИГНАЛ ПРИНЯТ · СЕВЕРНЫЙ СЕКТОР · 69°N</div>
+        <h1>NORGE<span>ПОД СИЯНИЕМ</span></h1>
+        <p class="nk-lead">
+          Север, где небо умеет светиться. Три остановки, один билет на двоих и маленькое обещание:
+          если дорога станет слишком длинной — устроим привал под полярным сиянием.
+        </p>
+        <div class="nk-ticket">
+          <div class="nk-ticket-top">BILLETT · FOR TO</div>
+          <div class="nk-ticket-main">DraWol <span>↔</span> flupiy</div>
+          <div class="nk-ticket-bottom">SETER VED SIDEN · МЕСТА РЯДОМ · 01 БИЛЕТ НА ДВОИХ</div>
+        </div>
+      </div>
+
+      <div class="nk-sky" aria-label="Управление полярным небом">
+        <div class="nk-sky-title">ПУЛЬТ ПОЛЯРНОГО НЕБА</div>
+        <label class="nk-control">
+          <span>ЦВЕТ СИЯНИЯ</span>
+          <input type="range" id="nkHue" min="80" max="320" value="150">
+        </label>
+        <label class="nk-control">
+          <span>ЯРКОСТЬ</span>
+          <input type="range" id="nkGlow" min="20" max="100" value="70">
+        </label>
+        <button type="button" class="nk-btn nk-btn--ghost" id="nkFreeze">ЗАМОРОЗИТЬ НЕБО ❄</button>
+        <div class="nk-sky-hint">Потяни ползунки — небо ответит.</div>
+      </div>
+    </section>
+
+    <!-- СТАТУС -->
+    <section class="nk-status" aria-label="Состояние маршрута">
+      <div><small>ЭКИПАЖ</small><strong>2 НА БОРТУ</strong></div>
+      <div><small>КООРДИНАТЫ</small><strong>69°N · 18°E</strong></div>
+      <div><small>ПОГОДА</small><strong>ЯСНО · СИЯНИЕ</strong></div>
+      <div><small>ДО ФИНАЛА</small><strong>2 ГЛАВЫ</strong></div>
+    </section>
+
+    <!-- МАРШРУТ -->
+    <section class="nk-section" id="route">
+      <div class="nk-section-head">
+        <div>
+          <div class="nk-kicker">NORGE · ROUTE 03</div>
+          <h2>Три остановки на севере</h2>
+        </div>
+        <p>Не гоняем по расписанию. Каждая точка — маленькая история и свой полярный штамп.</p>
+      </div>
+
+      <div class="nk-stops">
+        <button type="button" class="nk-stop" data-stop="bergen">
+          <span class="nk-stop-num">01</span>
+          <span class="nk-stop-city">BERGEN</span>
+          <span class="nk-stop-sub">Порт, где начинается вода</span>
+          <span class="nk-stop-meta">Причал, ветер, корабли. Проверить, что билет выписан на двоих.</span>
+          <span class="nk-stop-stamp">ШТАМП ✦</span>
+        </button>
+        <button type="button" class="nk-stop" data-stop="geiranger">
+          <span class="nk-stop-num">02</span>
+          <span class="nk-stop-city">GEIRANGER</span>
+          <span class="nk-stop-sub">Фьорд, который хочется слушать</span>
+          <span class="nk-stop-meta">Скалы, водопады и тишина. Здесь маршрут можно просто остановить.</span>
+          <span class="nk-stop-stamp">ШТАМП ✦</span>
+        </button>
+        <button type="button" class="nk-stop" data-stop="tromso">
+          <span class="nk-stop-num">03</span>
+          <span class="nk-stop-city">TROMSØ</span>
+          <span class="nk-stop-sub">Небо, которое светится</span>
+          <span class="nk-stop-meta">Полярное сияние, тёплый плед и разговоры ни о чём.</span>
+          <span class="nk-stop-stamp">ШТАМП ✦</span>
+        </button>
+      </div>
+
+      <div class="nk-progress-wrap">
+        <div class="nk-progress"><div class="nk-progress-bar" id="nkProgress"></div></div>
+        <span id="nkProgressText">0 / 3 остановок отмечено</span>
+      </div>
+
+      <div class="nk-report" id="nkReport">Навигатор ждёт команды. Выбери остановку на карте.</div>
+
+      <div class="nk-secret" id="nkSecret" hidden>
+        <small>СЕКРЕТНАЯ ОТМЕТКА · ВНЕ МАРШРУТА</small>
+        <strong>Mars ♡ Titan</strong>
+        <p>
+          Две разные точки, одна история. Если путь показался слишком долгим — устраивай привал.
+          Главное, чтобы рядом был свой человек. Можно поделиться пледом, чипсами и наушниками…
+          и не спорить, кто занял больше места.
+        </p>
+      </div>
+    </section>
+
+    <!-- ТЁПЛЫЙ ПРОТОКОЛ -->
+    <section class="nk-section nk-cozy" id="cozy">
+      <div class="nk-section-head">
+        <div>
+          <div class="nk-kicker"> cozy protocol · 03</div>
+          <h2>Тёплый протокол</h2>
+        </div>
+        <p>Официальная часть путешествия. Без неё полярная ночь не считается пройденной.</p>
+      </div>
+
+      <div class="nk-cozy-items">
+        <button type="button" class="nk-cozy-item" data-item="blanket"><span>🧣</span> Плед</button>
+        <button type="button" class="nk-cozy-item" data-item="chips"><span>🍟</span> Чипсы</button>
+        <button type="button" class="nk-cozy-item" data-item="headphones"><span>🎧</span> Наушники</button>
+      </div>
+      <div class="nk-cozy-status" id="nkCozyStatus">Собрано 0 из 3 · привал ещё не объявлен.</div>
+    </section>
+
+    <!-- ОТКРЫТКА -->
+    <section class="nk-section nk-postcard-section">
+      <div class="nk-section-head">
+        <div>
+          <div class="nk-kicker">POST · NORGE</div>
+          <h2>Открытка из поездки</h2>
+        </div>
+        <p>Письмо, которое существует только в этом маршруте.</p>
+      </div>
+      <button type="button" class="nk-btn" id="nkPostcardOpen">ОТКРЫТЬ ОТКРЫТКУ ✦</button>
+    </section>
+
+    <!-- ОТСЫЛКА К СЛЕДУЮЩЕЙ СТРАНИЦЕ -->
+    <section class="nk-next">
+      <div class="nk-next-signal">СИГНАЛ ДАЛЬШЕ · ГЛАВА 09 / 10</div>
+      <h2>Все маршруты — в одном атласе</h2>
+      <p>
+        Германия, Италия, Норвегия. Штампы, открытки, скрытые записи и билеты «на двоих».
+        Следующая страница соберёт всё путешествие воедино.
+      </p>
+      <div class="nk-next-actions">
+        <a class="nk-btn nk-btn--ghost" href="italia.html">← НАЗАД · ИТАЛИЯ</a>
+        <!-- Пока atlas.html не создан, можно временно заменить href на us.html -->
+        <a class="nk-btn" href="atlas.html">К АТЛАСУ ПУТЕШЕСТВИЙ →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nk-footer">
+    <span>NORGE · ЛИЧНАЯ КОСМИЧЕСКАЯ ПРОГРАММА · ГЛАВА 08 / 10</span>
+    <span>КОНЕЦ ПЕРЕДАЧИ — ДО ВСТРЕЧИ В АТЛАСЕ</span>
+  </footer>
+
+  <!-- МОДАЛКА ОТКРЫТКИ -->
+  <div class="nk-modal" id="nkPostcardModal" role="dialog" aria-modal="true" aria-labelledby="nkPostcardTitle" hidden>
+    <div class="nk-modal-card">
+      <button type="button" class="nk-modal-close" id="nkPostcardClose" aria-label="Закрыть">×</button>
+      <div class="nk-modal-stamp">NORGE · POST · 2026</div>
+      <h2 id="nkPostcardTitle">Hei, reisende!</h2>
+      <p>
+        Привет из Норвегии. Здесь небо светится ночью, а дорога уже не кажется длинной,
+        когда рядом тот, с кем делишь наушники и последнюю чипсу.
+      </p>
+      <p>
+        Пусть впереди будет ещё много остановок — и обязательно хотя бы одна под полярным сиянием.
+        В билете по-прежнему написано: «места рядом».
+      </p>
+      <div class="nk-modal-sign">AN: DraWol &amp; flupiy · MED KJÆRLIGHET ♥</div>
+      <button type="button" class="nk-btn" id="nkPostcardBottom">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+
+  <!-- Логика NORGE встроена в js/main.js (блок 8) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
