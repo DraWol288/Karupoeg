@@ -1090,6 +1090,183 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   } // КОНЕЦ БЛОКА PAGE-ITALIA
   
+  /* ========================================================================
+     8. NORWAY PAGE (norway.html)
+     ======================================================================== */
+  if (body.classList.contains('page-norway')) {
+
+    /* --- общее хранилище штампов (читается Atlac/документами позже) --- */
+    const PASSPORT_KEY = 'karupoeg_passport';
+
+    function readPassport() {
+      try {
+        const raw = localStorage.getItem(PASSPORT_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function writePassport(data) {
+      try {
+        localStorage.setItem(PASSPORT_KEY, JSON.stringify(data));
+      } catch (e) {
+        /* приватный режим — просто работаем без сохранения */
+      }
+    }
+
+    const passport = readPassport();
+    passport.norway = passport.norway || { stops: [], cozy: [] };
+    if (!Array.isArray(passport.norway.stops)) passport.norway.stops = [];
+    if (!Array.isArray(passport.norway.cozy)) passport.norway.cozy = [];
+
+    /* --- 1. Пульт полярного неба --- */
+    const sky = document.querySelector('.nk-aurora');
+    const hue = document.getElementById('nkHue');
+    const glow = document.getElementById('nkGlow');
+    const freeze = document.getElementById('nkFreeze');
+
+    function paintSky() {
+      if (!sky) return;
+      sky.style.setProperty('--nk-hue', hue ? hue.value : 150);
+      sky.style.setProperty('--nk-glow', glow ? glow.value : 70);
+    }
+
+    if (hue) hue.addEventListener('input', paintSky);
+    if (glow) glow.addEventListener('input', paintSky);
+    paintSky();
+
+    if (freeze && sky) {
+      freeze.addEventListener('click', () => {
+        const frozen = sky.classList.toggle('is-frozen');
+        freeze.textContent = frozen ? 'РАЗМОРОЗИТЬ НЕБО ❄' : 'ЗАМОРОЗИТЬ НЕБО ❄';
+      });
+    }
+
+    /* --- 2. Три остановки --- */
+    const stops = {
+      bergen: {
+        title: 'BERGEN · ПРИЧАЛ',
+        text: 'Порт встретил ветром и солью. Билет проверен: два пассажира, места рядом. Маршрут официально начался.',
+        meta: 'СТАТУС: ШТАМП ПОЛУЧЕН'
+      },
+      geiranger: {
+        title: 'GEIRANGER · ФЬОРД',
+        text: 'Скалы, водопады и тишина. Здесь хочется выключить навигатор и просто смотреть воду вместо карты.',
+        meta: 'СТАТУС: ПРИВАЛ РАЗРЕШЁН'
+      },
+      tromso: {
+        title: 'TROMSØ · СИЯНИЕ',
+        text: 'Небо всё-таки загорелось. Остаётся только тёплый плед, чипсы и разговоры ни о чём.',
+        meta: 'СТАТУС: СВЕТИТСЯ'
+      }
+    };
+
+    const stopButtons = [...document.querySelectorAll('.nk-stop')];
+    const report = document.getElementById('nkReport');
+    const progress = document.getElementById('nkProgress');
+    const progressText = document.getElementById('nkProgressText');
+    const secret = document.getElementById('nkSecret');
+
+    function updateStops() {
+      const count = passport.norway.stops.length;
+
+      stopButtons.forEach(btn => {
+        btn.classList.toggle('is-visited', passport.norway.stops.includes(btn.dataset.stop));
+      });
+
+      if (progress) progress.style.width = (count / 3 * 100) + '%';
+      if (progressText) {
+        progressText.textContent = count + ' / 3 остановок отмечено' + (count === 3 ? ' · маршрут завершён!' : '');
+      }
+      if (secret && count === 3) secret.hidden = false;
+    }
+
+    stopButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.stop;
+        const data = stops[key];
+        if (!data) return;
+
+        if (!passport.norway.stops.includes(key)) passport.norway.stops.push(key);
+        writePassport(passport);
+
+        if (report) {
+          report.innerHTML = '<b>' + data.title + '</b><br>' + data.text + '<br><small>' + data.meta + '</small>';
+        }
+        updateStops();
+      });
+    });
+
+    updateStops();
+
+    /* --- 3. Тёплый протокол --- */
+    const cozyButtons = [...document.querySelectorAll('.nk-cozy-item')];
+    const cozyStatus = document.getElementById('nkCozyStatus');
+
+    function updateCozy() {
+      const count = passport.norway.cozy.length;
+      cozyButtons.forEach(btn => {
+        btn.classList.toggle('is-on', passport.norway.cozy.includes(btn.dataset.item));
+        btn.setAttribute('aria-pressed', String(passport.norway.cozy.includes(btn.dataset.item)));
+      });
+
+      if (!cozyStatus) return;
+      if (count === 3) {
+        cozyStatus.textContent = 'Протокол принят: плед, чипсы и наушники. Привал официально объявлен. Mars ♡ Titan — в маршруте.';
+      } else {
+        cozyStatus.textContent = 'Собрано ' + count + ' из 3 · привал ещё не объявлен.';
+      }
+    }
+
+    cozyButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.dataset.item;
+        const list = passport.norway.cozy;
+        const index = list.indexOf(item);
+        if (index >= 0) list.splice(index, 1);
+        else list.push(item);
+        writePassport(passport);
+        updateCozy();
+      });
+    });
+
+    updateCozy();
+
+    /* --- 4. Открытка --- */
+    const modal = document.getElementById('nkPostcardModal');
+    const openBtn = document.getElementById('nkPostcardOpen');
+    const closeBtn = document.getElementById('nkPostcardClose');
+    const closeBottom = document.getElementById('nkPostcardBottom');
+
+    function openModal() {
+      if (!modal) return;
+      modal.hidden = false;
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      if (!modal) return;
+      modal.hidden = true;
+      if (openBtn) openBtn.focus();
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (closeBottom) closeBottom.addEventListener('click', closeModal);
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
+    });
+  } // КОНЕЦ БЛОКА PAGE-NORWAY
+
 }); // <-- ЗАКРЫВАЮЩАЯ СКОБКА ДЛЯ DOMContentLoaded
 
 // Глобальные функции для inline-обработчиков
