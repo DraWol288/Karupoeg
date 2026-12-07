@@ -7943,3 +7943,38 @@ body.page-us .song-tools .song-jump { border-color: rgba(255, 95, 158, 0.5); col
   body.page-us .song-player input[type="range"] { grid-column: 1 / -1; }
 }
 
+/* ==========================================================================
+   PAGE 33: NEXT-HINT LAYOUT FIX
+   ========================================================================== */
+.chapter-next > a,
+.next-teaser > a,
+.next-teaser > .btn {
+  display: block;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.chapter-next .next-hint,
+.next-teaser .next-hint,
+.nk-next .next-hint,
+.finale .next-hint {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+  white-space: normal;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.chapter-next .next-hint-text,
+.next-teaser .next-hint-text,
+.nk-next .next-hint-text,
+.finale .next-hint-text { color: inherit; }
+
+@media (max-width: 800px) {
+  .chapter-next .next-hint,
+  .next-teaser .next-hint,
+  .nk-next .next-hint { width: 100%; }
+}
+
