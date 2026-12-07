@@ -7959,13 +7959,26 @@ body.page-us .song-tools .song-jump { border-color: rgba(255, 95, 158, 0.5); col
 .nk-next .next-hint,
 .finale .next-hint {
   display: flex;
-  width: fit-content;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
   max-width: 100%;
   margin-top: 16px;
-  white-space: normal;
+  padding: 6px 0 6px 12px;
+  border: 0;
+  border-left: 2px solid var(--hint-color, currentColor);
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
   line-height: 1.5;
-  opacity: 0.85;
+  opacity: 0.7;
+  white-space: normal;
 }
+.chapter-next .next-hint-icon,
+.next-teaser .next-hint-icon,
+.nk-next .next-hint-icon,
+.finale .next-hint-icon { font-size: 14px; line-height: 1.4; }
 
 .chapter-next .next-hint-text,
 .next-teaser .next-hint-text,
