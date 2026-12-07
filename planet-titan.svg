@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Титан">
+  <defs>
+    <radialGradient id="titanHaze" cx="34%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#fff0bf"/>
+      <stop offset="0.4" stop-color="#f0c368"/>
+      <stop offset="0.74" stop-color="#c98a32"/>
+      <stop offset="1" stop-color="#5a3510"/>
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="174" fill="url(#titanHaze)"/>
+  <g fill="#a86b22" opacity="0.3">
+    <ellipse cx="200" cy="118" rx="110" ry="26"/>
+    <ellipse cx="188" cy="228" rx="128" ry="34"/>
+    <ellipse cx="216" cy="300" rx="92" ry="20"/>
+  </g>
+  <ellipse cx="200" cy="54" rx="62" ry="20" fill="#fff6d2" opacity="0.7"/>
+  <circle cx="200" cy="200" r="174" fill="none" stroke="#ffdc8a" stroke-width="4" opacity="0.45"/>
+  <circle cx="200" cy="200" r="184" fill="none" stroke="#f3c56a" stroke-width="10" opacity="0.18"/>
+</svg>
