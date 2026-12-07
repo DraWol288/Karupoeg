@@ -7991,3 +7991,30 @@ body.page-us .song-tools .song-jump { border-color: rgba(255, 95, 158, 0.5); col
   .nk-next .next-hint { width: 100%; }
 }
 
+/* ==========================================================================
+   PAGE 34: CHAPTER-NEXT FRAME SPACING
+   ========================================================================== */
+.chapter-next {
+  padding: 46px 38px 42px !important;
+  overflow: visible !important;
+}
+
+.chapter-next > small {
+  display: block;
+  margin-bottom: 14px;
+  padding-top: 2px;
+}
+
+.chapter-next > h2 {
+  margin-top: 0;
+}
+
+.chapter-next .next-hint {
+  margin: 20px 0 4px !important;
+  padding-bottom: 8px !important;
+}
+
+@media (max-width: 800px) {
+  .chapter-next { padding: 34px 22px 32px !important; }
+}
+
