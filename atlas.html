@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3efe6">
+  <title>АТЛАС ПУТЕШЕСТВИЙ — ГЛАВА 09 / 10</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-atlas">
+
+  <!-- ВОЗВРАЩЕНИЕ: НОРВЕГИЯ → РОССИЯ -->
+  <div class="plane-transition" aria-hidden="true" data-from="norway" data-to="russia">
+    <div class="route-card">
+      <div class="route-card-head"><span>МАРШРУТ · ВОЗВРАЩЕНИЕ</span><span class="route-code">NO → RU</span></div>
+      <svg class="route-map" viewBox="0 0 600 260" role="img"></svg>
+      <div class="route-caption">Все маршруты пройдены · возвращение домой</div>
+    </div>
+  </div>
+
+  <header class="atlas-header">
+    <a class="brand" href="index.html">
+      <span class="atlas-brand-mark">✦</span>
+      <span>
+        <b>АТЛАС ПУТЕШЕСТВИЙ</b>
+        <small>СВОДКА ВСЕХ МАРШРУТОВ · 09 / 10</small>
+      </span>
+    </a>
+    <span class="chapter-badge">ГЛАВА 09 / 10</span>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="atlas-layer atlas-hero">
+      <div class="atlas-eyebrow">ВСЕ СЛЕДЫ · ОДНА ИСТОРИЯ</div>
+      <div class="flag-strip flag-all" aria-hidden="true"></div>
+      <h1>АТЛАС<small>НАШИХ ПУТЕШЕСТВИЙ</small></h1>
+      <p>
+        Три страны, четыре штампа и один билет, который так и остался на двоих.
+        Здесь собраны все следы маршрута — от первого документа до последней открытки.
+      </p>
+      <div class="atlas-ticket">
+        <span>ПАССАЖИРЫ: DraWol & flupiy</span>
+        <b>МАРШРУТ ЗАВЕРШЁН · ВОЗВРАЩЕНИЕ</b>
+      </div>
+    </section>
+
+    <!-- ШТАМПЫ -->
+    <section class="atlas-layer" id="stamps">
+      <div class="atlas-head">
+        <span>01 / ПАСПОРТ ПУТЕШЕСТВИЙ</span>
+        <h2>Страницы со штампами</h2>
+        <p>Нажми на штамп — на обороте найдётся короткая заметка о поездке.</p>
+      </div>
+      <div class="stamp-grid">
+        <button type="button" class="stamp-card" data-country="russia">
+          <span class="stamp-card-face">
+            <span class="round-stamp">RU<br><small>ВЫЛЕТ</small></span>
+            <b>РОССИЯ</b>
+            <small>точка отправления</small>
+          </span>
+          <span class="stamp-card-back">Дома началась эта история: паспорта, декларация и первая кнопка «отправляемся».</span>
+        </button>
+        <button type="button" class="stamp-card" data-country="germany">
+          <span class="stamp-card-face">
+            <span class="round-stamp">DE<br><small>ПРИБЫТИЕ</small></span>
+            <b>ГЕРМАНИЯ</b>
+            <small>первая остановка</small>
+          </span>
+          <span class="stamp-card-back">Порядок, станции, кофе и одна очень важная подпись в свидетельстве.</span>
+        </button>
+        <button type="button" class="stamp-card" data-country="italy">
+          <span class="stamp-card-face">
+            <span class="round-stamp">IT<br><small>ПРИБЫТИЕ</small></span>
+            <b>ИТАЛИЯ</b>
+            <small>вторая остановка</small>
+          </span>
+          <span class="stamp-card-back">Дороги с поворотами, джелато на двоих и пицца, которую мы собрали сами.</span>
+        </button>
+        <button type="button" class="stamp-card" data-country="norway">
+          <span class="stamp-card-face">
+            <span class="round-stamp">NO<br><small>ПРИБЫТИЕ</small></span>
+            <b>НОРВЕГИЯ</b>
+            <small>третья остановка</small>
+          </span>
+          <span class="stamp-card-back">Северный компас, полярная ночь и плед, который делится на двоих.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- АЛЬБОМ ПУТЕШЕСТВИЙ -->
+    <section class="atlas-layer" id="travel-album">
+      <div class="atlas-head">
+        <span>02 / ФОТОАЛЬБОМ ПУТЕШЕСТВИЙ</span>
+        <h2>Пять разворотов большого маршрута</h2>
+        <p>От сбора чемоданов дома до возвращения с новыми воспоминаниями. Перелистывай альбом.</p>
+      </div>
+
+      <div class="photo-album" id="travelAlbum">
+        <div class="album-controls">
+          <button type="button" class="album-nav" data-album-action="prev">←</button>
+          <span class="album-counter" data-album-counter>1 / 5</span>
+          <button type="button" class="album-nav" data-album-action="next">→</button>
+        </div>
+
+        <div class="album-spreads">
+          <!-- РАЗВОРОТ 1: ОТПРАВЛЕНИЕ -->
+          <article class="album-spread is-active" data-spread="0">
+            <div class="album-page album-page--split">
+              <div class="split-photo">
+                <span class="washi-tape washi-tape--one" aria-hidden="true"></span>
+                <img src="images/trip-departure.png" alt="В аэропорту с паспортами и чемоданами">
+              </div>
+              <div class="split-text">
+                <span class="album-date">Россия · Наш дом</span>
+                <h3>Откуда всё начинается</h3>
+                <p>Любое большое путешествие начинается с порога родного дома. Мы сидели на кухне, пили чай, смотрели на карту и понимали: впереди нас ждёт целая вселенная. Россия — это наша точка опоры, место, где нас всегда ждут, где тепло и уютно, даже если за окном метель.</p>
+              </div>
+            </div>
+            <div class="album-page album-page--split album-page--reverse">
+              <div class="split-text">
+                <p>Мы собирали чемоданы, проверяли билеты и смеялись над тем, как много вещей хотим взять с собой. Но самое главное мы уже взяли — друг друга и желание увидеть мир. С этого момента наш маршрут только начинался, и мы были готовы к любым приключениям.</p>
+                <div class="margin-note">Дом — это не место, а люди, с которыми хочется возвращаться. Но пока — вперёд, к новым горизонтам!</div>
+              </div>
+              <div class="split-photo">
+                <span class="paperclip" aria-hidden="true"></span>
+                <img src="images/russia-start.jpg" alt="Москва — точка отправления">
+                <div class="split-caption">Москва · точка отправления</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- РАЗВОРОТ 2: ГЕРМАНИЯ -->
+          <article class="album-spread" data-spread="1">
+            <div class="album-page album-page--split">
+              <div class="split-photo">
+                <span class="washi-tape washi-tape--two" aria-hidden="true"></span>
+                <img src="images/trip-germany.png" alt="Мы у Бранденбургских ворот">
+              </div>
+              <div class="split-text">
+                <span class="album-date">Берлин, Гамбург, Мюнхен, Кёльн</span>
+                <h3>Германия · Первая остановка</h3>
+                <p>Германия встретила нас своей аккуратностью и строгим шармом. Мы гуляли по Берлину, где история встречается с современным искусством, и понимали, что этот город умеет удивлять. В Гамбурге мы смотрели на корабли и слушали ветер, а в Мюнхене нашли уютное кафе, где попробовали настоящий баварский крендель.</p>
+              </div>
+            </div>
+            <div class="album-page album-page--split album-page--reverse">
+              <div class="split-text">
+                <p>Кёльнский собор поразил нас своими масштабами — мы стояли у его подножия и чувствовали себя маленькими в этом огромном мире. Но самое главное — мы были вместе. Мы смеялись, терялись на улочках и находили новые места, которые хотелось запомнить навсегда.</p>
+                <div class="margin-note">Германия научила нас, что порядок — это тоже своего рода искусство. И что даже в самом строгом графике всегда найдётся место для спонтанного приключения.</div>
+              </div>
+              <div class="split-photo">
+                <span class="paperclip paperclip--right" aria-hidden="true"></span>
+                <img src="images/berlin.jpg" alt="Город Берлин">
+                <div class="split-caption">Берлин · улочки и история</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- РАЗВОРОТ 3: ИТАЛИЯ -->
+          <article class="album-spread" data-spread="2">
+            <div class="album-page album-page--split">
+              <div class="split-photo">
+                <span class="washi-tape washi-tape--one" aria-hidden="true"></span>
+                <img src="images/trip-italy.png" alt="Мы в Италии у Колизея">
+              </div>
+              <div class="split-text">
+                <span class="album-date">Рим, Венеция, Флоренция, Неаполь</span>
+                <h3>Италия · Сладкая жизнь</h3>
+                <p>Если Германия — это порядок, то Италия — это чистая эмоция. Рим встретил нас древними руинами и фонтанами, Венеция — каналами и мостиками, где мы держались за руки, чтобы не потеряться. Во Флоренции мы любовались искусством, а в Неаполе попробовали самую вкусную пиццу в нашей жизни.</p>
+              </div>
+            </div>
+            <div class="album-page album-page--split album-page--reverse">
+              <div class="split-text">
+                <p>Италия — это страна, где хочется замедлиться. Мы пили кофе на площадях, ели мороженое прямо на ходу и просто наслаждались моментом. Здесь мы поняли, что счастье — это не пункт назначения, а сам путь. И этот путь мы прошли вместе.</p>
+                <div class="margin-note">Италия научила нас, что иногда нужно просто остановиться, чтобы почувствовать вкус жизни. И что два шарика мороженого — это всегда хорошая идея.</div>
+              </div>
+              <div class="split-photo">
+                <span class="paperclip" aria-hidden="true"></span>
+                <img src="images/roma.webp" alt="Колизей в Риме">
+                <div class="split-caption">Рим · древние камни и солнце</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- РАЗВОРОТ 4: НОРВЕГИЯ -->
+          <article class="album-spread" data-spread="3">
+            <div class="album-page album-page--split">
+              <div class="split-photo">
+                <span class="washi-tape washi-tape--two" aria-hidden="true"></span>
+                <img src="images/trip-norway.png" alt="Мы на севере у фьорда">
+              </div>
+              <div class="split-text">
+                <span class="album-date">Осло, Берген, фьорды</span>
+                <h3>Норвегия · Край фьордов</h3>
+                <p>Норвегия стала для нас глотком свежего воздуха. Мы гуляли по Осло, вдыхали холодный ветер с фьордов и смотрели на горы, которые казались декорациями к фильму. Здесь мы поняли, что природа может быть не только красивой, но и по-настоящему величественной.</p>
+              </div>
+            </div>
+            <div class="album-page album-page--split album-page--reverse">
+              <div class="split-text">
+                <p>Мы сидели на краю фьорда, укутавшись в куртки, и молчали. Но это было самое уютное молчание в нашей жизни. Мы смотрели на воду, на горы и на друг друга. И понимали, что ради таких моментов и стоит путешествовать.</p>
+                <div class="margin-note">Норвегия — это место, где слова не нужны. Здесь всё говорит само за себя: ветер, вода и тишина, в которой так хорошо слышно друг друга.</div>
+              </div>
+              <div class="split-photo">
+                <span class="paperclip paperclip--right" aria-hidden="true"></span>
+                <img src="images/tromso.jpg" alt="Северная природа Норвегии">
+                <div class="split-caption">Тромсё · тишина и величие</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- РАЗВОРОТ 5: ВОЗВРАЩЕНИЕ -->
+          <article class="album-spread" data-spread="4">
+            <div class="album-page album-page--split">
+              <div class="split-photo">
+                <span class="washi-tape washi-tape--one" aria-hidden="true"></span>
+                <img src="images/trip-return.png" alt="Мы дома с сувенирами">
+              </div>
+              <div class="split-text">
+                <span class="album-date">Снова дома · С новыми воспоминаниями</span>
+                <h3>Возвращение</h3>
+                <p>Мы вернулись домой уставшие, но счастливые. В чемоданах лежали сувениры, а в телефонах — сотни фотографий. Но самое главное богатство мы привезли в своих сердцах: воспоминания о том, как мы держались за руки в незнакомых городах, как смеялись над языковыми барьерами и как находили уют в любом месте, где были вместе.</p>
+              </div>
+            </div>
+            <div class="album-page album-page--split album-page--reverse">
+              <div class="split-text">
+                <p>Россия встретила нас привычным теплом. Мы сели на ту же кухню, налили чай и начали пересматривать фотографии. И в этот момент поняли: любое путешествие заканчивается, но наша история — только начинается. Впереди ещё столько дорог, и мы обязательно пройдём их вместе.</p>
+                <div class="margin-note">Путешествия меняют нас. Но самое главное они показывают, что где бы ты ни был, самое лучшее место — рядом с тем, кого любишь.</div>
+              </div>
+              <div class="split-photo">
+                <span class="paperclip" aria-hidden="true"></span>
+                <img src="images/russia-home.jpg" alt="Родной дом и знакомые окна">
+                <div class="split-caption">дом · знакомые окна</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- АЛЬБОМ БУДУЩЕГО -->
+    <section class="atlas-layer atlas-family" id="family">
+      <div class="atlas-head">
+        <span>03 / АЛЬБОМ БУДУЩЕГО</span>
+        <h2>Две маленькие звезды</h2>
+        <p>Выбери имена и фамилии. Отчества уже известны — они от Паши.</p>
+      </div>
+
+      <div class="family-grid">
+        <article class="family-card">
+          <img src="images/atlas-girl.png" alt="Наша будущая дочка">
+          <div class="family-fields">
+            <span>ДОЧКА</span>
+            <label>Имя
+              <input type="text" id="girlName" placeholder="Например, Алиса">
+            </label>
+            <label>Фамилия
+              <select id="girlSurname">
+                <option value="Махнева">Махнева</option>
+                <option value="Чуракова">Чуракова</option>
+                <option value="Махнева-Чуракова">Махнева-Чуракова</option>
+              </select>
+            </label>
+            <div class="family-patronymic">Отчество: <b>Павловна</b></div>
+          </div>
+        </article>
+
+        <article class="family-card">
+          <img src="images/atlas-boy.png" alt="Наш будущий сын">
+          <div class="family-fields">
+            <span>СЫН</span>
+            <label>Имя
+              <input type="text" id="boyName" placeholder="Например, Лев">
+            </label>
+            <label>Фамилия
+              <select id="boySurname">
+                <option value="Чураков">Чураков</option>
+                <option value="Махнев">Махнев</option>
+                <option value="Махнев-Чураков">Махнев-Чураков</option>
+              </select>
+            </label>
+            <div class="family-patronymic">Отчество: <b>Павлович</b></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="family-actions">
+        <button type="button" class="atlas-btn" id="confirmFamily">ПОДТВЕРДИТЬ ВЫБОР ✦</button>
+      </div>
+
+      <div class="family-result" id="familyResult" hidden></div>
+
+      <!-- ФОТОАЛЬБОМ БУДУЩИХ ДЕТЕЙ -->
+      <div class="photo-album" id="childrenAlbum" hidden>
+        <div class="atlas-head">
+          <span>04 / СЕМЕЙНЫЙ ФОТОАЛЬБОМ</span>
+          <h2>Три разворота нашей будущей жизни</h2>
+          <p>Перелистывай альбом: на каждом развороте — фото и запись от руки.</p>
+        </div>
+
+        <div class="album-controls">
+          <button type="button" class="album-nav" data-album-action="prev">←</button>
+          <span class="album-counter" data-album-counter>1 / 3</span>
+          <button type="button" class="album-nav" data-album-action="next">→</button>
+        </div>
+
+        <div class="album-spreads">
+          <!-- РАЗВОРОТ 1 -->
+          <article class="album-spread is-active" data-spread="0">
+            <div class="album-page album-page--photo">
+              <span class="washi-tape washi-tape--one" aria-hidden="true"></span>
+              <span class="paperclip" aria-hidden="true"></span>
+              <div class="album-photo"><img src="images/10-baby-daughter.png" alt="Мама с новорождённой дочкой"></div>
+              <div class="album-photo-caption">июль 2030 · наш первый разворот</div>
+              <span class="album-sticker album-sticker--star" aria-hidden="true">★</span>
+              <span class="album-sticker album-sticker--heart" aria-hidden="true">♥</span>
+            </div>
+            <div class="album-page album-page--text">
+              <span class="album-date">Июль 2030 года</span>
+              <h3>Наше первое солнце</h3>
+              <p>В тот день лето было особенно щедрым на тепло. Казалось, весь мир замер в ожидании, когда на свет появится наша маленькая девочка. Она родилась в самом конце июля — и мы сразу поняли, что она будет настоящей Львицей: упрямой, сильной и невероятно красивой.</p>
+              <p>Её первые дни были наполнены тишиной, нарушаемой только её тихим сопением. Мы смотрели на неё и не могли поверить, что это чудо теперь навсегда с нами. У неё были такие маленькие пальчики, которые крепко хватались за наш палец, и такие серьёзные глаза, будто она знала что-то, чего не знали мы.</p>
+              <p>Мы назвали её <span class="js-girl-name">Имя</span> — и с этого момента наша жизнь обрела новый смысл. Мы поняли, что теперь мы не просто пара, мы — родители. И это самое гордое звание в мире.</p>
+              <div class="margin-note">Она родилась в год, когда мы поняли: самое главное чудо — это не космос, а человек, которого ты держишь на руках.</div>
+            </div>
+          </article>
+
+          <!-- РАЗВОРОТ 2 -->
+          <article class="album-spread" data-spread="1">
+            <div class="album-page album-page--text">
+              <span class="album-date">Июль 2032 года</span>
+              <h3>Второе солнце</h3>
+              <p>Прошло ровно два года. Наша девочка уже вовсю топала ножками и изучала мир, а мы готовились к новой встрече. Судьба подарила нам удивительный подарок: наш сын родился в те же самые летние дни, что и его сестра. Теперь в нашей семье два Льва — и это не случайно.</p>
+              <p>Он появился на свет с громким криком, который словно говорил: «Я здесь, и я готов к приключениям!». С первых дней в нём чувствовался характер настоящего защитника. Он рос смышлёным, любознательным и очень тёплым мальчиком. В его глазах мы видели ту же силу, что и у его сестры, но с капелькой мальчишеской отваги.</p>
+              <p>Когда мы привезли его домой и положили рядом с сестрой, мы поняли: теперь наша вселенная стала ещё больше и ярче. Два маленьких солнца, два Льва, которые будут согревать нас своими улыбками. Мы назвали его <span class="js-boy-name">Имя</span>.</p>
+              <div class="margin-note">Сын — это наша защита, а дочка — наша нежность. Вместе они — наше всё.</div>
+            </div>
+            <div class="album-page album-page--photo">
+              <span class="washi-tape washi-tape--two" aria-hidden="true"></span>
+              <span class="paperclip paperclip--right" aria-hidden="true"></span>
+              <div class="album-photo"><img src="images/13-two-children.png" alt="Мама с дочкой и новорождённым сыном"></div>
+              <div class="album-photo-caption">июль 2032 · двое Львов ♥ ♥</div>
+              <span class="album-sticker album-sticker--star" aria-hidden="true">★</span>
+            </div>
+          </article>
+
+          <!-- РАЗВОРОТ 3 -->
+          <article class="album-spread" data-spread="2">
+            <div class="album-page album-page--photo">
+              <span class="washi-tape washi-tape--one" aria-hidden="true"></span>
+              <div class="album-collage">
+                <img src="images/11-daughter-on-sofa.png" alt="Дочка на диване">
+                <img src="images/12-walk-with-daughter.png" alt="Прогулка с дочкой">
+                <img src="images/14-family-playing.png" alt="Семья играет вместе">
+              </div>
+              <div class="album-photo-caption">наши будни · смех, игрушки, объятия</div>
+              <span class="album-sticker album-sticker--heart" aria-hidden="true">♥</span>
+              <span class="album-sticker album-sticker--lion-star" aria-hidden="true">★</span>
+            </div>
+            <div class="album-page album-page--text">
+              <span class="album-date">Будни и праздники</span>
+              <h3>Наша маленькая вселенная</h3>
+              <p>Теперь нас четверо, и каждый день не похож на предыдущий. Утро начинается с шума, смеха и споров за игрушки. Днём мы учимся, гуляем и придумываем новые игры. А вечером собираемся вместе, чтобы почитать книгу или просто поговорить.</p>
+              <p>Наши дети — это наше отражение. В них наши черты, наши привычки и наша любовь. Они учат нас быть терпеливее, заботливее и внимательнее. Они показывают нам, что счастье — это не что-то грандиозное, а маленькие моменты: первые шаги, первые слова, крепкие объятия и искренний смех.</p>
+              <p>Мы часто вспоминаем наше путешествие по вселенной, наши игры и проекты. И понимаем, что самое главное путешествие — это наша жизнь с ними. Мы хотим, чтобы они выросли счастливыми, добрыми и уверенными в себе. И мы сделаем всё, чтобы их маленькая вселенная была полна любви и тепла.</p>
+              <div class="margin-note">Главное в жизни — это не то, сколько ты путешествовал, а то, кого ты взял с собой в путь.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- СТИХ -->
+    <section class="atlas-layer poem-section is-gated" id="poem">
+      <div class="atlas-head">
+        <span>ЗИМНЯЯ ЗАПИСЬ · МЕЖДУ СТРАНИЦАМИ</span>
+        <h2>Стих на полях атласа</h2>
+        <p>Когда дороги пройдены, остаётся тишина, в которой слышно самое важное.</p>
+      </div>
+
+      <div class="poem-card">
+        <span class="poem-snow poem-snow--one" aria-hidden="true">✦</span>
+        <span class="poem-snow poem-snow--two" aria-hidden="true">❄</span>
+        <span class="poem-snow poem-snow--three" aria-hidden="true">✧</span>
+
+        <div class="poem-stamp">MARS · TITAN<br><small>2026</small></div>
+
+        <div class="poem-text">
+          <p>Зимняя пора пришла<br>Теперь готовиться опять<br>Чтобы дни и вечера<br>В темноте любовь искать</p>
+          <p>Уже в прохладе, не в жаре<br>Чувства всё ещё остались<br>Словно в летнем ветерке<br>Они всё не унимались</p>
+          <p>Всё горят как синий иней<br>Узорами раскрасят всех<br>Снежинки, уголки на льдине<br>И наконец появится успех</p>
+          <p>Приведёт к счастливой жизни<br>Радости и смеха долгих лет<br>Марс к Титану будет признан<br>Как союз родных планет</p>
+        </div>
+
+        <div class="poem-sign">— из нашей зимней главы ♥</div>
+      </div>
+    </section>
+
+    <section class="chapter-next is-gated">
+      <small>АТЛАС ЗАКРЫТ · ФИНАЛЬНАЯ ГЛАВА</small>
+      <h2>Точка назначения</h2>
+      <p>Все остановки собраны, штампы на месте, имена выбраны. Впереди — самая личная страница.</p>
+      <a href="us.html">К ФИНАЛУ →</a>
+    </section>
+  </main>
+
+  <footer class="atlas-footer">АТЛАС ПУТЕШЕСТВИЙ · ВСЕ МАРШРУТЫ СОБРАНЫ · 2026</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -9,22 +9,32 @@
 </head>
 <body class="page-deutschland">
 
+  <!-- ПЕРЕХОД: КАРТА МАРШРУТА И САМОЛЁТ -->
+  <div class="plane-transition" aria-hidden="true" data-from="russia" data-to="germany">
+    <div class="route-card">
+      <div class="route-card-head"><span>МАРШРУТ · ПЕРЕХОД</span><span class="route-code">RU → DE</span></div>
+      <svg class="route-map" viewBox="0 0 600 260" role="img"></svg>
+      <div class="route-caption">Вылет из России · посадка в Германии</div>
+    </div>
+  </div>
+
   <header>
     <div class="logo">REISE·PROTOKOLL <span style="color:var(--gold)">DE</span></div>
-    <nav>
-      <a href="index.html">MAIN</a>
-      <a href="war-thunder.html">WAR THUNDER</a>
-      <a href="voyager.html">VOYAGER</a>
-      <a href="decepticons.html">DECEPTICON</a>
-      <a href="deutschland.html" class="active">DEUTSCHLAND</a>
-      <a href="us.html">US</a>
-    </nav>
+    <span class="chapter-badge">ГЛАВА 06 / 10</span>
   </header>
 
   <main>
+    <div class="music-player">
+      <button type="button" class="music-toggle" data-music-toggle aria-label="Включить музыку">
+        <span class="music-icon">🔇</span> МУЗЫКА
+      </button>
+      <input type="range" class="music-volume" data-music-volume min="0" max="100" value="30" aria-label="Громкость">
+      <audio data-music src="audio/germany.mp3" loop preload="none"></audio>
+    </div>
     <section class="hero">
       <div>
         <div class="kicker">Sonderreise · zwei Reisende · ein kleines Geheimnis</div>
+        <div class="flag-strip flag-de" aria-hidden="true"></div>
         <h1>DEUTSCH<br>LAND<small>ПУТЕВОЙ ЖУРНАЛ / 2026–∞</small></h1>
         <p>Маршрут по Германии. Четыре города, несколько неожиданных остановок и один билет, который почему-то выписан на двоих. Не обязательно знать немецкий идеально — достаточно любопытства и желания не потеряться вместе.</p>
         <div class="route-line"></div>
@@ -82,7 +92,7 @@
     <section class="section">
       <div class="section-head">
         <h2>Streckenkarte</h2>
-        <p>Схема маршрута. Каждый пункт можно открыть отдельно.</p>
+        <p>Расписание составлено по немецкому порядку: четыре станции, чёткие интервалы и билет, который не теряется.</p>
       </div>
       <div class="map-panel">
         <div class="kicker" style="color:var(--gold)">DEUTSCHE BAHN · REISEPLAN</div>
@@ -95,7 +105,7 @@
           <span class="arrow">━━▶</span>
           <div class="stop"><b>KÖLN</b><small>Rhein</small></div>
         </div>
-        <p style="font:.8rem Arial;color:#c9c2b5">Hinweis: Zug verpasst? Kein Problem. Auf dieser Reise gibt es keine Eile.</p>
+        <p style="font:.8rem Arial;color:#c9c2b5">Hinweis: Verspätung einkalkuliert. Wir fahren trotzdem zusammen — und mit Gepäck.</p>
       </div>
     </section>
 
@@ -158,33 +168,44 @@
         <h2>Post aus Deutschland</h2>
         <p>Открыть открытку из поездки.</p>
       </div>
-            <div class="postcard">
+            <div class="postcard country-letter">
         <div>
           <div class="kicker">Grußkarte / открытка</div>
           <h3 style="font-size:2rem">Liebe Reisende,</h3>
-          <div class="letter" id="letter">Нажми кнопку, чтобы открыть письмо из нашего маленького путешествия.</div>
-          <button class="action" onclick="openLetter()">Открыть открытку</button>
+          <div class="letter" id="letter">
+            <div class="letter-stamp letter-stamp--de">DEUTSCHE POST<br>2026</div>
+            <div class="letter-native" lang="de">
+              Liebe DraWol, lieber flupiy!<br><br>
+              Auf dieser Reise gab es viele kleine Umwege, Kaffee, Karten und einmal sogar einen Zug, den wir fast verpasst hätten. Aber die schönsten Stationen waren immer die, an denen wir einfach nebeneinander saßen.<br><br>
+              Möge der nächste Abschnitt genauso leicht und fröhlich sein. Und ganz wichtig: Wenn der Weg zu lang wird, machen wir eine Pause — zusammen.<br><br>
+              <b>Für euch zwei. ❤️</b>
+            </div>
+            <div class="letter-translation" hidden>
+              Дорогие DraWol и flupiy!<br><br>
+              В этом путешествии было много маленьких объездов, кофе, карт и однажды поезд, который мы чуть не пропустили. Но самыми красивыми остановками всегда были те, где мы просто сидели рядом.<br><br>
+              Пусть следующий отрезок будет таким же лёгким и весёлым. И самое важное: если дорога покажется слишком длинной — устроим привал. Вместе.<br><br>
+              <b>Для вас двоих. ❤️</b>
+            </div>
+          </div>
+          <button class="action" onclick="toggleTranslation('de')">ПОКАЗАТЬ ПЕРЕВОД</button>
         </div>
-        
+
         <!-- Правая часть открытки -->
         <div style="position: relative; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="font:700 .8rem Arial;letter-spacing:.1em; margin-top:10px">AN: DraWol & flupiy</div>
             <hr style="border:0;border-top:1px dashed #999;margin:20px 0">
             <p style="font:.9rem/1.6 Arial">Viele Grüße aus Deutschland!<br><span style="color:var(--red)">И маленький привет из путешествия, которое существует в этом сайте.</span></p>
-            
-            <!-- Обычный почтовый штамп в правом верхнем углу -->
+
             <div class="postage-stamp">
               DEUTSCHE POST<br>2026
             </div>
           </div>
 
           <div style="text-align: center; margin-top: 20px;">
-            <!-- Кнопка -->
             <button class="action" style="font-size: 0.75rem; padding: 10px 15px; width: 100%;" onclick="stampHeart()">Поставить штамп</button>
           </div>
 
-          <!-- Контейнер для сердечка (занимает всё свободное место) -->
           <div id="heartStampContainer" class="heart-stamp-container">
             <div class="heart-stamp">
               <span>FÜR UNS<br>FÜR IMMER</span>
@@ -203,7 +224,14 @@
         </div>
         <button onclick="revealSecret()">Проверить сигнал</button>
       </div>
-      <div id="secretReveal" style="display:none;background:#f8f0df;padding:18px;border:1px dashed #777;margin-top:12px;line-height:1.7">Обнаружено сообщение: «Если поездка внезапно стала слишком длинной, можно устроить привал. Главное — чтобы рядом был свой человек. Можно поделиться наушниками, чипсами, пледом… и не спорить, кто занял больше места.»<br><small>Координаты: Mars ↔ Titan. Это не немецкий город, но почему-то тоже отмечен в вашем маршруте.</small></div>
+      <div id="secretReveal" style="display:none;background:#f8f0df;padding:18px;border:1px dashed #777;margin-top:12px;line-height:1.7">Обнаружено сообщение: «Если поездка внезапно стала слишком длинной, можно устроить привал. Главное — чтобы рядом был свой человек. Можно поделиться наушниками, чипсами, пледом… и не спорить, кто занял больше места.»<br><small>Это не немецкий город, но почему-то тоже отмечен в вашем маршруте.</small></div>
+    </section>
+
+    <section class="next-teaser next-teaser--de is-gated">
+      <div class="kicker" style="color:var(--red)">NÄCHSTE STATION · СЛЕДУЮЩИЙ МАРШРУТ</div>
+      <h2>Дальше — сладкий маршрут</h2>
+      <p><i>Il gelato aspetta.</i> Где-то впереди — мосты, мороженое и вечер, который не хочется заканчивать.</p>
+      <a class="action" href="italia.html">ДАЛЬШЕ →</a>
     </section>
 
   </main>

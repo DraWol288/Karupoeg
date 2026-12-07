@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eef1f5">
+  <title>ДОКУМЕНТЫ — ГЛАВА 05 / 10</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-documents">
+
+  <!-- НАЧАЛО: ТОЛЬКО ТОЧКА РОССИИ, БЕЗ ПЕРЕЛЁТА -->
+  <div class="plane-transition plane-transition--origin" aria-hidden="true" data-origin="russia">
+    <div class="route-card">
+      <div class="route-card-head"><span>ТОЧКА ОТПРАВЛЕНИЯ</span><span class="route-code">RU</span></div>
+      <svg class="route-map" viewBox="0 0 600 260" role="img"></svg>
+      <div class="route-caption">Россия · подготовка документов</div>
+    </div>
+  </div>
+
+  <header class="doc-header">
+    <a class="brand" href="index.html">
+      <span class="doc-brand-mark">✦</span>
+      <span>
+        <b>ПАСПОРТНЫЙ КОНТРОЛЬ</b>
+        <small>ПЕРЕД ОТПРАВЛЕНИЕМ · 05 / 10</small>
+      </span>
+    </a>
+    <span class="chapter-badge">ГЛАВА 05 / 10</span>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="doc-hero doc-layer">
+      <div class="doc-eyebrow">ВХОДЯЩИЕ ДОКУМЕНТЫ · ПРОВЕРКА ДАННЫХ</div>
+      <div class="flag-strip flag-ru" aria-hidden="true"></div>
+      <h1>ДОКУМЕНТЫ<small>НА ВЫЛЕТ</small></h1>
+      <p>
+        Паспорта, декларация и одно очень важное свидетельство. Сначала сверяем данные,
+        потом собираем вещи в дорогу — и только потом ставим штамп.
+      </p>
+      <div class="doc-ticket">
+        <span>БИЛЕТ №02</span>
+        <b>ДВА ПАССАЖИРА · МЕСТА РЯДОМ</b>
+        <small>ДЕЙСТВИТЕЛЕН ТОЛЬКО ВМЕСТЕ</small>
+      </div>
+    </section>
+
+    <!-- ПАСПОРТА -->
+    <section class="doc-section doc-layer" id="passports">
+      <div class="doc-section-head">
+        <span>01 / ЛИЧНЫЕ ДАННЫЕ</span>
+        <h2>Паспорта пассажиров</h2>
+        <p>Нажми на паспорт, чтобы открыть полное досье и поставить отметку проверки.</p>
+      </div>
+
+      <div class="passport-grid">
+        <button type="button" class="passport-card" data-person="uliana">
+          <span class="passport-country">РОССИЙСКАЯ ФЕДЕРАЦИЯ · ПАСПОРТ</span>
+          <span class="passport-photo" aria-hidden="true">У</span>
+          <span class="passport-fields">
+            <small>ФАМИЛИЯ / ИМЯ / ОТЧЕСТВО</small>
+            <b>Махнева Ульяна Викторовна</b>
+            <small>ДАТА РОЖДЕНИЯ</small>
+            <b>20.06.2008</b>
+          </span>
+          <span class="passport-status" id="status-uliana">НЕ ПРОВЕРЕН</span>
+        </button>
+
+        <button type="button" class="passport-card" data-person="pavel">
+          <span class="passport-country">РОССИЙСКАЯ ФЕДЕРАЦИЯ · ПАСПОРТ</span>
+          <span class="passport-photo" aria-hidden="true">П</span>
+          <span class="passport-fields">
+            <small>ФАМИЛИЯ / ИМЯ / ОТЧЕСТВО</small>
+            <b>Чураков Павел Александрович</b>
+            <small>ДАТА РОЖДЕНИЯ</small>
+            <b>29.02.2008</b>
+          </span>
+          <span class="passport-status" id="status-pavel">НЕ ПРОВЕРЕН</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ДЕКЛАРАЦИЯ -->
+    <section class="doc-section doc-layer" id="declaration">
+      <div class="doc-section-head">
+        <span>02 / ПЕРЕД ВЫЛЕТОМ</span>
+        <h2>Таможенная декларация</h2>
+        <p>Отметь всё, что берем с собой. Без полной декларации свидетельство останется закрытым.</p>
+      </div>
+
+      <div class="declaration-box">
+        <div class="declaration-items">
+          <label class="decl-item"><input type="checkbox" class="decl-check" data-item="ticket"> <span>Билет на двоих</span></label>
+          <label class="decl-item"><input type="checkbox" class="decl-check" data-item="blanket"> <span>Тёплый плед</span></label>
+          <label class="decl-item"><input type="checkbox" class="decl-check" data-item="chips"> <span>Чипсы на двоих</span></label>
+          <label class="decl-item"><input type="checkbox" class="decl-check" data-item="headphones"> <span>Наушники и плейлист</span></label>
+        </div>
+        <div class="declaration-progress">
+          <div class="decl-bar"><i id="declBar"></i></div>
+          <span id="declCount">0 / 4 позиций собрано</span>
+        </div>
+        <div class="decl-status" id="declStatus">Ожидание: заполни декларацию, чтобы открыть свидетельство.</div>
+      </div>
+    </section>
+
+    <!-- СВИДЕТЕЛЬСТВО -->
+    <section class="doc-section doc-layer doc-certificate is-locked" id="certificate">
+      <div class="doc-section-head">
+        <span>03 / ГЛАВНЫЙ ДОКУМЕНТ</span>
+        <h2>Свидетельство о заключении брака</h2>
+        <p>Выбери фамилию для каждого. После согласования выбор уже нельзя изменить.</p>
+      </div>
+
+      <div class="cert-lock" id="certLock">
+        <span>ДОСТУП ЗАКРЫТ</span>
+        <small>Сначала заполни декларацию выше</small>
+      </div>
+
+      <div class="cert-body" id="certBody">
+        <div class="cert-title">
+          <span>СВИДЕТЕЛЬСТВО О ЗАКЛЮЧЕНИИ БРАКА</span>
+          <small>ЗАГС · РЕГИСТРАЦИЯ № 2026</small>
+        </div>
+
+        <div class="cert-grid">
+          <div class="cert-person">
+            <span>СТОРОНА 01 · ЖЕНСКИЙ РОД</span>
+            <h3>Махнева Ульяна Викторовна</h3>
+            <p>Дата рождения: <b>20.06.2008</b></p>
+            <fieldset>
+              <legend>Фамилия после регистрации</legend>
+              <label><input type="radio" name="surname-uliana" value="Махнева" checked> Махнева</label>
+              <label><input type="radio" name="surname-uliana" value="Чуракова"> Чуракова</label>
+              <label><input type="radio" name="surname-uliana" value="Махнева-Чуракова"> Махнева-Чуракова</label>
+            </fieldset>
+          </div>
+
+          <div class="cert-person">
+            <span>СТОРОНА 02 · МУЖСКОЙ РОД</span>
+            <h3>Чураков Павел Александрович</h3>
+            <p>Дата рождения: <b>29.02.2008</b></p>
+            <fieldset>
+              <legend>Фамилия после регистрации</legend>
+              <label><input type="radio" name="surname-pavel" value="Чураков" checked> Чураков</label>
+              <label><input type="radio" name="surname-pavel" value="Махнев"> Махнев</label>
+              <label><input type="radio" name="surname-pavel" value="Махнев-Чураков"> Махнев-Чураков</label>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="cert-result" id="certResult">Выберите фамилии и согласуйте документ.</div>
+
+        <div class="cert-actions">
+          <button type="button" class="doc-btn" id="approveCert" disabled>СОГЛАСОВАТЬ И ПОСТАВИТЬ ШТАМП</button>
+          <div class="cert-stamp" id="certStamp" hidden>
+            СОГЛАСОВАНО<br><small>ЗАГС · 2026</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-agreement" id="certAgreement" hidden>
+        Документ согласован. Фамилии зафиксированы, штамп поставлен. Ниже — полное свидетельство.
+      </div>
+
+      <div class="full-certificate" id="fullCertificate" hidden></div>
+    </section>
+
+    <!-- ЗАГРАНПАСПОРТА -->
+    <section class="doc-section doc-layer doc-international is-locked" id="international">
+      <div class="doc-section-head">
+        <span>04 / ВЫЕЗДНЫЕ ДОКУМЕНТЫ</span>
+        <h2>Загранпаспорта</h2>
+        <p>Свидетельство согласовано — проверяем выездные документы. Кнопка отправки появится после двух отметок.</p>
+      </div>
+
+      <div class="intl-lock" id="intlLock">
+        <span>ДОСТУП ЗАКРЫТ</span>
+        <small>Сначала согласуйте свидетельство выше</small>
+      </div>
+
+      <div class="intl-grid">
+        <article class="intl-card" data-person="uliana">
+          <span>ЗАГРАНИЧНЫЙ ПАСПОРТ · ЖЕНА <i class="intl-badge" data-badge="uliana" hidden>ПРОВЕРЕН</i></span>
+          <div class="intl-data">
+            <small>ФИО</small><b id="intl-name-uliana">—</b>
+            <small>ДАТА РОЖДЕНИЯ</small><b>20.06.2008</b>
+            <small>СРОК ДЕЙСТВИЯ</small><b>31.12.2036</b>
+            <small>НОМЕР ПАСПОРТА</small><b>75 № 000008</b>
+          </div>
+          <button type="button" class="doc-btn intl-verify" data-person="uliana" disabled>ПРОВЕРИТЬ ПАСПОРТ ✓</button>
+        </article>
+
+        <article class="intl-card" data-person="pavel">
+          <span>ЗАГРАНИЧНЫЙ ПАСПОРТ · МУЖ <i class="intl-badge" data-badge="pavel" hidden>ПРОВЕРЕН</i></span>
+          <div class="intl-data">
+            <small>ФИО</small><b id="intl-name-pavel">—</b>
+            <small>ДАТА РОЖДЕНИЯ</small><b>29.02.2008</b>
+            <small>СРОК ДЕЙСТВИЯ</small><b>31.12.2036</b>
+            <small>НОМЕР ПАСПОРТА</small><b>75 № 000029</b>
+          </div>
+          <button type="button" class="doc-btn intl-verify" data-person="pavel" disabled>ПРОВЕРИТЬ ПАСПОРТ ✓</button>
+        </article>
+      </div>
+
+      <div class="intl-status" id="intlStatus">Ожидание: проверьте оба загранпаспорта.</div>
+    </section>
+
+    <section class="chapter-next is-gated">
+      <small>ДОКУМЕНТЫ ПРИНЯТЫ · СЛЕДУЮЩАЯ ГЛАВА</small>
+      <h2>В пути</h2>
+      <p>Паспорта проверены, декларация заполнена, штамп стоит. Самолёт уже ждёт на взлётной полосе.</p>
+      <a href="deutschland.html">ОТПРАВЛЯЕМСЯ →</a>
+    </section>
+  </main>
+
+  <!-- МОДАЛЬНОЕ ДОСЬЕ ПАСПОРТА -->
+  <div class="doc-modal" id="docModal" hidden>
+    <div class="doc-modal-box">
+      <button type="button" class="doc-modal-close" id="docModalClose" aria-label="Закрыть">×</button>
+      <div class="doc-modal-label" id="docModalLabel">ЛИЧНОЕ ДОСЬЕ</div>
+      <h3 id="docModalName"></h3>
+      <dl class="doc-dl" id="docModalData"></dl>
+      <button type="button" class="doc-btn" id="verifyPassport">ПОСТАВИТЬ ОТМЕТКУ ПРОВЕРКИ ✓</button>
+    </div>
+  </div>
+
+  <footer class="doc-footer">ПАСПОРТНЫЙ КОНТРОЛЬ · ДОКУМЕНТЫ ПРОВЕРЕНЫ · 2026</footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

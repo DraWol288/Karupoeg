@@ -31,17 +31,17 @@
       NEMESIS // ARCHIVE
       <small>DECEPTICON HIGH COMMAND NETWORK</small>
     </div>
-    <nav>
-      <a href="index.html">MAIN</a>
-      <a href="war-thunder.html">WAR THUNDER</a>
-      <a href="voyager.html">VOYAGER</a>
-      <a href="decepticon_archive.html" class="active">DECEPTICON</a>
-      <a href="deutschland.html">DEUTSCHLAND</a>
-      <a href="us.html">US</a>
-    </nav>
+    <span class="chapter-badge">ГЛАВА 04 / 10</span>
   </header>
 
   <main>
+    <div class="music-player">
+      <button type="button" class="music-toggle" data-music-toggle aria-label="Включить музыку">
+        <span class="music-icon">🔇</span> МУЗЫКА
+      </button>
+      <input type="range" class="music-volume" data-music-volume min="0" max="100" value="30" aria-label="Громкость">
+      <audio data-music src="audio/decepticons.mp3" loop preload="none"></audio>
+    </div>
     <section class="hero" id="top">
       <div class="hero-content">
         <div class="sig"><span>◆</span></div>
@@ -63,20 +63,25 @@
         <h2>01 // ВЕРХОВНОЕ КОМАНДОВАНИЕ</h2>
         <span>TOP SECRET</span>
       </div>
+      <svg class="command-network" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-hidden="true">
+        <path class="link link--m-d" d="M 170 130 L 500 130"/>
+        <path class="link link--m-s" d="M 170 130 L 830 130"/>
+        <path class="link link--d-s" d="M 500 165 Q 665 230 830 165"/>
+      </svg>
       <div class="grid">
-        <article class="card red">
+        <article class="card red" data-unit="megatron">
           <div class="num">COMMANDER · 001</div>
           <h3>МЕГАТРОН</h3>
           <p>Верховный лидер десептиконов. Его приказы определяют направление кампании. Любое обращение к командованию проходит через защищённый канал.</p>
           <span class="tag">ЛИДЕР</span><span class="tag">СТРАТЕГИЯ</span><span class="tag">ВЛАСТЬ</span>
         </article>
-        <article class="card purple">
+        <article class="card purple" data-unit="dreadwing">
           <div class="num">OFFICER · 002</div>
           <h3>ДРЕДВИНГ</h3>
           <p>Воин, для которого честь и дисциплина имеют значение. Досье содержит сведения о боевых операциях и личном кодексе.</p>
           <span class="tag">ВОЕННЫЙ ОФИЦЕР</span><span class="tag">ТАКТИКА</span>
         </article>
-        <article class="card blue">
+        <article class="card blue" data-unit="soundwave">
           <div class="num">INTELLIGENCE · 003</div>
           <h3>САУНДВЕЙВ</h3>
           <p>Разведка, наблюдение и перехват. Саундвейв почти не оставляет следов, но знает о происходящем больше остальных.</p>
@@ -185,6 +190,13 @@
         <span class="bluetxt">ФАЙЛ СОХРАНЁН. УДАЛЕНИЕ ЗАПРЕЩЕНО.</span>
       </div>
     </section>
+    <section class="chapter-next">
+      <small>ВНЕ АРХИВА · СЛЕДУЮЩАЯ ГЛАВА</small>
+      <h2>Билет на двоих</h2>
+      <p>«В архиве нашёлся старый билет: два пассажира, места рядом. Пора сверить штампы.»</p>
+      <a href="documents.html">К ПУТЕШЕСТВИЯМ →</a>
+    </section>
+
   </main>
 
   <footer>DECEPTICON ARCHIVE // NEMESIS · ВСЕ КАНАЛЫ ЗАЩИЩЕНЫ · 2026</footer>

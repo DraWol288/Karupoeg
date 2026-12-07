@@ -10,6 +10,18 @@
 </head>
 <body class="page-norway">
 
+  <!-- ПЕРЕХОД: КАРТА МАРШРУТА И САМОЛЁТ -->
+  <div class="plane-transition" aria-hidden="true" data-from="italy" data-to="norway">
+    <div class="route-card">
+      <div class="route-card-head"><span>МАРШРУТ · ПЕРЕХОД</span><span class="route-code">IT → NO</span></div>
+      <svg class="route-map" viewBox="0 0 600 260" role="img"></svg>
+      <div class="route-caption">Вылет из Италии · посадка в Норвегии</div>
+    </div>
+  </div>
+
+  <!-- МЯГКАЯ ПОДСВЕТКА КРАЁВ СТРАНИЦЫ -->
+  <div class="nk-edge-glow" aria-hidden="true"></div>
+
   <!-- СЕВЕРНОЕ НЕБО -->
   <div class="nk-aurora" aria-hidden="true">
     <span class="nk-ribbon nk-ribbon--one"></span>
@@ -27,32 +39,24 @@
     </a>
 
     <div class="nk-header-right">
-      <span class="nk-chapter">ГЛАВА 08 / 10</span>
-      <!-- Компактное оглавление вместо верхнего меню -->
-      <details class="nk-index">
-        <summary>ОГЛАВЛЕНИЕ МАРШРУТА</summary>
-        <div class="nk-index-menu">
-          <a href="index.html">01 · БАЗА</a>
-          <a href="war-thunder.html">02 · БОЙ</a>
-          <a href="voyager.html">03 · КОСМОС</a>
-          <a href="decepticons.html">04 · АРХИВ</a>
-          <a href="documents.html">05 · ДОКУМЕНТЫ</a>
-          <a href="deutschland.html">06 · DEUTSCHLAND</a>
-          <a href="italia.html">07 · ITALIA</a>
-          <span class="nk-index-current">08 · NORGE</span>
-          <a href="atlas.html">09 · АТЛАС ПУТЕШЕСТВИЙ</a>
-          <a href="us.html">10 · НАША ВСЕЛЕННАЯ</a>
-        </div>
-      </details>
+      <span class="chapter-badge">ГЛАВА 08 / 10</span>
     </div>
   </header>
 
   <main id="main">
+    <div class="music-player">
+      <button type="button" class="music-toggle" data-music-toggle aria-label="Включить музыку">
+        <span class="music-icon">🔇</span> МУЗЫКА
+      </button>
+      <input type="range" class="music-volume" data-music-volume min="0" max="100" value="30" aria-label="Громкость">
+      <audio data-music src="audio/norway.m4a" loop preload="none"></audio>
+    </div>
 
     <!-- HERO -->
     <section class="nk-hero">
       <div class="nk-hero-copy">
         <div class="nk-eyebrow">СИГНАЛ ПРИНЯТ · СЕВЕРНЫЙ СЕКТОР · 69°N</div>
+        <div class="flag-strip flag-no" aria-hidden="true"></div>
         <h1>NORGE<span>ПОД СИЯНИЕМ</span></h1>
         <p class="nk-lead">
           Север, где небо умеет светиться. Три остановки, один билет на двоих и маленькое обещание:
@@ -63,20 +67,19 @@
           <div class="nk-ticket-main">DraWol <span>↔</span> flupiy</div>
           <div class="nk-ticket-bottom">SETER VED SIDEN · МЕСТА РЯДОМ · 01 БИЛЕТ НА ДВОИХ</div>
         </div>
-      </div>
 
-      <div class="nk-sky" aria-label="Управление полярным небом">
-        <div class="nk-sky-title">ПУЛЬТ ПОЛЯРНОГО НЕБА</div>
-        <label class="nk-control">
-          <span>ЦВЕТ СИЯНИЯ</span>
-          <input type="range" id="nkHue" min="80" max="320" value="150">
-        </label>
-        <label class="nk-control">
-          <span>ЯРКОСТЬ</span>
-          <input type="range" id="nkGlow" min="20" max="100" value="70">
-        </label>
-        <button type="button" class="nk-btn nk-btn--ghost" id="nkFreeze">ЗАМОРОЗИТЬ НЕБО ❄</button>
-        <div class="nk-sky-hint">Потяни ползунки — небо ответит.</div>
+        <div class="nk-edge-control" aria-label="Подсветка краёв страницы">
+          <span class="nk-edge-title">ПОДСВЕТКА КРАЁВ</span>
+          <label class="nk-control">
+            <span>ОТТЕНОК</span>
+            <input type="range" id="nkHue" min="80" max="320" value="210">
+          </label>
+          <label class="nk-control">
+            <span>ЯРКОСТЬ</span>
+            <input type="range" id="nkGlow" min="0" max="100" value="35">
+          </label>
+          <div class="nk-sky-hint">Потяни ползунки — края страницы ответят.</div>
+        </div>
       </div>
     </section>
 
@@ -95,7 +98,7 @@
           <div class="nk-kicker">NORGE · ROUTE 03</div>
           <h2>Три остановки на севере</h2>
         </div>
-        <p>Не гоняем по расписанию. Каждая точка — маленькая история и свой полярный штамп.</p>
+        <p>Северная карта рисуется по координатам: три точки, полярная линия и штампы вместо расписания.</p>
       </div>
 
       <div class="nk-stops">
@@ -127,11 +130,15 @@
         <span id="nkProgressText">0 / 3 остановок отмечено</span>
       </div>
 
+      <div class="nk-city-photo">
+        <img id="nkCityPhoto" src="" alt="Открытка с остановки" style="display:none">
+      </div>
+
       <div class="nk-report" id="nkReport">Навигатор ждёт команды. Выбери остановку на карте.</div>
 
       <div class="nk-secret" id="nkSecret" hidden>
         <small>СЕКРЕТНАЯ ОТМЕТКА · ВНЕ МАРШРУТА</small>
-        <strong>Mars ♡ Titan</strong>
+        <strong>Две точки · одна история</strong>
         <p>
           Две разные точки, одна история. Если путь показался слишком долгим — устраивай привал.
           Главное, чтобы рядом был свой человек. Можно поделиться пледом, чипсами и наушниками…
@@ -158,30 +165,88 @@
       <div class="nk-cozy-status" id="nkCozyStatus">Собрано 0 из 3 · привал ещё не объявлен.</div>
     </section>
 
-    <!-- ОТКРЫТКА -->
-    <section class="nk-section nk-postcard-section">
+    <!-- КОМПАС -->
+    <section class="nk-section nk-compass-section" id="compass">
       <div class="nk-section-head">
         <div>
-          <div class="nk-kicker">POST · NORGE</div>
-          <h2>Открытка из поездки</h2>
+          <div class="nk-kicker">KOMPASS · NORDLYS</div>
+          <h2>Полярный компас</h2>
         </div>
-        <p>Письмо, которое существует только в этом маршруте.</p>
+        <p>Поверни стрелку. Север не всегда ведёт туда, где уже светится небо.</p>
       </div>
-      <button type="button" class="nk-btn" id="nkPostcardOpen">ОТКРЫТЬ ОТКРЫТКУ ✦</button>
+      <div class="compass-layout">
+        <div class="compass-dial" id="compassDial">
+          <span class="compass-label compass-label--n">N</span>
+          <span class="compass-label compass-label--e">E</span>
+          <span class="compass-label compass-label--s">S</span>
+          <span class="compass-label compass-label--w">W</span>
+          <div class="compass-needle" id="compassNeedle">➤</div>
+          <div class="compass-center"></div>
+        </div>
+        <div class="compass-panel">
+          <div class="compass-reading" id="compassReading">Стрелка на EAST. Ветер с моря, фьорд всё ещё впереди.</div>
+          <button type="button" class="nk-btn" id="compassTurn">ПОВЕРНУТЬ КОМПАС →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПИСЬМО -->
+    <section class="nk-section nk-postcard-section country-letter">
+      <div class="nk-section-head">
+        <div>
+          <div class="nk-kicker">BREV · NORGE</div>
+          <h2>Письмо из поездки</h2>
+        </div>
+        <p>Текст на языке страны. Кнопка покажет перевод.</p>
+      </div>
+      <div class="nk-letter-grid">
+        <div class="nk-letter-main">
+          <div class="letter" id="letter">
+            <div class="letter-stamp letter-stamp--no">POST<br>NORGE</div>
+            <div class="letter-native" lang="no">
+              Kjære DraWol og flupiy!<br><br>
+              Vi har sett havnen i Bergen, fjorden i Geiranger og lyset over Tromsø. Ikke én gang har vi stresset med rutetider — vi bare gikk videre når vi ville, og stoppet når det var fint.<br><br>
+              Det beste med denne reisen var ikke stedene alene, men at vi var to. Når veien ble lang, delte vi ullteppe, chips og ørepropper. Når himmelen lyste, sa vi ingenting.<br><br>
+              <b>To reisende · ett hjerte. ❤️</b>
+            </div>
+            <div class="letter-translation" hidden>
+              Дорогие DraWol и flupiy!<br><br>
+              Мы видели гавань Бергена, фьорд Гейрангера и свет над Тромсё. Ни разу мы не спешили по расписанию — просто шли дальше, когда хотели, и останавливались, когда было красиво.<br><br>
+              Лучшее в этом путешествии — не только места, а то, что нас было двое. Когда дорога становилась длинной, мы делили плед, чипсы и наушники. Когда небо светилось, мы молчали.<br><br>
+              <b>Два путешественника · одно сердце. ❤️</b>
+            </div>
+          </div>
+          <button type="button" class="nk-btn" onclick="toggleTranslation('no')">ПОКАЗАТЬ ПЕРЕВОД</button>
+        </div>
+
+        <div class="nk-letter-side">
+          <div>
+            <b style="font:700 .8rem Arial;letter-spacing:.1em">TIL: DraWol & flupiy</b>
+            <hr style="border:0;border-top:1px dashed #b9a7a0;margin:18px 0">
+            <p>Et lite grøss fra nord — og et enda varmere hjerte.</p>
+            <div class="postage-stamp postage-stamp--no">POST<br>NORGE</div>
+          </div>
+          <div style="text-align:center;margin-top:20px">
+            <button type="button" class="nk-btn" onclick="stampHeart()">Поставить штамп</button>
+          </div>
+          <div class="heart-stamp-container">
+            <div class="heart-stamp"><span>FOR TO<br>ALLTID</span></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ОТСЫЛКА К СЛЕДУЮЩЕЙ СТРАНИЦЕ -->
-    <section class="nk-next">
-      <div class="nk-next-signal">СИГНАЛ ДАЛЬШЕ · ГЛАВА 09 / 10</div>
-      <h2>Все маршруты — в одном атласе</h2>
+    <section class="nk-next is-gated">
+      <div class="nk-next-signal">СИГНАЛ ДАЛЬШЕ · СЛЕДУЮЩАЯ ГЛАВА</div>
+      <h2>Все следы — на одном листе</h2>
       <p>
-        Германия, Италия, Норвегия. Штампы, открытки, скрытые записи и билеты «на двоих».
-        Следующая страница соберёт всё путешествие воедино.
+        Три маршрута уже оставили штампы, открытки и скрытые записи. Дальше их ждёт общий лист,
+        где всё сойдётся в одну историю.
       </p>
       <div class="nk-next-actions">
-        <a class="nk-btn nk-btn--ghost" href="italia.html">← НАЗАД · ИТАЛИЯ</a>
-        <!-- Пока atlas.html не создан, можно временно заменить href на us.html -->
-        <a class="nk-btn" href="atlas.html">К АТЛАСУ ПУТЕШЕСТВИЙ →</a>
+        <a class="nk-btn nk-btn--ghost" href="italia.html">← НАЗАД</a>
+        <a class="nk-btn" href="atlas.html">ДАЛЬШЕ →</a>
       </div>
     </section>
   </main>
