@@ -5346,3 +5346,2600 @@ body.page-norway main {
   .nk-cozy-item { transition: none; }
 }
 
+/* ==========================================================================
+   PAGE 9: COUNTRY FLAG THEMES · LETTERS · NEXT TEASERS
+   Общее для Deutschland / Italia / Norge
+   ========================================================================== */
+
+/* --- цвета флагов --- */
+body.page-deutschland { --red: #d00000; --gold: #ffce00; --ink: #111111; }
+body.page-italia { --g: #008c45; --r: #cd212a; --paper: #f6f4ec; }
+body.page-norway { --nk-flag-red: #ba0c2f; --nk-flag-white: #ffffff; --nk-flag-blue: #0065bd; }
+
+/* --- полоска флага --- */
+.flag-strip {
+  display: block;
+  width: 190px;
+  height: 16px;
+  margin: 14px 0 18px;
+  border: 1px solid rgba(0, 0, 0, .18);
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+}
+
+.flag-de { background: linear-gradient(90deg, #111 0 33.33%, #d00000 33.33% 66.66%, #ffce00 66.66%); }
+.flag-it { background: linear-gradient(90deg, #008c45 0 33.33%, #ffffff 33.33% 66.66%, #cd212a 66.66%); }
+.flag-no { background: linear-gradient(90deg, #ba0c2f 0 33.33%, #ffffff 33.33% 66.66%, #0065bd 66.66%); }
+
+/* --- флаговая полоса в шапке --- */
+body.page-deutschland header { position: sticky; }
+body.page-deutschland header::after,
+body.page-italia header::after,
+body.page-norway .nk-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+}
+body.page-deutschland header::after { background: linear-gradient(90deg, #111 33.33%, #d00000 33.33% 66.66%, #ffce00 66.66%); }
+body.page-italia header::after { background: linear-gradient(90deg, #008c45 33.33%, #ffffff 33.33% 66.66%, #cd212a 66.66%); bottom: -5px; height: 5px; }
+body.page-norway .nk-header { position: relative; }
+body.page-norway .nk-header::after { background: linear-gradient(90deg, #ba0c2f 33.33%, #ffffff 33.33% 66.66%, #0065bd 66.66%); bottom: -1px; height: 3px; }
+
+/* --- письмо на языке страны --- */
+.country-letter .letter {
+  position: relative;
+  padding-top: 30px;
+  min-height: 190px;
+  line-height: 1.85;
+}
+
+.letter-native,
+.letter-translation { display: block; }
+.letter-native[hidden],
+.letter-translation[hidden] { display: none; }
+
+.letter-native { font-style: italic; }
+
+.letter-stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 7px 11px;
+  border: 2px dashed currentColor;
+  border-radius: 4px;
+  font: 700 .62rem Arial, sans-serif;
+  letter-spacing: .14em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(6deg);
+  opacity: .8;
+  background: rgba(255, 255, 255, .35);
+}
+
+.letter-stamp--de { color: #d00000; }
+.letter-stamp--it { color: #008c45; }
+.letter-stamp--no { color: #ba0c2f; }
+
+body.page-norway .letter-stamp {
+  border-color: var(--nk-flag-red);
+  color: var(--nk-flag-red);
+  background: rgba(255, 255, 255, .9);
+}
+
+/* --- фото в модальном окне --- */
+body.page-deutschland .city-modal-img img {
+  border: 4px double var(--red);
+  border-radius: 4px;
+}
+
+body.page-italia .city-modal-img { margin: 14px 0 18px; }
+
+body.page-italia .city-modal-img img {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border: 4px double var(--g);
+  border-radius: 6px;
+}
+
+body.page-norway .nk-city-photo { margin: 18px 0 14px; }
+
+body.page-norway .nk-city-photo img {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border: 1px solid var(--nk-line);
+  border-radius: 16px;
+}
+
+/* --- переход на следующую страницу --- */
+.next-teaser {
+  position: relative;
+  margin: 48px 0 16px;
+  padding: 30px 32px;
+  border: 2px solid;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.next-teaser .flag-strip { margin: 0 0 16px; width: 150px; height: 12px; }
+.next-teaser h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 8px 0 12px; }
+.next-teaser p { max-width: 620px; line-height: 1.75; opacity: .85; }
+.next-teaser .action,
+.next-teaser .btn { display: inline-block; margin-top: 18px; }
+
+.next-teaser--de {
+  border-color: #d00000;
+  background: linear-gradient(120deg, rgba(255, 206, 0, .18), rgba(208, 0, 0, .08));
+  color: #111;
+}
+.next-teaser--it {
+  border-color: #008c45;
+  background: linear-gradient(120deg, rgba(0, 140, 69, .15), rgba(205, 33, 42, .08));
+  color: #25231f;
+}
+
+body.page-norway .nk-next { position: relative; overflow: hidden; }
+body.page-norway .nk-next::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #ba0c2f 33.33%, #ffffff 33.33% 66.66%, #0065bd 66.66%);
+}
+
+@media (max-width: 700px) {
+  .flag-strip { width: 150px; }
+  .letter-stamp { position: static; display: inline-block; margin-bottom: 12px; transform: rotate(3deg); }
+  .next-teaser { padding: 24px 20px; }
+}
+
+/* ==========================================================================
+   PAGE 10: DISTINCT COUNTRY UIs · CHAPTER BADGE · PIZZA · CURSORS
+   ========================================================================== */
+
+/* --- единый номер главы вместо меню --- */
+.chapter-badge {
+  display: inline-block;
+  padding: 7px 13px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 700 0.62rem Arial, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+.chapter-badge--final { border-style: double; border-width: 3px; }
+
+body.page-main .chapter-badge { color: #d4e85c; }
+body.page-wt .chapter-badge { color: #eaff00; }
+body.page-voyager .chapter-badge { color: #ff9d3d; }
+body.page-decepticon .chapter-badge { color: #b9a7ff; }
+body.page-deutschland .chapter-badge { color: var(--red); }
+body.page-italia .chapter-badge { color: var(--g); }
+body.page-norway .chapter-badge { color: var(--nk-flag-blue); }
+body.page-us .chapter-badge { color: #cdff5f; }
+
+/* ==========================================================================
+   DEUTSCHLAND — жёсткий «документ»: чёрные блоки, красная и золотая линии
+   ========================================================================== */
+body.page-deutschland .city-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  padding: 2px;
+  background: #111;
+  border: 4px solid #111;
+}
+
+body.page-deutschland .city {
+  border: 0;
+  border-radius: 0;
+  min-height: 210px;
+  padding: 20px 20px 20px 28px;
+  box-shadow: none;
+}
+
+body.page-deutschland .city::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: linear-gradient(180deg, #111 33.33%, #d00000 33.33% 66.66%, #ffce00 66.66%);
+}
+
+body.page-deutschland .city:hover {
+  transform: none;
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+
+body.page-deutschland .city h3 {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #111;
+}
+
+body.page-deutschland .city .num {
+  background: #111;
+  color: #ffce00;
+  display: inline-block;
+  padding: 4px 8px;
+}
+
+body.page-deutschland .city .unlock { color: #d00000; font-weight: 900; }
+body.page-deutschland .city .mini { color: #d00000; opacity: 1; }
+body.page-deutschland .city.done { background: #fffdf6; border: 0; }
+
+/* ==========================================================================
+   ITALIA — открыточные карточки с фото-шапкой и мягкими углами
+   ========================================================================== */
+body.page-italia .cities {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+body.page-italia .city {
+  border-radius: 18px;
+  border: 1px solid rgba(0, 140, 69, 0.35);
+  padding: 0 0 18px;
+  min-height: 280px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(90, 55, 20, 0.13);
+}
+
+body.page-italia .city::before {
+  content: "";
+  display: block;
+  height: 112px;
+  background-size: cover;
+  background-position: center;
+}
+
+body.page-italia .city[data-city="Roma"]::before { background-image: url('../images/roma.webp'); }
+body.page-italia .city[data-city="Venezia"]::before { background-image: url('../images/venezia.png'); }
+body.page-italia .city[data-city="Firenze"]::before { background-image: url('../images/firenze.jpg'); }
+body.page-italia .city[data-city="Napoli"]::before { background-image: url('../images/napoli.jpg'); }
+
+body.page-italia .city .tag,
+body.page-italia .city h3,
+body.page-italia .city p,
+body.page-italia .city .emoji,
+body.page-italia .city .click {
+  margin-left: 18px;
+  margin-right: 18px;
+}
+
+body.page-italia .city h3 {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #008c45;
+  margin-top: 10px;
+}
+
+body.page-italia .city .tag { color: #cd212a; }
+
+body.page-italia .city .emoji {
+  position: static;
+  display: block;
+  font-size: 1.3rem;
+  margin-top: 8px;
+}
+
+body.page-italia .city .click {
+  position: static;
+  display: block;
+  margin-top: 10px;
+}
+
+body.page-italia .city:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 0 16px 32px rgba(90, 55, 20, 0.2);
+}
+
+body.page-italia .city.visited { border: 3px solid #008c45; }
+
+/* ==========================================================================
+   NORGE — вертикальный полярный маршрут вместо сетки кнопок
+   ========================================================================== */
+body.page-norway .nk-stops {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-left: 38px;
+  position: relative;
+}
+
+body.page-norway .nk-stops::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--nk-flag-red), #ffffff 50%, var(--nk-flag-blue));
+  opacity: 0.85;
+}
+
+body.page-norway .nk-stop {
+  min-height: auto;
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+
+body.page-norway .nk-stop::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 22px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--nk-accent);
+  box-shadow: 0 0 0 5px rgba(8, 24, 40, 0.95);
+}
+
+body.page-norway .nk-stop.is-visited::before { background: var(--nk-flag-red); }
+body.page-norway .nk-stop-city { font-size: 19px; }
+body.page-norway .nk-stop-meta { margin-top: 8px; }
+body.page-norway .nk-stop-stamp { position: static; display: block; margin-top: 12px; }
+
+/* ==========================================================================
+   Пицца, которая рисуется из выбранных ингредиентов
+   ========================================================================== */
+.pizza-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0 12px;
+}
+
+#pizzaCanvas {
+  width: min(320px, 100%);
+  height: auto;
+  filter: drop-shadow(0 14px 22px rgba(90, 45, 10, 0.28));
+}
+
+/* ==========================================================================
+   Свои курсоры на страницах стран
+   ========================================================================== */
+body.page-deutschland,
+body.page-deutschland * { cursor: url('../images/cursor-beer.svg') 14 4, auto !important; }
+
+body.page-italia,
+body.page-italia * { cursor: url('../images/cursor-pizza.svg') 6 4, auto !important; }
+
+body.page-norway,
+body.page-norway * { cursor: url('../images/cursor-skis.svg') 16 16, auto !important; }
+
+@media (max-width: 800px) {
+  body.page-deutschland .city-grid,
+  body.page-italia .cities { grid-template-columns: 1fr; }
+  body.page-norway .nk-stops { padding-left: 26px; }
+  body.page-norway .nk-stop::before { left: -19px; }
+}
+
+/* ==========================================================================
+   PAGE 11: CHAPTER NEXT — отсылка к следующей главе без меню
+   ========================================================================== */
+.chapter-next {
+  max-width: 820px;
+  margin: 56px auto 20px;
+  padding: 28px 30px;
+  border: 1px solid currentColor;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.chapter-next small {
+  display: block;
+  font: 700 0.66rem Arial, sans-serif;
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+}
+
+.chapter-next h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.chapter-next p {
+  line-height: 1.75;
+  opacity: 0.85;
+  max-width: 640px;
+}
+
+.chapter-next a {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 16px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font: 700 0.75rem Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  transition: transform 0.18s ease;
+}
+
+.chapter-next a:hover { transform: translateY(-2px); }
+.chapter-next--final { text-align: center; }
+.chapter-next--final p { margin-left: auto; margin-right: auto; }
+
+/* ==========================================================================
+   PAGE 12: NORWAY PAPER JOURNAL · LETTER STAMPS · GELATO · COMPASS
+   ========================================================================== */
+
+/* --- Норвегия: тот же бумажный дневник, но северный --- */
+body.page-norway {
+  --nk-bg: #f3efe4;
+  --nk-ink: #152a3d;
+  --nk-muted: #5b6b78;
+  --nk-line: rgba(0, 101, 189, 0.25);
+  --nk-card: #fffaf0;
+  --nk-accent: #ba0c2f;
+  --nk-accent-2: #0065bd;
+  --nk-hue: 210;
+  --nk-glow: 45;
+  background: var(--nk-bg);
+  color: var(--nk-ink);
+  font-family: Georgia, serif;
+}
+
+body.page-norway .nk-aurora {
+  background:
+    radial-gradient(900px 420px at 78% -6%, rgba(0, 101, 189, 0.18), transparent 70%),
+    linear-gradient(180deg, #f8f5eb, #ece6d6);
+}
+
+body.page-norway .nk-aurora::before {
+  background-image: radial-gradient(#9fb3c4 0.6px, transparent 0.6px);
+  background-size: 9px 9px;
+  opacity: 0.38;
+  animation: none;
+}
+
+body.page-norway .nk-ribbon { opacity: 0.25; filter: blur(34px); }
+body.page-norway .nk-hero h1 { color: #152a3d; }
+body.page-norway .nk-hero h1 span { color: #ba0c2f; }
+
+body.page-norway .nk-lead,
+body.page-norway .nk-section-head p,
+body.page-norway .nk-sky-hint,
+body.page-norway .nk-control span,
+body.page-norway .nk-footer { color: #5b6b78; }
+
+body.page-norway .nk-eyebrow,
+body.page-norway .nk-kicker,
+body.page-norway .nk-next-signal { color: #ba0c2f; }
+
+body.page-norway .nk-ticket {
+  background: #fffaf0;
+  border: 2px dashed #ba0c2f;
+  color: #152a3d;
+}
+body.page-norway .nk-ticket-top,
+body.page-norway .nk-ticket-bottom { color: #5b6b78; }
+body.page-norway .nk-ticket-main span { color: #0065bd; }
+
+body.page-norway .nk-sky {
+  background: #fffaf0;
+  border: 1px solid rgba(0, 101, 189, 0.35);
+  color: #152a3d;
+}
+body.page-norway .nk-sky-title { color: #0065bd; }
+
+body.page-norway .nk-status {
+  background: #fffaf0;
+  border: 1px solid rgba(0, 101, 189, 0.3);
+}
+body.page-norway .nk-status small { color: #5b6b78; }
+body.page-norway .nk-status strong { color: #152a3d; }
+
+body.page-norway .nk-section-head h2 { color: #152a3d; }
+
+body.page-norway .nk-stop {
+  background: #fffaf0;
+  border: 1px solid rgba(0, 101, 189, 0.3);
+  color: #152a3d;
+}
+body.page-norway .nk-stop-sub { color: #0065bd; }
+body.page-norway .nk-stop-meta,
+body.page-norway .nk-stop-stamp { color: #5b6b78; }
+body.page-norway .nk-stop.is-visited {
+  border-color: #ba0c2f;
+  background: linear-gradient(180deg, rgba(186, 12, 47, 0.08), #fffaf0);
+}
+
+body.page-norway .nk-progress { background: rgba(0, 101, 189, 0.15); }
+body.page-norway .nk-progress-bar { background: linear-gradient(90deg, #ba0c2f, #0065bd); }
+body.page-norway .nk-report { background: #fffaf0; border-left-color: #ba0c2f; color: #5b6b78; }
+body.page-norway .nk-report b { color: #152a3d; }
+body.page-norway .nk-secret { background: rgba(186, 12, 47, 0.07); border-color: #ba0c2f; }
+body.page-norway .nk-secret strong { color: #ba0c2f; }
+body.page-norway .nk-secret p { color: #5b6b78; }
+
+body.page-norway .nk-cozy-item {
+  background: #fffaf0;
+  border: 1px solid rgba(0, 101, 189, 0.3);
+  color: #5b6b78;
+}
+body.page-norway .nk-cozy-item.is-on { background: #ba0c2f; color: #fff; border-color: #ba0c2f; }
+body.page-norway .nk-cozy-status { color: #5b6b78; }
+body.page-norway .nk-city-photo img { border-color: rgba(0, 101, 189, 0.35); }
+
+body.page-norway .nk-btn { color: #fff; }
+body.page-norway .nk-btn:hover { background: #a3092b; }
+body.page-norway .nk-btn--ghost { color: #ba0c2f; background: transparent; }
+body.page-norway .nk-btn--ghost:hover { color: #ba0c2f; background: rgba(186, 12, 47, 0.08); }
+
+body.page-norway .nk-next { background: #fffaf0; border-color: #0065bd; }
+body.page-norway .nk-next h2 { color: #152a3d; }
+body.page-norway .nk-next p { color: #5b6b78; }
+body.page-norway .nk-footer { border-top-color: rgba(0, 101, 189, 0.25); }
+body.page-norway .letter,
+body.page-norway .letter-native { color: #152a3d; }
+
+/* --- почтовый штамп и сердечный штамп на письмах IT / NO --- */
+body.page-italia .postage-stamp,
+body.page-norway .postage-stamp {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 80px;
+  height: 95px;
+  border: 2px dashed;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: bold 0.65rem Arial, sans-serif;
+  letter-spacing: 0.08em;
+  transform: rotate(5deg);
+  background-image: radial-gradient(circle at 5px 5px, transparent 4px, #fff 5px);
+  background-size: 10px 10px;
+}
+.postage-stamp--it { border-color: #008c45; color: #008c45; }
+.postage-stamp--no { border-color: #ba0c2f; color: #ba0c2f; }
+
+body.page-italia .heart-stamp-container,
+body.page-norway .heart-stamp-container {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  width: 100%;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+body.page-italia .heart-stamp,
+body.page-norway .heart-stamp {
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #008c45;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  opacity: 0;
+  transform: scale(2.5) rotate(-15deg);
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  mix-blend-mode: multiply;
+}
+body.page-norway .heart-stamp { background-color: #ba0c2f; }
+
+body.page-italia .heart-stamp span,
+body.page-norway .heart-stamp span {
+  color: #fff8eb;
+  font: bold 1rem Arial, sans-serif;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  transform: translateY(-8px);
+}
+
+body.page-italia .heart-stamp.stamped,
+body.page-norway .heart-stamp.stamped {
+  opacity: 0.92;
+  transform: scale(1) rotate(-10deg);
+}
+
+body.page-norway .nk-letter-side {
+  position: relative;
+  margin-top: 24px;
+  padding: 22px;
+  background: #fffaf0;
+  border: 1px solid rgba(0, 101, 189, 0.35);
+  border-radius: 14px;
+}
+body.page-norway .nk-letter-side p { color: #5b6b78; line-height: 1.7; font-size: 0.9rem; }
+
+/* --- Италия: конус с шариками --- */
+.gelato {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: center;
+}
+.gelato-flavors { display: flex; flex-wrap: wrap; gap: 10px; }
+.gelato-stage { display: flex; justify-content: center; }
+#gelatoCanvas { width: min(300px, 100%); height: auto; filter: drop-shadow(0 12px 18px rgba(90, 50, 20, 0.22)); }
+
+/* --- Норвегия: полярный компас --- */
+.compass-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.compass-dial {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 4px solid #ba0c2f;
+  background: radial-gradient(circle at 50% 50%, #fffaf0 0 52%, #e8eef4 53% 100%);
+  box-shadow: 0 12px 28px rgba(21, 42, 61, 0.16);
+}
+
+.compass-dial::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px dashed rgba(0, 101, 189, 0.5);
+  border-radius: 50%;
+}
+
+.compass-label {
+  position: absolute;
+  font: 700 0.8rem Arial, sans-serif;
+  color: #0065bd;
+}
+.compass-label--n { top: 9px; left: 50%; transform: translateX(-50%); color: #ba0c2f; }
+.compass-label--s { bottom: 9px; left: 50%; transform: translateX(-50%); }
+.compass-label--e { right: 10px; top: 50%; transform: translateY(-50%); }
+.compass-label--w { left: 10px; top: 50%; transform: translateY(-50%); }
+
+.compass-needle {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 76px;
+  line-height: 1;
+  color: #ba0c2f;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.compass-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #0065bd;
+  box-shadow: 0 0 0 4px #fffaf0;
+}
+
+.compass-reading {
+  padding: 18px 20px;
+  background: #fffaf0;
+  border: 1px solid rgba(0, 101, 189, 0.35);
+  border-radius: 12px;
+  line-height: 1.7;
+  color: #5b6b78;
+}
+.compass-reading.points-north { border-color: #ba0c2f; color: #152a3d; font-weight: bold; }
+.compass-panel { display: grid; gap: 16px; justify-items: start; }
+
+@media (max-width: 800px) {
+  .gelato,
+  .compass-layout { grid-template-columns: 1fr; }
+  .compass-dial { margin: 0 auto; }
+}
+
+/* ==========================================================================
+   PAGE 13: NORWAY LAYERS + EDGE GLOW
+   ========================================================================== */
+
+/* --- мягкая подсветка краёв вместо большого пульта --- */
+.nk-edge-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  --edge-hue: 210;
+  --edge-alpha: 0.1;
+  box-shadow: inset 0 0 90px 10px hsla(var(--edge-hue), 85%, 55%, var(--edge-alpha));
+  transition: box-shadow 0.18s ease;
+}
+
+body.page-norway .nk-edge-control {
+  max-width: 460px;
+  margin-top: 24px;
+  padding: 16px 18px;
+  background: #fffdf7;
+  border: 1px solid rgba(0, 101, 189, 0.3);
+  border-radius: 12px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 6px 16px rgba(21, 42, 61, 0.06);
+}
+
+body.page-norway .nk-edge-title {
+  font: 700 0.66rem Arial, sans-serif;
+  letter-spacing: 0.18em;
+  color: #ba0c2f;
+}
+
+/* --- каждый блок страницы — отдельный слой --- */
+body.page-norway .nk-hero,
+body.page-norway .nk-status,
+body.page-norway .nk-section,
+body.page-norway .nk-next {
+  background: #fffaf0;
+  border: 1px solid rgba(0, 101, 189, 0.35);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 12px 26px rgba(21, 42, 61, 0.09);
+}
+
+body.page-norway .nk-hero {
+  grid-template-columns: 1fr;
+  padding: 34px 36px;
+  margin: 22px 0 18px;
+}
+
+body.page-norway .nk-status {
+  margin: 18px 0;
+  padding: 6px 0;
+}
+
+body.page-norway .nk-section {
+  padding: 28px 32px;
+  margin: 18px 0;
+}
+
+body.page-norway .nk-next {
+  padding: 32px 34px;
+  margin: 22px 0 18px;
+}
+
+/* внутренние слои */
+body.page-norway .nk-stop,
+body.page-norway .nk-report,
+body.page-norway .nk-secret,
+body.page-norway .nk-city-photo img,
+body.page-norway .compass-dial,
+body.page-norway .compass-reading {
+  box-shadow: 0 6px 16px rgba(21, 42, 61, 0.07);
+}
+
+body.page-norway .nk-report {
+  padding: 18px 20px;
+  border: 1px solid rgba(0, 101, 189, 0.28);
+  border-radius: 12px;
+}
+
+body.page-norway .nk-secret {
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+
+/* письмо как отдельный вложенный слой */
+body.page-norway .nk-letter-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 20px;
+  align-items: start;
+}
+
+body.page-norway .nk-letter-main {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+body.page-norway .letter {
+  background: #fffdf7;
+  border: 1px dashed rgba(186, 12, 47, 0.45);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.7);
+}
+
+body.page-norway .nk-letter-side {
+  margin-top: 0;
+  min-height: 100%;
+  box-shadow: 0 8px 20px rgba(21, 42, 61, 0.08);
+}
+
+@media (max-width: 800px) {
+  body.page-norway .nk-hero,
+  body.page-norway .nk-section,
+  body.page-norway .nk-next { padding: 24px 20px; }
+  body.page-norway .nk-letter-grid { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   PAGE 14: GATED TRANSITIONS + PLANE INTRO + NORWAY STAMP FIX
+   ========================================================================== */
+
+/* сердечный штамп в Норвегии — ниже кнопки */
+body.page-norway .nk-letter-side .heart-stamp-container {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: 190px;
+  margin-top: 10px;
+}
+body.page-norway .heart-stamp { width: 150px; height: 150px; }
+
+/* красивый и складно оформленный блок перехода */
+.chapter-next {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 36px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    0 16px 34px rgba(0, 0, 0, 0.14);
+}
+
+.chapter-next::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.chapter-next::after {
+  content: "✦";
+  position: absolute;
+  right: 26px;
+  top: 20px;
+  font-size: 22px;
+  opacity: 0.3;
+}
+
+.chapter-next small { opacity: 0.75; }
+.chapter-next p { max-width: 620px; }
+.chapter-next a {
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* блоки, которые появляются только после действия */
+.chapter-next.is-gated { display: none; }
+.chapter-next.is-gated.is-visible {
+  display: block;
+  animation: chapterReveal 0.65s ease both;
+}
+
+@keyframes chapterReveal {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* самолёт при заходе на страницу страны */
+.plane-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+  background: #f3efe4;
+  opacity: 0;
+  visibility: hidden;
+  animation: planeCurtain 2.1s ease forwards;
+}
+
+body.page-deutschland .plane-transition { background: #f0eadc; }
+body.page-italia .plane-transition { background: #f2e7d5; }
+body.page-norway .plane-transition { background: #f3efe4; }
+
+.plane-transition .plane {
+  position: absolute;
+  top: 44%;
+  left: 0;
+  font-size: 96px;
+  line-height: 1;
+  transform: translateX(-25vw) rotate(-7deg);
+  animation: planeFly 2.1s cubic-bezier(0.35, 0, 0.2, 1) forwards;
+  text-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes planeCurtain {
+  0%, 55% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes planeFly {
+  from { transform: translate(-25vw, 0) rotate(-7deg); }
+  to { transform: translate(125vw, -42px) rotate(-7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plane-transition { display: none; }
+}
+
+/* ==========================================================================
+   PAGE 15: ROUTE MAP INTRO + DECEPTICON TRANSITION
+   ========================================================================== */
+
+/* карточка маршрута вместо простого пролёта самолёта */
+.plane-transition { display: grid; place-items: center; }
+
+.plane-transition .route-card {
+  width: min(720px, calc(100% - 40px));
+  padding: 22px 24px 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(21, 42, 61, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  animation: routeCardIn 2.1s ease forwards;
+}
+
+@keyframes routeCardIn {
+  0%, 14% { opacity: 0; transform: translateY(14px) scale(0.98); }
+  28%, 72% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-10px) scale(1.01); }
+}
+
+.route-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font: 700 0.66rem Arial, sans-serif;
+  letter-spacing: 0.18em;
+  color: #ba0c2f;
+}
+
+.route-card-head .route-code { color: #0065bd; }
+.route-map { width: 100%; height: auto; display: block; margin: 14px 0 6px; }
+.route-caption { text-align: center; font: 0.9rem Georgia, serif; color: #5b6b78; }
+
+.route-land { fill: rgba(0, 101, 189, 0.07); stroke: rgba(0, 101, 189, 0.22); stroke-width: 1.5; }
+.route-grid { stroke: rgba(0, 101, 189, 0.12); stroke-width: 1; }
+.route-line { fill: none; stroke: #ba0c2f; stroke-width: 2.5; stroke-dasharray: 7 6; }
+.route-node { fill: #fffaf0; stroke: #0065bd; stroke-width: 2.5; }
+.route-node--active { fill: #ba0c2f; stroke: #ba0c2f; }
+.route-label { font: 700 12px Arial, sans-serif; fill: #152a3d; letter-spacing: 0.06em; }
+.route-label--start { fill: #ba0c2f; }
+.route-plane text { font-size: 30px; fill: #152a3d; }
+
+/* переход на странице десептиконов */
+body.page-decepticon .chapter-next {
+  padding: 34px 36px;
+  border-color: #b9a7ff;
+  background: linear-gradient(135deg, rgba(35, 25, 55, 0.92), rgba(10, 12, 18, 0.96));
+  box-shadow:
+    inset 0 0 50px rgba(185, 167, 255, 0.07),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+body.page-decepticon .chapter-next::before {
+  background: linear-gradient(90deg, #b9a7ff, #6d4aff, #ff4d6d);
+  opacity: 0.8;
+}
+
+body.page-decepticon .chapter-next::after { content: "◈"; color: #b9a7ff; }
+body.page-decepticon .chapter-next small { color: #b9a7ff; }
+body.page-decepticon .chapter-next h2 { color: #e8e0ff; }
+body.page-decepticon .chapter-next p { color: #a9a2bd; }
+
+body.page-decepticon .chapter-next a {
+  border-color: #b9a7ff;
+  color: #d8ccff;
+  background: rgba(185, 167, 255, 0.08);
+}
+
+body.page-decepticon .chapter-next a:hover { background: rgba(185, 167, 255, 0.18); }
+
+/* ==========================================================================
+   PAGE 16: ZODIAC CONSTELLATIONS + REALISTIC MARS / TITAN
+   ========================================================================== */
+
+/* --- созвездия --- */
+body.page-us .zodiac-section {
+  margin: 42px 0;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(8, 14, 5, 0.74);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.05), 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+body.page-us .zodiac-section .head { margin-bottom: 22px; }
+
+body.page-us .zodiac-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease;
+}
+
+body.page-us .zodiac-stage.is-merged {
+  opacity: 0.22;
+  transform: scale(0.96);
+  filter: grayscale(0.6);
+  pointer-events: none;
+}
+
+body.page-us .zodiac-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(14, 24, 8, 0.72);
+}
+
+body.page-us .zodiac-sky {
+  height: 180px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, rgba(200, 255, 54, 0.1), transparent 70%), #050a04;
+}
+
+body.page-us .zodiac-sky svg { width: 100%; height: 100%; }
+body.page-us .constellation-lines line { stroke: rgba(200, 255, 54, 0.6); stroke-width: 1.5; }
+body.page-us .constellation-stars circle { fill: #eaffc7; filter: drop-shadow(0 0 5px rgba(200, 255, 54, 0.95)); }
+
+body.page-us .constellation-name {
+  fill: var(--lime);
+  font: 700 11px Arial, sans-serif;
+  letter-spacing: 0.28em;
+  text-anchor: middle;
+}
+
+body.page-us .zodiac-meta { margin-top: 14px; }
+
+body.page-us .zodiac-meta span,
+body.page-us .zodiac-result-copy span {
+  font: 700 0.66rem Arial, sans-serif;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+}
+
+body.page-us .zodiac-meta h3,
+body.page-us .zodiac-result-copy h3 { margin: 6px 0 4px; font-size: 1.5rem; }
+body.page-us .zodiac-meta small,
+body.page-us .zodiac-result-copy small { color: var(--muted); font-size: 0.75rem; letter-spacing: 0.08em; }
+
+body.page-us .zodiac-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+body.page-us .zodiac-btn {
+  padding: 12px 20px;
+  border: 1px solid var(--lime);
+  border-radius: 10px;
+  background: var(--lime);
+  color: #0b1305;
+  font: 700 0.72rem Arial, sans-serif;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+body.page-us .zodiac-btn:hover { transform: translateY(-2px); background: #d9ff70; }
+body.page-us .zodiac-btn--ghost { background: transparent; color: var(--lime); }
+body.page-us .zodiac-btn--ghost:hover { background: rgba(200, 255, 54, 0.12); }
+
+body.page-us .zodiac-result {
+  margin-top: 22px;
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+  border: 1px solid var(--lime);
+  border-radius: 16px;
+  background: rgba(20, 32, 8, 0.85);
+  box-shadow: inset 0 0 40px rgba(200, 255, 54, 0.06);
+  animation: zodiacIn 0.7s ease both;
+}
+body.page-us .zodiac-result[hidden] { display: none; }
+body.page-us .zodiac-sky--leo { background: radial-gradient(circle at 50% 45%, rgba(255, 208, 90, 0.16), transparent 70%), #070c05; }
+body.page-us .zodiac-result-copy p { color: var(--muted); line-height: 1.7; margin-bottom: 0; }
+
+@keyframes zodiacIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Марс и Титан ближе к реальному виду --- */
+body.page-us .planet-visual { height: 190px; }
+body.page-us .planet-visual::before { display: none; }
+body.page-us .orb { width: 132px; height: 132px; }
+
+body.page-us .orb.mars {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 222, 180, 0.85) 0 4%, transparent 10%),
+    radial-gradient(ellipse at 68% 32%, rgba(92, 28, 12, 0.55) 0 14%, transparent 34%),
+    radial-gradient(ellipse at 38% 68%, rgba(124, 48, 20, 0.6) 0 16%, transparent 38%),
+    radial-gradient(circle at 16% 76%, rgba(255, 246, 235, 0.95) 0 6%, transparent 13%),
+    radial-gradient(circle at 82% 78%, rgba(255, 240, 225, 0.7) 0 5%, transparent 11%),
+    radial-gradient(circle at 50% 50%, #d86a3c 0 55%, #94391c 78%, #351006 100%);
+  background-size: 200% 200%;
+  animation: marsSurface 34s linear infinite;
+  box-shadow:
+    inset -24px -14px 32px rgba(0, 0, 0, 0.78),
+    inset 10px 8px 20px rgba(255, 205, 160, 0.2),
+    0 0 42px rgba(224, 90, 43, 0.3);
+}
+
+@keyframes marsSurface {
+  from { background-position: 0 0; }
+  to { background-position: 200% 0; }
+}
+
+body.page-us .orb.titan {
+  background:
+    radial-gradient(ellipse at 50% 16%, rgba(255, 232, 165, 0.7) 0 10%, transparent 26%),
+    radial-gradient(ellipse at 50% 56%, rgba(198, 124, 42, 0.45) 0 26%, transparent 52%),
+    radial-gradient(circle at 50% 50%, #f4c66d 0 54%, #cf8a2f 78%, #6b3d0c 100%);
+  background-size: 140% 140%;
+  animation: titanHaze 26s ease-in-out infinite alternate;
+  box-shadow:
+    inset -22px -12px 30px rgba(0, 0, 0, 0.62),
+    inset 12px 8px 24px rgba(255, 235, 170, 0.3),
+    0 0 48px rgba(241, 180, 70, 0.38);
+}
+
+@keyframes titanHaze {
+  from { background-position: 0 0; }
+  to { background-position: 18% 0; }
+}
+
+@media (max-width: 800px) {
+  body.page-us .zodiac-stage,
+  body.page-us .zodiac-result { grid-template-columns: 1fr; }
+  body.page-us .zodiac-section { padding: 24px 20px; }
+}
+
+/* ==========================================================================
+   PAGE 17: DOCUMENTS — ПАСПОРТНЫЙ КОНТРОЛЬ
+   ========================================================================== */
+body.page-documents {
+  --doc-paper: #f2efe6;
+  --doc-card: #fffdf7;
+  --doc-ink: #1f2733;
+  --doc-muted: #66717d;
+  --doc-blue: #245a8c;
+  --doc-red: #ba0c2f;
+  --doc-line: rgba(36, 90, 140, 0.25);
+  margin: 0;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(36, 90, 140, 0.14), transparent 70%),
+    var(--doc-paper);
+  color: var(--doc-ink);
+  font-family: Georgia, serif;
+}
+
+body.page-documents::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(#9aa8b6 0.6px, transparent 0.6px);
+  background-size: 9px 9px;
+  z-index: -1;
+}
+
+body.page-documents main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 20px auto;
+}
+
+.doc-header {
+  width: min(1180px, calc(100% - 40px));
+  margin: 22px auto 0;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid var(--doc-line);
+  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.88);
+}
+
+.doc-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.doc-brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--doc-line);
+  border-radius: 50%;
+  color: var(--doc-blue);
+}
+
+.doc-header .brand b { font: 800 13px Arial, sans-serif; letter-spacing: 0.14em; }
+.doc-header .brand small { display: block; margin-top: 3px; font: 9px Arial, sans-serif; letter-spacing: 0.18em; color: var(--doc-muted); }
+body.page-documents .chapter-badge { color: var(--doc-blue); }
+
+.doc-layer {
+  margin: 18px 0;
+  padding: 32px;
+  background: var(--doc-card);
+  border: 1px solid var(--doc-line);
+  border-radius: 18px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 12px 28px rgba(31, 39, 51, 0.08);
+}
+
+.doc-eyebrow,
+.doc-section-head > span {
+  font: 700 0.66rem Arial, sans-serif;
+  letter-spacing: 0.2em;
+  color: var(--doc-blue);
+}
+
+.flag-ru { background: linear-gradient(90deg, #fff 0 33.33%, #0039a6 33.33% 66.66%, #d52b1e 66.66%); }
+
+.doc-hero h1 { margin: 12px 0 14px; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
+.doc-hero h1 small { display: block; margin-top: 8px; font-size: 0.36em; letter-spacing: 0.22em; color: var(--doc-red); }
+.doc-hero p { max-width: 660px; line-height: 1.8; color: var(--doc-muted); }
+
+.doc-ticket {
+  margin-top: 24px;
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 2px dashed var(--doc-blue);
+  border-radius: 12px;
+  background: #fff;
+}
+.doc-ticket span { font: 700 0.66rem Arial, sans-serif; letter-spacing: 0.2em; color: var(--doc-red); }
+.doc-ticket b { font: 800 1.1rem Arial, sans-serif; letter-spacing: 0.08em; }
+.doc-ticket small { font: 0.75rem Arial, sans-serif; color: var(--doc-muted); }
+
+.doc-section-head { margin-bottom: 22px; }
+.doc-section-head h2 { margin: 8px 0 6px; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.doc-section-head p { color: var(--doc-muted); line-height: 1.7; margin: 0; }
+
+/* паспорта */
+.passport-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.passport-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--doc-line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--doc-ink);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.passport-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(31, 39, 51, 0.1); }
+.passport-country { grid-column: 1 / -1; font: 700 0.65rem Arial, sans-serif; letter-spacing: 0.16em; color: var(--doc-blue); }
+.passport-photo {
+  width: 64px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(150deg, #245a8c, #8fb4d4);
+  color: #fff;
+  font: 700 2rem Georgia, serif;
+}
+.passport-fields { display: grid; gap: 4px; align-content: center; }
+.passport-fields small { font: 0.62rem Arial, sans-serif; letter-spacing: 0.12em; color: var(--doc-muted); }
+.passport-fields b { font-size: 1.05rem; }
+.passport-status {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 5px 10px;
+  border: 1px solid var(--doc-line);
+  border-radius: 999px;
+  font: 700 0.62rem Arial, sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--doc-muted);
+}
+.passport-card.is-verified .passport-status { border-color: var(--doc-blue); color: var(--doc-blue); background: rgba(36, 90, 140, 0.08); }
+
+/* декларация */
+.declaration-box { display: grid; gap: 18px; }
+.declaration-items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.decl-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--doc-line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.decl-item input { width: 18px; height: 18px; accent-color: var(--doc-blue); }
+.declaration-progress { display: grid; gap: 8px; font: 0.78rem Arial, sans-serif; color: var(--doc-muted); }
+.decl-bar { height: 6px; border-radius: 99px; background: rgba(36, 90, 140, 0.14); overflow: hidden; }
+.decl-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--doc-blue), var(--doc-red)); transition: width 0.35s ease; }
+.decl-status { padding: 14px 16px; border-left: 3px solid var(--doc-line); background: #fff; color: var(--doc-muted); line-height: 1.6; }
+.decl-status.is-ready { border-left-color: var(--doc-blue); color: var(--doc-ink); }
+
+/* свидетельство */
+.doc-certificate { position: relative; }
+.doc-certificate.is-locked .cert-body { opacity: 0.2; filter: grayscale(1); pointer-events: none; }
+.doc-certificate:not(.is-locked) .cert-lock { display: none; }
+
+.cert-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+  border-radius: 18px;
+  background: rgba(255, 253, 247, 0.55);
+}
+.cert-lock span { font: 800 1.2rem Arial, sans-serif; letter-spacing: 0.16em; color: var(--doc-red); }
+.cert-lock small { color: var(--doc-muted); font: 0.85rem Arial, sans-serif; }
+
+.cert-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--doc-blue);
+}
+.cert-title span { font: 800 0.85rem Arial, sans-serif; letter-spacing: 0.12em; }
+.cert-title small { font: 0.7rem Arial, sans-serif; color: var(--doc-muted); letter-spacing: 0.1em; }
+
+.cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cert-person { padding: 18px; border: 1px solid var(--doc-line); border-radius: 12px; background: #fff; }
+.cert-person > span { font: 700 0.65rem Arial, sans-serif; letter-spacing: 0.18em; color: var(--doc-blue); }
+.cert-person h3 { margin: 8px 0 4px; font-size: 1.15rem; }
+.cert-person p { margin: 0 0 14px; color: var(--doc-muted); font-size: 0.9rem; }
+.cert-person fieldset { border: 1px dashed var(--doc-line); border-radius: 8px; padding: 12px; }
+.cert-person legend { font: 700 0.7rem Arial, sans-serif; letter-spacing: 0.1em; color: var(--doc-muted); padding: 0 6px; }
+.cert-person label { display: block; padding: 5px 0; cursor: pointer; font-size: 0.95rem; }
+.cert-person input { accent-color: var(--doc-blue); }
+.cert-person input:disabled + * { opacity: 0.6; }
+
+.cert-result { margin: 20px 0; padding: 16px 18px; background: rgba(36, 90, 140, 0.07); border-radius: 10px; line-height: 1.7; }
+.cert-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+.doc-btn {
+  padding: 13px 20px;
+  border: 1px solid var(--doc-blue);
+  border-radius: 10px;
+  background: var(--doc-blue);
+  color: #fff;
+  font: 700 0.74rem Arial, sans-serif;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.doc-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.doc-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.cert-stamp {
+  display: inline-grid;
+  place-items: center;
+  text-align: center;
+  width: 150px;
+  height: 150px;
+  border: 4px double var(--doc-red);
+  border-radius: 50%;
+  color: var(--doc-red);
+  font: 800 1rem Arial, sans-serif;
+  letter-spacing: 0.1em;
+  transform: rotate(-12deg);
+  animation: docStampIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+.cert-stamp[hidden] { display: none; }
+.cert-stamp small { font-size: 0.7rem; letter-spacing: 0.14em; }
+
+@keyframes docStampIn {
+  from { opacity: 0; transform: scale(2.2) rotate(-22deg); }
+  to { opacity: 0.92; transform: scale(1) rotate(-12deg); }
+}
+
+.cert-agreement {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--doc-red);
+  background: rgba(186, 12, 47, 0.06);
+  line-height: 1.7;
+}
+.cert-agreement[hidden] { display: none; }
+
+body.page-documents .chapter-next { color: var(--doc-ink); border-color: var(--doc-blue); }
+body.page-documents .chapter-next::before { background: var(--doc-blue); }
+body.page-documents .chapter-next a { border-color: var(--doc-blue); color: var(--doc-blue); }
+body.page-documents .chapter-next a:hover { background: rgba(36, 90, 140, 0.1); }
+
+/* модальное досье */
+.doc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 20, 30, 0.72);
+  backdrop-filter: blur(4px);
+}
+.doc-modal[hidden] { display: none; }
+.doc-modal-box {
+  position: relative;
+  width: min(460px, 100%);
+  padding: 26px;
+  border: 4px double var(--doc-blue);
+  border-radius: 14px;
+  background: var(--doc-card);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+.doc-modal-close { position: absolute; top: 12px; right: 14px; border: 0; background: none; font-size: 1.5rem; cursor: pointer; color: var(--doc-muted); }
+.doc-modal-label { font: 700 0.66rem Arial, sans-serif; letter-spacing: 0.2em; color: var(--doc-red); }
+.doc-modal-box h3 { margin: 10px 0 18px; font-size: 1.5rem; }
+.doc-dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0 0 22px; font-size: 0.95rem; }
+.doc-dl dt { font: 700 0.7rem Arial, sans-serif; letter-spacing: 0.1em; color: var(--doc-muted); }
+.doc-dl dd { margin: 0; }
+
+.doc-footer { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 40px; border-top: 1px solid var(--doc-line); text-align: center; font: 0.75rem Arial, sans-serif; letter-spacing: 0.14em; color: var(--doc-muted); }
+
+@media (max-width: 800px) {
+  .doc-layer { padding: 24px 20px; }
+  .passport-grid,
+  .declaration-items,
+  .cert-grid { grid-template-columns: 1fr; }
+  .doc-header { flex-wrap: wrap; }
+}
+
+/* ==========================================================================
+   PAGE 18: ПОЛНОЕ СВИДЕТЕЛЬСТВО ПОСЛЕ СОГЛАСОВАНИЯ
+   ========================================================================== */
+.full-certificate {
+  position: relative;
+  margin-top: 20px;
+  padding: 28px 30px 150px;
+  border: 4px double var(--doc-blue);
+  border-radius: 8px;
+  background: #fffdf7;
+  box-shadow: 0 16px 36px rgba(31, 39, 51, 0.12);
+  animation: docPaperIn 0.6s ease both;
+}
+.full-certificate[hidden] { display: none; }
+
+@keyframes docPaperIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+.fc-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--doc-blue);
+}
+.fc-head span { font: 800 0.85rem Arial, sans-serif; letter-spacing: 0.12em; }
+.fc-head small { font: 0.7rem Arial, sans-serif; letter-spacing: 0.1em; color: var(--doc-muted); }
+
+.fc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+.fc-meta > div { padding: 12px 14px; border-radius: 8px; background: rgba(36, 90, 140, 0.06); }
+.fc-meta small { display: block; font: 700 0.62rem Arial, sans-serif; letter-spacing: 0.14em; color: var(--doc-muted); }
+.fc-meta b { display: block; margin-top: 6px; font-size: 1.05rem; }
+
+.fc-section-title {
+  margin: 22px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--doc-line);
+  font: 700 0.72rem Arial, sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--doc-blue);
+}
+
+.fc-person-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--doc-line);
+}
+.fc-person-row span { font: 700 0.62rem Arial, sans-serif; letter-spacing: 0.12em; color: var(--doc-muted); }
+.fc-person-row b { font-size: 1.02rem; }
+
+.fc-text { line-height: 1.8; margin: 10px 0; }
+
+.fc-signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.fc-signature { border-top: 1px solid var(--doc-ink); padding-top: 8px; font: 0.8rem Arial, sans-serif; color: var(--doc-muted); }
+
+.fc-stamp {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  width: 140px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 4px double var(--doc-red);
+  border-radius: 50%;
+  color: var(--doc-red);
+  font: 800 0.9rem Arial, sans-serif;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  transform: rotate(-14deg);
+  opacity: 0.9;
+}
+
+@media (max-width: 800px) {
+  .fc-meta,
+  .fc-signatures { grid-template-columns: 1fr; }
+  .fc-person-row { grid-template-columns: 1fr; }
+  .full-certificate { padding: 24px 20px; }
+  .fc-stamp { position: static; margin: 24px auto 0; }
+}
+
+/* ==========================================================================
+   PAGE 19: ORIGIN DOT · INTERNATIONAL PASSPORTS · DECEPTICON NETWORK / SCAN
+   ========================================================================== */
+
+/* вместо перелёта — только красная точка России */
+.plane-transition--origin { animation-duration: 1.7s; }
+.plane-transition--origin .route-card { animation-duration: 1.7s; }
+
+.route-node--origin {
+  fill: #ba0c2f;
+  stroke: #ba0c2f;
+  filter: drop-shadow(0 0 12px rgba(186, 12, 47, 0.9));
+  animation: originPulse 1s ease-in-out infinite;
+}
+
+@keyframes originPulse {
+  0%, 100% { opacity: 0.75; filter: drop-shadow(0 0 10px rgba(186, 12, 47, 0.8)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 22px rgba(186, 12, 47, 1)); }
+}
+
+/* загранпаспорта */
+.doc-international { position: relative; }
+.doc-international.is-locked .intl-grid { opacity: 0.2; filter: grayscale(1); pointer-events: none; }
+.doc-international:not(.is-locked) .intl-lock { display: none; }
+
+.intl-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+  border-radius: 18px;
+  background: rgba(255, 253, 247, 0.55);
+}
+.intl-lock span { font: 800 1.1rem Arial, sans-serif; letter-spacing: 0.14em; color: var(--doc-red); }
+.intl-lock small { color: var(--doc-muted); font: 0.85rem Arial, sans-serif; }
+
+.intl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.intl-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  border: 1px solid var(--doc-line);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff, #f7f4ea);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.intl-card::before {
+  content: "ЗАГРАНПАСПОРТ";
+  position: absolute;
+  right: -34px;
+  top: 26px;
+  transform: rotate(90deg);
+  font: 800 0.62rem Arial, sans-serif;
+  letter-spacing: 0.2em;
+  color: rgba(36, 90, 140, 0.12);
+}
+.intl-card > span { font: 700 0.65rem Arial, sans-serif; letter-spacing: 0.16em; color: var(--doc-blue); }
+.intl-data { display: grid; gap: 4px; margin: 14px 0 18px; }
+.intl-data small { font: 0.62rem Arial, sans-serif; letter-spacing: 0.12em; color: var(--doc-muted); }
+.intl-data b { font-size: 1rem; }
+.intl-card.is-verified { border-color: var(--doc-blue); box-shadow: inset 0 0 0 2px rgba(36, 90, 140, 0.12); }
+.intl-badge { display: inline-block; margin-left: 8px; padding: 3px 8px; border-radius: 999px; font: 700 0.6rem Arial, sans-serif; letter-spacing: 0.12em; background: rgba(36, 90, 140, 0.1); color: var(--doc-blue); }
+
+.intl-status { margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--doc-line); background: #fff; color: var(--doc-muted); line-height: 1.6; }
+.intl-status.is-ready { border-left-color: var(--doc-blue); color: var(--doc-ink); }
+
+/* интерактивная сеть десептиконов */
+#command { position: relative; }
+.command-network { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#command .sectionhead,
+#command .grid { position: relative; z-index: 1; }
+
+.command-network .link {
+  fill: none;
+  stroke: rgba(185, 167, 255, 0.16);
+  stroke-width: 2;
+  transition: opacity 0.3s ease, stroke 0.3s ease, filter 0.3s ease;
+}
+
+.command-network.is-megatron .link--m-d,
+.command-network.is-megatron .link--m-s,
+.command-network.is-dreadwing .link--m-d,
+.command-network.is-dreadwing .link--d-s,
+.command-network.is-soundwave .link--m-s,
+.command-network.is-soundwave .link--d-s {
+  opacity: 1;
+  stroke: #b9a7ff;
+  filter: drop-shadow(0 0 6px rgba(185, 167, 255, 0.9));
+}
+
+#command .card[data-unit] { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+#command .card[data-unit]:hover { transform: translateY(-4px); box-shadow: 0 0 24px rgba(185, 167, 255, 0.28); }
+
+/* сканер кибертронской формы */
+.decepticon-modal-img-container { position: relative; overflow: hidden; }
+.decepticon-modal-img-container.is-scanning::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ff4d6d, #b9a7ff, transparent);
+  box-shadow: 0 0 14px rgba(255, 77, 109, 0.9);
+  animation: cyberScan 2.2s linear infinite;
+}
+.decepticon-modal-img-container.is-scanning img { animation: scanTint 2.2s ease-in-out infinite alternate; }
+
+@keyframes cyberScan {
+  from { top: -10px; }
+  to { top: 100%; }
+}
+@keyframes scanTint {
+  from { filter: brightness(0.9) saturate(0.9); }
+  to { filter: brightness(1.12) saturate(1.1); }
+}
+
+@media (max-width: 800px) {
+  .intl-grid { grid-template-columns: 1fr; }
+  #command .command-network { opacity: 0.5; }
+}
+
+/* ==========================================================================
+   PAGE 20: PROGRESSIVE ROUTES · DISTINCT TRAVEL SCHEMES · TEASER BUTTONS
+   ========================================================================== */
+.route-line--past { opacity: 0.3; stroke: #0065bd; stroke-dasharray: 4 8; }
+
+/* Германия — жёсткое расписание Deutsche Bahn */
+body.page-deutschland .map-panel {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 78px, rgba(255, 255, 255, 0.04) 78px 79px),
+    linear-gradient(135deg, #1c1d1f, #2b2c2e);
+  border-left: 8px solid #d00000;
+  border-radius: 2px;
+}
+body.page-deutschland .maproute {
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 26px 0 18px;
+  padding-top: 14px;
+  border-top: 3px solid #ffce00;
+  border-bottom: 1px solid #817b70;
+}
+body.page-deutschland .maproute .stop {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #817b70;
+  border-right: 0;
+  border-radius: 0;
+  background: #fffdf7;
+  color: #111;
+  padding: 14px 8px;
+}
+body.page-deutschland .maproute .stop:last-of-type { border-right: 1px solid #817b70; }
+body.page-deutschland .maproute .stop small { color: #d00000; }
+body.page-deutschland .maproute .arrow { color: #ffce00; font-size: 1.1rem; }
+
+/* Италия — извилистая открыточная дорога */
+body.page-italia .map {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(0, 140, 69, 0.35), transparent 55%),
+    linear-gradient(135deg, #173b2c, #2a1f1c);
+  border-left: 8px solid #cd212a;
+  border-radius: 22px;
+}
+body.page-italia .route { flex-wrap: nowrap; gap: 8px; margin: 22px 0; }
+body.page-italia .route .station {
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  border: 1px dashed #e5c477;
+  background: rgba(255, 248, 235, 0.1);
+  padding: 14px 8px;
+  transform: rotate(-2deg);
+}
+body.page-italia .route .station:nth-of-type(even) { transform: rotate(2deg); }
+body.page-italia .route .station small { color: #8ce0b0; }
+body.page-italia .route .arrow { color: #e5c477; font-size: 1.1rem; transform: rotate(-18deg); }
+
+/* Норвегия — полярная карта с координатами */
+body.page-norway #route {
+  background-image:
+    linear-gradient(rgba(0, 101, 189, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 101, 189, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+body.page-norway #route .nk-stops::before {
+  background: repeating-linear-gradient(180deg, #ba0c2f 0 8px, #ffffff 8px 16px, #0065bd 16px 24px);
+}
+body.page-norway #route .nk-section-head p { position: relative; padding-right: 110px; }
+body.page-norway #route .nk-section-head p::after {
+  content: "69°N · 18°E";
+  position: absolute;
+  right: 0;
+  top: 0;
+  font: 700 0.62rem Arial, sans-serif;
+  letter-spacing: 0.12em;
+  color: #ba0c2f;
+}
+
+/* кнопки переходов в стиле своего слоя */
+body.page-deutschland .next-teaser--de .action,
+body.page-deutschland .next-teaser--de .btn {
+  display: inline-block;
+  padding: 14px 22px;
+  background: #d00000;
+  color: #fff !important;
+  border: 2px solid #111;
+  border-radius: 0;
+  font: 800 0.76rem Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 5px 5px 0 #ffce00;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+body.page-deutschland .next-teaser--de .action:hover,
+body.page-deutschland .next-teaser--de .btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 #ffce00; }
+
+body.page-italia .next-teaser--it .btn,
+body.page-italia .next-teaser--it .action {
+  display: inline-block;
+  padding: 14px 26px;
+  background: linear-gradient(90deg, #007a3d, #00a657);
+  color: #fff !important;
+  border: 1px solid #006b38;
+  border-radius: 999px;
+  font: 800 0.76rem Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 20px rgba(0, 122, 61, 0.32);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+body.page-italia .next-teaser--it .btn:hover,
+body.page-italia .next-teaser--it .action:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 14px 24px rgba(0, 122, 61, 0.38); }
+
+@media (max-width: 800px) {
+  body.page-deutschland .maproute,
+  body.page-italia .route { flex-wrap: wrap; }
+  body.page-norway #route .nk-section-head p { padding-right: 0; }
+  body.page-norway #route .nk-section-head p::after { position: static; display: block; margin-top: 6px; }
+}
+
+/* ==========================================================================
+   PAGE 21: ATLAS — ШТАМПЫ, БЛОКНОТ, АЛЬБОМ БУДУЩЕГО
+   ========================================================================== */
+body.page-atlas {
+  --atlas-paper: #f4f0e6;
+  --atlas-card: #fffdf7;
+  --atlas-ink: #1f2733;
+  --atlas-muted: #6b7580;
+  --atlas-blue: #245a8c;
+  --atlas-red: #ba0c2f;
+  --atlas-line: rgba(31, 39, 51, 0.16);
+  margin: 0;
+  background:
+    radial-gradient(1000px 500px at 80% -10%, rgba(36, 90, 140, 0.13), transparent 70%),
+    var(--atlas-paper);
+  color: var(--atlas-ink);
+  font-family: Georgia, serif;
+}
+
+body.page-atlas main { width: min(1180px, calc(100% - 40px)); margin: 20px auto; }
+
+.atlas-header {
+  width: min(1180px, calc(100% - 40px));
+  margin: 22px auto 0;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.88);
+}
+.atlas-header .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.atlas-brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--atlas-line); border-radius: 50%; color: var(--atlas-blue); }
+.atlas-header .brand b { font: 800 13px Arial, sans-serif; letter-spacing: 0.14em; }
+.atlas-header .brand small { display: block; margin-top: 3px; font: 9px Arial, sans-serif; letter-spacing: 0.18em; color: var(--atlas-muted); }
+body.page-atlas .chapter-badge { color: var(--atlas-blue); }
+
+.atlas-layer {
+  margin: 18px 0;
+  padding: 32px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 18px;
+  background: var(--atlas-card);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 12px 28px rgba(31, 39, 51, 0.08);
+}
+
+.atlas-eyebrow,
+.atlas-head > span { font: 700 0.66rem Arial, sans-serif; letter-spacing: 0.2em; color: var(--atlas-blue); }
+.atlas-head { margin-bottom: 22px; }
+.atlas-head h2 { margin: 8px 0 6px; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.atlas-head p { margin: 0; color: var(--atlas-muted); line-height: 1.7; }
+
+.flag-all {
+  background: linear-gradient(90deg,
+    #fff 0 8.33%, #0039a6 8.33% 16.66%, #d52b1e 16.66% 25%,
+    #111 25% 33.33%, #d00000 33.33% 41.66%, #ffce00 41.66% 50%,
+    #008c45 50% 58.33%, #fff 58.33% 66.66%, #cd212a 66.66% 75%,
+    #ba0c2f 75% 83.33%, #fff 83.33% 91.66%, #0065bd 91.66%);
+}
+
+.atlas-hero h1 { margin: 12px 0 14px; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; }
+.atlas-hero h1 small { display: block; margin-top: 8px; font-size: 0.36em; letter-spacing: 0.22em; color: var(--atlas-blue); }
+.atlas-hero p { max-width: 660px; line-height: 1.8; color: var(--atlas-muted); }
+.atlas-ticket { margin-top: 24px; display: grid; gap: 4px; padding: 16px 20px; border: 2px dashed var(--atlas-blue); border-radius: 12px; background: #fff; }
+.atlas-ticket span { font: 700 0.66rem Arial, sans-serif; letter-spacing: 0.2em; color: var(--atlas-red); }
+.atlas-ticket b { font: 800 1.05rem Arial, sans-serif; letter-spacing: 0.08em; }
+
+/* штампы */
+.stamp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stamp-card { position: relative; min-height: 200px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 900px; transform-style: preserve-3d; transition: transform 0.55s ease; text-align: left; }
+.stamp-card.is-flipped { transform: rotateY(180deg); }
+.stamp-card-face,
+.stamp-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 18px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.stamp-card-face b { font: 800 0.9rem Arial, sans-serif; letter-spacing: 0.1em; }
+.stamp-card-face small { font: 0.75rem Arial, sans-serif; color: var(--atlas-muted); }
+.round-stamp { width: 78px; height: 78px; display: grid; place-items: center; border: 3px double var(--atlas-red); border-radius: 50%; color: var(--atlas-red); font: 800 1.1rem Arial, sans-serif; transform: rotate(-10deg); }
+.round-stamp small { font-size: 0.52rem; letter-spacing: 0.12em; }
+.stamp-card[data-country="germany"] .round-stamp { color: #d00000; border-color: #d00000; }
+.stamp-card[data-country="italy"] .round-stamp { color: #008c45; border-color: #008c45; }
+.stamp-card[data-country="norway"] .round-stamp { color: #0065bd; border-color: #0065bd; }
+.stamp-card-back { transform: rotateY(180deg); background: #fff8ec; font-size: 0.9rem; line-height: 1.7; color: var(--atlas-ink); }
+
+/* блокнот */
+.notebook-tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--atlas-blue); }
+.notebook-tab { padding: 12px 18px; border: 1px solid var(--atlas-line); border-bottom: 0; border-radius: 10px 10px 0 0; background: #eee8d8; color: var(--atlas-ink); cursor: pointer; font: 700 0.85rem Arial, sans-serif; }
+.notebook-tab.is-active { background: var(--atlas-blue); color: #fff; }
+.notebook-page { display: none; grid-template-columns: 240px 1fr; gap: 20px; padding: 22px; border: 1px solid var(--atlas-line); border-top: 0; border-radius: 0 0 14px 14px; background: #fffdf7; align-items: center; }
+.notebook-page.is-active { display: grid; animation: notebookIn 0.4s ease both; }
+.notebook-page[data-page="germany"] { border-left: 5px solid #d00000; }
+.notebook-page[data-page="italy"] { border-left: 5px solid #008c45; }
+.notebook-page[data-page="norway"] { border-left: 5px solid #0065bd; }
+.notebook-page img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
+.notebook-page span { font: 700 0.66rem Arial, sans-serif; letter-spacing: 0.16em; color: var(--atlas-blue); }
+.notebook-page h3 { margin: 8px 0; font-size: 1.4rem; }
+.notebook-page p { margin: 0; line-height: 1.8; color: var(--atlas-muted); }
+@keyframes notebookIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* альбом будущего */
+.family-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.family-card { display: grid; grid-template-columns: 160px 1fr; gap: 18px; padding: 18px; border: 1px solid var(--atlas-line); border-radius: 16px; background: #fffdf7; }
+.family-card img { width: 160px; height: 220px; object-fit: cover; border-radius: 12px; }
+.family-fields { display: grid; gap: 10px; align-content: start; }
+.family-fields > span { font: 700 0.66rem Arial, sans-serif; letter-spacing: 0.18em; color: var(--atlas-blue); }
+.family-fields label { display: grid; gap: 6px; font: 0.8rem Arial, sans-serif; color: var(--atlas-muted); }
+.family-fields input,
+.family-fields select { width: 100%; padding: 10px 12px; border: 1px solid var(--atlas-line); border-radius: 8px; font: inherit; background: #fff; color: var(--atlas-ink); }
+.family-patronymic { padding: 10px 12px; border-radius: 8px; background: rgba(36, 90, 140, 0.07); font: 0.85rem Arial, sans-serif; }
+.family-actions { margin-top: 20px; text-align: center; }
+.atlas-btn { padding: 14px 26px; border: 0; border-radius: 999px; background: linear-gradient(90deg, #ba0c2f, #d00000); color: #fff; font: 800 0.76rem Arial, sans-serif; letter-spacing: 0.14em; cursor: pointer; box-shadow: 0 10px 22px rgba(186, 12, 47, 0.3); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.atlas-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(186, 12, 47, 0.36); }
+.family-result { margin-top: 20px; padding: 18px 20px; border: 1px dashed var(--atlas-blue); border-radius: 12px; background: #fff; line-height: 1.8; }
+.family-result[hidden] { display: none; }
+
+body.page-atlas .chapter-next { color: var(--atlas-ink); border-color: var(--atlas-blue); }
+body.page-atlas .chapter-next::before { background: linear-gradient(90deg, #ba0c2f, #ffce00, #008c45); }
+body.page-atlas .chapter-next a { border-color: var(--atlas-blue); color: var(--atlas-blue); }
+body.page-atlas .chapter-next a:hover { background: rgba(36, 90, 140, 0.1); }
+.atlas-footer { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 24px 0 40px; border-top: 1px solid var(--atlas-line); text-align: center; font: 0.75rem Arial, sans-serif; letter-spacing: 0.14em; color: var(--atlas-muted); }
+
+@media (max-width: 800px) {
+  .atlas-layer { padding: 24px 20px; }
+  .stamp-grid { grid-template-columns: 1fr 1fr; }
+  .family-grid { grid-template-columns: 1fr; }
+  .family-card { grid-template-columns: 120px 1fr; }
+  .family-card img { width: 120px; height: 180px; }
+}
+
+/* ==========================================================================
+   PAGE 22: REALISTIC FLIP NOTEBOOKS
+   ========================================================================== */
+.notebook {
+  position: relative;
+  margin-top: 8px;
+  padding: 18px 18px 0 34px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #d9c7a8, #f0e2c8);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 14px 30px rgba(31, 39, 51, 0.14);
+}
+.notebook[hidden] { display: none; }
+
+.notebook-cover {
+  position: absolute;
+  left: 8px;
+  top: 16px;
+  bottom: 56px;
+  width: 20px;
+  border-radius: 8px 0 0 8px;
+  background: repeating-linear-gradient(180deg, #8a3b32 0 14px, #a85245 14px 28px);
+}
+
+.notebook-stack { position: relative; height: 340px; perspective: 1400px; }
+
+.notebook-sheet {
+  position: absolute;
+  inset: 0;
+  display: none;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.notebook-sheet.is-active { display: block; z-index: 2; }
+.notebook-sheet.is-flipped { transform: rotateY(-180deg); }
+
+.sheet-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 22px 26px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(36, 90, 140, 0.07) 31px 32px),
+    #fffdf7;
+  box-shadow: 0 8px 22px rgba(31, 39, 51, 0.1);
+}
+.sheet-back { transform: rotateY(180deg); background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(186, 12, 47, 0.06) 31px 32px), #fff8ec; }
+
+.sheet-photo img { width: 100%; height: 230px; object-fit: cover; border-radius: 10px; box-shadow: 0 6px 14px rgba(31, 39, 51, 0.2); }
+.sheet-copy { display: grid; gap: 10px; align-content: center; }
+.sheet-copy > span { font: 700 0.66rem Arial, sans-serif; letter-spacing: 0.16em; color: var(--atlas-blue); }
+.sheet-copy h3 { margin: 0; font-size: 1.7rem; }
+.sheet-copy p { margin: 0; line-height: 1.8; color: var(--atlas-muted); }
+.sheet-stamp { justify-self: start; margin-top: 4px; padding: 6px 12px; border: 2px dashed var(--atlas-red); border-radius: 4px; color: var(--atlas-red); font: 800 0.68rem Arial, sans-serif; letter-spacing: 0.14em; transform: rotate(-4deg); }
+.sheet-sign { margin-top: 6px; font: italic 0.95rem Georgia, serif; color: var(--atlas-blue); }
+
+.notebook-controls { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 0 6px; }
+.notebook-nav { padding: 9px 14px; border: 1px solid var(--atlas-line); border-radius: 8px; background: #fffdf7; color: var(--atlas-ink); cursor: pointer; font: 700 0.75rem Arial, sans-serif; transition: transform 0.18s ease, background 0.18s ease; }
+.notebook-nav:hover { transform: translateY(-2px); background: #fff; }
+.notebook-nav--wide { min-width: 170px; }
+.notebook-counter { font: 700 0.75rem Arial, sans-serif; color: var(--atlas-muted); min-width: 44px; text-align: center; }
+
+.notebook--children .notebook-stack { height: 360px; }
+.notebook--children .sheet-face { border-left: 5px solid #ba0c2f; }
+.notebook--children .notebook-sheet[data-sheet="1"] .sheet-face { border-left-color: #0065bd; }
+.notebook--children .notebook-sheet[data-sheet="2"] .sheet-face { border-left-color: #008c45; }
+
+@media (max-width: 800px) {
+  .notebook { padding: 16px 12px 0 28px; }
+  .notebook-stack,
+  .notebook--children .notebook-stack { height: 520px; }
+  .sheet-face { grid-template-columns: 1fr; align-content: start; gap: 14px; }
+  .sheet-photo img { height: 180px; }
+  .sheet-copy h3 { font-size: 1.35rem; }
+}
+
+/* ==========================================================================
+   PAGE 23: ФОТОАЛЬБОМ СЕМЬИ
+   ========================================================================== */
+.photo-album { margin-top: 8px; }
+.photo-album[hidden] { display: none; }
+
+.album-controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 14px; }
+.album-nav { padding: 9px 18px; border: 1px solid var(--atlas-line); border-radius: 999px; background: #fffdf7; color: var(--atlas-ink); cursor: pointer; font: 700 0.78rem Arial, sans-serif; }
+.album-nav:hover { background: #fff; transform: translateY(-2px); }
+.album-counter { font: 700 0.78rem Arial, sans-serif; color: var(--atlas-muted); min-width: 44px; text-align: center; }
+
+.album-spreads { position: relative; }
+.album-spread { display: none; grid-template-columns: 1fr 1fr; min-height: 620px; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 36px rgba(31, 39, 51, 0.16); }
+.album-spread.is-active { display: grid; animation: albumSpreadIn 0.5s ease both; }
+@keyframes albumSpreadIn {
+  from { opacity: 0; transform: translateX(24px) rotateY(-5deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.album-page { position: relative; padding: 28px; overflow: hidden; }
+.album-page--photo { display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #f6e3d8, #eee6d8); }
+.album-page--photo::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#d8a9a0 0.8px, transparent 0.8px); background-size: 14px 14px; opacity: 0.35; }
+.album-page--text { background: linear-gradient(180deg, #fffdf7, #fff8ec); }
+
+.album-photo { position: relative; z-index: 1; width: 100%; max-width: 420px; padding: 10px 10px 34px; background: #fff; box-shadow: 0 8px 22px rgba(31, 39, 51, 0.22); transform: rotate(-2deg); }
+.album-photo img { display: block; width: 100%; height: 320px; object-fit: contain; background: #efe7dc; }
+.album-photo-caption { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: 0.85rem; color: #8a5a4f; }
+
+.album-collage { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 420px; }
+.album-collage img { width: 100%; height: auto; object-fit: contain; background: #fff; padding: 6px; box-shadow: 0 6px 16px rgba(31, 39, 51, 0.2); }
+.album-collage img:first-child { grid-column: 1 / 3; transform: rotate(-1deg); }
+.album-collage img:nth-child(2) { transform: rotate(2deg); }
+.album-collage img:nth-child(3) { transform: rotate(-2deg); }
+
+.album-date { font: 700 0.68rem Arial, sans-serif; letter-spacing: 0.16em; color: var(--atlas-blue); }
+.album-page--text h3 { margin: 8px 0 14px; font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: 1.9rem; color: #b04a6a; }
+.album-page--text p { margin: 0 0 12px; line-height: 1.85; font-family: Georgia, serif; font-size: 0.95rem; color: var(--atlas-ink); }
+
+.margin-note { margin-top: 16px; padding: 12px 14px; border-left: 3px solid #d9a441; background: rgba(255, 235, 180, 0.35); font-family: "Comic Sans MS", "Segoe Print", cursive; font-size: 0.85rem; color: #7a5a2a; transform: rotate(-1deg); }
+
+.washi-tape { position: absolute; top: 18px; left: 50%; width: 120px; height: 26px; background: rgba(255, 180, 190, 0.7); transform: translateX(-50%) rotate(-6deg); z-index: 3; box-shadow: 0 2px 6px rgba(31, 39, 51, 0.12); }
+.washi-tape--two { background: rgba(150, 200, 255, 0.7); transform: translateX(-50%) rotate(5deg); }
+.paperclip { position: absolute; top: 8px; right: 26px; width: 22px; height: 64px; border: 3px solid #9aa7b2; border-radius: 12px; z-index: 4; transform: rotate(10deg); }
+.paperclip::after { content: ""; position: absolute; inset: 6px 4px; border: 2px solid #9aa7b2; border-radius: 8px; }
+.paperclip--right { right: auto; left: 26px; transform: rotate(-10deg); }
+.album-sticker { position: absolute; z-index: 3; font-size: 30px; }
+.album-sticker--star { right: 24px; bottom: 24px; color: #e0a92e; }
+.album-sticker--heart { left: 24px; bottom: 20px; color: #d95b8a; }
+
+/* общий цвет двух Львов — золотисто-жёлтый */
+.album-spread[data-spread="2"] .album-sticker,
+.album-spread[data-spread="2"] .album-sticker--heart { color: #e0a92e; }
+.album-spread[data-spread="2"] .album-sticker--star { color: #f0b429; }
+.album-sticker--lion-star { right: 24px; bottom: 22px; color: #f0b429; font-size: 34px; }
+
+@media (max-width: 800px) {
+  .album-spread { grid-template-columns: 1fr; }
+  .album-page--text p { font-size: 0.9rem; }
+}
+
+/* ==========================================================================
+   PAGE 24: PORTRAITS FOR THE NAME CHOICE
+   ========================================================================== */
+body.page-atlas .family-card img {
+  object-fit: contain;
+  object-position: center bottom;
+  background: linear-gradient(180deg, #f8eef3, #eadfe9);
+  padding: 4px;
+}
+body.page-atlas .family-card:nth-child(2) img {
+  background: linear-gradient(180deg, #eaf2fa, #dde8f2);
+}
+
+/* ==========================================================================
+   PAGE 25: PLANET DOSSIER MODAL
+   ========================================================================== */
+body.page-us .planet-subtitle {
+  margin: -4px 0 16px;
+  font: 700 0.74rem Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+body.page-us .planet-modal-img {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 18px;
+}
+
+body.page-us .planet-modal-img img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(200, 255, 54, 0.22));
+}
+
+/* ==========================================================================
+   PAGE 26: SINGLE FINALE BLOCK
+   ========================================================================== */
+body.page-us .finale {
+  max-width: 900px;
+  margin: 52px auto 20px;
+  padding: 42px 44px 38px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(600px 260px at 50% -20%, rgba(200, 255, 54, 0.12), transparent 70%),
+    rgba(8, 14, 5, 0.86);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.05),
+    0 0 60px rgba(200, 255, 54, 0.07),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+body.page-us .finale h2 { margin: 14px 0 18px; letter-spacing: 0.02em; }
+body.page-us .finale p { max-width: 660px; margin: 0 auto 22px; line-height: 1.85; color: var(--text); }
+body.page-us .finale .pills { justify-content: center; margin-bottom: 28px; }
+
+body.page-us .finale-btn {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: #0b1205;
+  font: 800 0.76rem Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(200, 255, 54, 0.28);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+body.page-us .finale-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(200, 255, 54, 0.38); }
+
+body.page-us .finale-hint { margin-top: 16px; font: 0.78rem Arial, sans-serif; letter-spacing: 0.06em; color: var(--muted); }
+
+@media (max-width: 800px) {
+  body.page-us .finale { padding: 30px 22px; }
+}
+
+/* ==========================================================================
+   PAGE 27: NEXT-HINT MICRODETAILS + PEN CURSOR
+   ========================================================================== */
+
+/* цветовой «перелив» внизу страницы */
+body { --bleed-color: transparent; }
+body.page-main { --bleed-color: #eaff00; }
+body.page-wt { --bleed-color: #ff9d3d; }
+body.page-voyager { --bleed-color: #ff9d3d; }
+body.page-decepticon { --bleed-color: #b9a7ff; }
+body.page-documents { --bleed-color: #245a8c; }
+body.page-deutschland { --bleed-color: #d00000; }
+body.page-italia { --bleed-color: #008c45; }
+body.page-norway { --bleed-color: #ba0c2f; }
+body.page-atlas { --bleed-color: #e0a92e; }
+body.page-us { --bleed-color: #c8ff36; }
+
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--bleed-color);
+  opacity: 0.55;
+  z-index: 80;
+  pointer-events: none;
+}
+
+/* общий компонент-намёк */
+.next-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 9px 14px;
+  border: 1px solid var(--hint-color, currentColor);
+  border-radius: 999px;
+  color: var(--hint-color, currentColor);
+  font: 700 0.7rem Arial, sans-serif;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+.next-hint-icon { font-size: 18px; line-height: 1; }
+.next-hint-text { color: inherit; }
+
+/* мини-детали */
+.next-status { grid-column: span 2; }
+body.page-main .micro-bars { display: block; margin-top: 6px; letter-spacing: 0.24em; color: #d4e85c; font-size: 0.7rem; }
+body.page-wt .micro-startdate,
+body.page-voyager .micro-glitch,
+body.page-documents .micro-gate {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px dashed currentColor;
+  border-radius: 8px;
+  font: 700 0.66rem Arial, sans-serif;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+body.page-voyager .micro-glitch { animation: hintGlitch 2.6s steps(2) infinite; }
+@keyframes hintGlitch {
+  0%, 92% { opacity: 0.85; }
+  94% { opacity: 0.25; }
+  96% { opacity: 1; }
+}
+
+.mini-flags {
+  display: inline-block;
+  width: 54px;
+  height: 10px;
+  margin-left: 10px;
+  vertical-align: middle;
+  border: 1px solid rgba(31, 39, 51, 0.25);
+  background: linear-gradient(90deg, #fff 0 33%, #0039a6 33% 66%, #d52b1e 66%);
+}
+
+.finale-dots { display: flex; justify-content: center; gap: 18px; margin-top: 22px; }
+.finale-dots span {
+  font: 700 0.66rem Arial, sans-serif;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+  opacity: 0.55;
+  animation: dotFlicker 3s ease-in-out infinite;
+}
+.finale-dots span:last-child { animation-delay: 1.5s; }
+@keyframes dotFlicker {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ручка на документах и атласе */
+body.page-documents,
+body.page-documents *,
+body.page-atlas,
+body.page-atlas * {
+  cursor: url('../images/cursor-pen.svg') 6 26, auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { display: none; }
+  .finale-dots span,
+  body.page-voyager .micro-glitch { animation: none; }
+}
+
+/* ==========================================================================
+   PAGE 28: GATED COUNTRY TEASERS + MUSIC VOLUME
+   ========================================================================== */
+.next-teaser.is-gated,
+.nk-next.is-gated { display: none; }
+.next-teaser.is-gated.is-visible,
+.nk-next.is-gated.is-visible {
+  display: block;
+  animation: chapterReveal 0.6s ease both;
+}
+
+.music-player { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 16px 0 24px; }
+.music-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 700 0.7rem Arial, sans-serif;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+.music-toggle:hover { background: rgba(127, 127, 127, 0.12); }
+.music-icon { font-size: 1rem; }
+.music-volume { width: 140px; accent-color: currentColor; cursor: pointer; }
+
+body.page-deutschland .music-player { color: #d00000; }
+body.page-italia .music-player { color: #008c45; }
+body.page-norway .music-player { color: #ba0c2f; }
+body.page-decepticon .music-player { color: #b9a7ff; }
+body.page-wt .music-volume,
+body.page-voyager .music-volume { width: 100px; accent-color: #eaff00; }
+
+@media (max-width: 800px) {
+  .music-player { gap: 8px; }
+  .music-volume { width: 110px; }
+}
+
+/* ==========================================================================
+   PAGE 29: TRAVEL ALBUM COLLAGE
+   ========================================================================== */
+.album-collage--two img { height: 250px; }
+.album-collage--two img:first-child { grid-column: auto; height: 250px; }
+
+@media (max-width: 800px) {
+  .album-collage--two img,
+  .album-collage--two img:first-child { height: 200px; }
+}
+
+/* ==========================================================================
+   PAGE 30: SPLIT ALBUM PAGES — фото сверху/снизу, текст напротив
+   ========================================================================== */
+.album-page--split {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  align-content: start;
+}
+.album-page--reverse { grid-template-rows: 1fr auto; }
+
+.split-photo { position: relative; }
+.split-photo img {
+  display: block;
+  width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  background: #efe7dc;
+  padding: 6px;
+  border: 8px solid #fff;
+  box-shadow: 0 8px 18px rgba(31, 39, 51, 0.2);
+  transform: rotate(-1deg);
+}
+.album-page--reverse .split-photo img { transform: rotate(1deg); }
+
+.split-caption {
+  margin-top: 6px;
+  text-align: center;
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: 0.78rem;
+  color: #8a5a4f;
+}
+
+.split-text .album-date { display: block; margin-bottom: 6px; }
+.split-text h3 {
+  margin: 6px 0 10px;
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: 1.6rem;
+  color: #b04a6a;
+}
+.split-text p {
+  margin: 0 0 10px;
+  line-height: 1.75;
+  font-family: Georgia, serif;
+  font-size: 0.93rem;
+}
+.album-page--split .margin-note { margin-top: 10px; }
+
+@media (max-width: 800px) {
+  .album-page--split,
+  .album-page--reverse { grid-template-rows: auto auto; }
+  .split-photo img { max-height: 220px; }
+}
+
+/* ==========================================================================
+   PAGE 31: WINTER POEM
+   ========================================================================== */
+.poem-section { position: relative; overflow: hidden; }
+
+.poem-card {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 38px 44px 32px;
+  border: 1px solid rgba(0, 101, 189, 0.28);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.8) 0 2px, transparent 3px),
+    linear-gradient(180deg, #f7fbff, #eef5fb);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 16px 36px rgba(31, 39, 51, 0.1);
+  overflow: hidden;
+}
+
+.poem-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(600px 220px at 50% -20%, rgba(0, 101, 189, 0.14), transparent 70%);
+  pointer-events: none;
+}
+
+.poem-stamp {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border: 3px double #ba0c2f;
+  border-radius: 50%;
+  color: #ba0c2f;
+  font: 800 0.78rem Arial, sans-serif;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  transform: rotate(11deg);
+  opacity: 0.85;
+}
+.poem-stamp small { font-size: 0.62rem; }
+
+.poem-text { position: relative; z-index: 1; max-width: 560px; }
+.poem-text p {
+  margin: 0 0 22px;
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1.95;
+  color: #1f2733;
+}
+.poem-text p:last-child { margin-bottom: 0; }
+
+.poem-sign {
+  position: relative;
+  z-index: 1;
+  margin-top: 26px;
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  color: #ba0c2f;
+  text-align: right;
+}
+
+.poem-snow {
+  position: absolute;
+  z-index: 2;
+  color: #7db8e0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.poem-snow--one { top: 22px; left: 24px; font-size: 26px; }
+.poem-snow--two { bottom: 22px; right: 28px; font-size: 32px; }
+.poem-snow--three { bottom: 34px; left: 30px; font-size: 20px; }
+
+@media (max-width: 800px) {
+  .poem-card { padding: 30px 22px 26px; }
+  .poem-stamp { position: static; margin: 0 auto 22px; transform: rotate(6deg); }
+  .poem-text p { font-size: 0.95rem; }
+  .poem-snow { display: none; }
+}
+
+/* стих появляется только после открытия семейного альбома */
+.poem-section.is-gated { display: none; }
+.poem-section.is-gated.is-visible {
+  display: block;
+  animation: chapterReveal 0.6s ease both;
+}
+
+/* ==========================================================================
+   PAGE 32: SONG PLAYER WITH SYNCED LYRICS
+   ========================================================================== */
+body.page-us .song-section {
+  max-width: 980px;
+  margin: 52px auto 20px;
+  padding: 30px 32px 26px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(8, 14, 5, 0.86);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.05), 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+body.page-us .song-player {
+  display: grid;
+  grid-template-columns: auto 1fr minmax(120px, 240px) minmax(100px, 160px);
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(20, 32, 8, 0.6);
+}
+
+body.page-us .song-play {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 95, 158, 0.6);
+  border-radius: 50%;
+  background: rgba(255, 95, 158, 0.12);
+  color: #ff5f9e;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+body.page-us .song-play:hover { transform: scale(1.06); background: rgba(255, 95, 158, 0.22); }
+body.page-us .song-play.is-playing { background: #ff5f9e; color: #0b1205; box-shadow: 0 0 26px rgba(255, 95, 158, 0.45); }
+
+body.page-us .song-meta { display: grid; gap: 4px; }
+body.page-us .song-title { font: 800 1rem Arial, sans-serif; letter-spacing: 0.06em; }
+body.page-us .song-time { font: 0.75rem monospace; color: var(--muted); }
+body.page-us .song-player input[type="range"] { width: 100%; accent-color: #ff5f9e; cursor: pointer; }
+
+body.page-us .lyrics {
+  margin-top: 20px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 18px 20px;
+  border-left: 2px solid rgba(255, 95, 158, 0.35);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 0 12px 12px 0;
+  scrollbar-width: thin;
+}
+body.page-us .lyric-line {
+  margin: 0 0 10px;
+  font: 1rem/1.6 "Comic Sans MS", "Segoe Print", cursive;
+  color: rgba(226, 240, 213, 0.35);
+  transition: color 0.25s ease, transform 0.25s ease, text-shadow 0.25s ease;
+}
+body.page-us .lyric-line.is-section {
+  margin: 18px 0 10px;
+  font: 700 0.78rem Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(200, 255, 54, 0.4);
+}
+body.page-us .lyric-line.is-active {
+  color: var(--lime);
+  transform: translateX(8px);
+  text-shadow: 0 0 14px rgba(200, 255, 54, 0.6);
+}
+body.page-us .lyric-line.is-active.is-section { color: #ff8ab5; }
+
+body.page-us .song-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+body.page-us .song-tools button {
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: 700 0.7rem Arial, sans-serif;
+  cursor: pointer;
+}
+body.page-us .song-tools button:hover { background: rgba(200, 255, 54, 0.1); }
+body.page-us .song-tools span { font: 0.72rem monospace; color: var(--muted); }
+body.page-us .song-tools .song-jump { border-color: rgba(255, 95, 158, 0.5); color: #ff8ab5; }
+
+@media (max-width: 800px) {
+  body.page-us .song-player { grid-template-columns: auto 1fr; }
+  body.page-us .song-player input[type="range"] { grid-column: 1 / -1; }
+}
+

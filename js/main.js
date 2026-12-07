@@ -175,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
               feedbackStatus.className = 'feedback-status success';
             }
             feedbackForm.reset();
+            if (window.showChapterNext) window.showChapterNext();
           } else {
             const data = await response.json().catch(() => ({}));
             throw new Error(data.error || 'Ошибка отправки');
@@ -314,7 +315,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const wtMusicIcon = wtMusicToggle ? wtMusicToggle.querySelector('.music-icon') : null;
 
     if (wtBgMusic && wtMusicToggle) {
-      wtBgMusic.volume = 0.25;
+      const wtVolume = document.getElementById('wtVolume');
+      wtBgMusic.volume = wtVolume ? Number(wtVolume.value) / 100 : 0.25;
+      if (wtVolume) {
+        wtVolume.addEventListener('input', () => {
+          wtBgMusic.volume = Number(wtVolume.value) / 100;
+        });
+      }
       wtMusicToggle.addEventListener('click', () => {
         if (wtBgMusic.paused) {
           wtBgMusic.play().then(() => {
@@ -493,7 +500,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const musicIcon = musicToggle ? musicToggle.querySelector('.music-icon') : null;
 
     if (bgMusic && musicToggle) {
-      bgMusic.volume = 0.3;
+      const voyagerVolume = document.getElementById('voyagerVolume');
+      bgMusic.volume = voyagerVolume ? Number(voyagerVolume.value) / 100 : 0.3;
+      if (voyagerVolume) {
+        voyagerVolume.addEventListener('input', () => {
+          bgMusic.volume = Number(voyagerVolume.value) / 100;
+        });
+      }
       musicToggle.addEventListener('click', () => {
         if (bgMusic.paused) {
           bgMusic.play().then(() => {
@@ -546,17 +559,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const planetData = {
-      mars: ['PERSONAL PLANET FILE · YOU', 'MARS — ТЫ', 'Марс — твоя планета в нашей карте Вселенной. Здесь можно написать личные строки о себе: что тебе нравится в этой планете, какие её черты напоминают тебе о себе и почему ты выбрала именно её.'],
-      titan: ['PERSONAL PLANET FILE · HIM', 'TITAN — ОН', 'Титан — его мир. Загадочный спутник с плотной атмосферой, озёрами и скрытыми ландшафтами. Здесь можно добавить, почему эта планета ему нравится и какие ассоциации она вызывает у тебя.']
+      mars: {
+        label: 'MARS — Я',
+        title: 'MARS — Мой мир',
+        subtitle: 'Красная планета · Сила и страсть',
+        image: 'images/planet-mars.svg',
+        text: 'Я — Марс. Планета с характером, которая не умеет быть тихой и незаметной. Моя поверхность покрыта кратерами от пережитых бурь, но сквозь эту суровость пробивается удивительная красота. Я умею добиваться своего, но при этом всегда остаюсь чуткой к тем, кто рядом. Во мне горит тот самый «красный свет» — страсть к жизни, желание исследовать новое и стремление сделать этот мир лучше. И знаешь что? Ты — моя путеводная звезда в любой неизвестности.'
+      },
+      titan: {
+        label: 'TITAN — Ты',
+        title: 'TITAN — Твой мир',
+        subtitle: 'Спутник Сатурна · Загадка и надёжность',
+        image: 'images/planet-titan.svg',
+        text: 'Титан — это ты. Мир, скрытый под плотной дымкой. Снаружи ты кажешься спокойным и немного загадочным, но под этой атмосферой скрываются целые океаны, озёра и невероятные ландшафты. Ты не всегда раскрываешь все свои карты сразу, но тот, кто узнаёт тебя ближе, обнаруживает бездонную глубину, верность и невероятную доброту. Ты — моя тихая гавань и надёжный тыл. На Титане есть всё для жизни, даже если внешне это кажется невозможным. Так и ты: умеешь создавать уют и чувство безопасности в любой ситуации.'
+      }
     };
 
     window.planet = function (id) {
       const d = planetData[id];
       const m = document.getElementById('modal');
       if (!d || !m) return;
-      document.getElementById('mLabel').textContent = d[0];
-      document.getElementById('mTitle').textContent = d[1];
-      document.getElementById('mText').textContent = d[2];
+
+      const label = document.getElementById('mLabel');
+      const title = document.getElementById('mTitle');
+      const subtitle = document.getElementById('mSubtitle');
+      const text = document.getElementById('mText');
+      const image = document.getElementById('planetModalImg');
+
+      if (label) label.textContent = d.label;
+      if (title) title.textContent = d.title;
+      if (subtitle) subtitle.textContent = d.subtitle;
+      if (text) text.textContent = d.text;
+      if (image) {
+        image.src = d.image;
+        image.alt = d.title;
+      }
       m.classList.add('show');
     };
 
@@ -809,10 +846,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!modal || !content || !data) return;
 
       // Генерируем HTML с картинкой
+      const isPersonal = key === 'drawol' || key === 'flupiy';
       content.innerHTML = `
         <h2 style="margin-bottom: 20px;">${data.title}</h2>
-        <div class="decepticon-modal-img-container">
+        <div class="decepticon-modal-img-container${isPersonal ? ' is-scanning' : ''}">
           <img src="${data.image}" alt="${data.title}" onerror="this.style.display='none'">
+          ${isPersonal ? '<span class="cyber-scan-line"></span>' : ''}
         </div>
         <p>${data.text}</p>
         <p style="color:#8e899d;font-size:10px;letter-spacing:.15em;margin-top:20px;">КОНЕЦ ДОКУМЕНТА // NEMESIS ARCHIVE</p>
@@ -964,6 +1003,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // Проверяем, на все ли вопросы ответили верно
         if (correctAnswersCount === questions.length) {
           document.getElementById("quizReward").style.display = "block";
+          const deNext = document.querySelector('.next-teaser--de');
+          if (deNext) deNext.classList.add('is-visible');
           // Прокручиваем к награде
           document.getElementById("quizReward").scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else {
@@ -1214,7 +1255,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!cozyStatus) return;
       if (count === 3) {
-        cozyStatus.textContent = 'Протокол принят: плед, чипсы и наушники. Привал официально объявлен. Mars ♡ Titan — в маршруте.';
+        cozyStatus.textContent = 'Протокол принят: плед, чипсы и наушники. Привал официально объявлен — две точки теперь одна история.';
       } else {
         cozyStatus.textContent = 'Собрано ' + count + ' из 3 · привал ещё не объявлен.';
       }
@@ -1277,3 +1318,1528 @@ function fallback(img, name) {
   p.innerHTML = '<b>IMAGE PLACEHOLDER</b>Добавь файл:<br>images/' + name;
   img.parentNode.appendChild(p);
 }
+
+/* ========================================================================
+   9. COUNTRY LETTERS + CITY PHOTOS
+   Язык письма, перевод, открытка города, штампы
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body;
+
+  /* --- письмо на языке страны + кнопка перевода --- */
+  window.toggleTranslation = function () {
+    const letter = document.getElementById('letter');
+    if (!letter) return;
+
+    const native = letter.querySelector('.letter-native');
+    const translation = letter.querySelector('.letter-translation');
+    const button = document.querySelector('[onclick*="toggleTranslation"]');
+
+    if (!native || !translation) return;
+
+    const translationVisible = !translation.hidden;
+
+    if (translationVisible) {
+      translation.hidden = true;
+      native.hidden = false;
+      if (button) button.textContent = 'ПОКАЗАТЬ ПЕРЕВОД';
+    } else {
+      native.hidden = true;
+      translation.hidden = false;
+      if (button) button.textContent = 'СКРЫТЬ ПЕРЕВОД';
+    }
+  };
+
+  /* --- Италия: фото городов в модальном окне --- */
+  if (body.classList.contains('page-italia')) {
+    const italiaPhotos = {
+      Roma: 'images/roma.webp',
+      Venezia: 'images/venezia.png',
+      Firenze: 'images/firenze.jpg',
+      Napoli: 'images/napoli.jpg'
+    };
+
+    document.querySelectorAll('.city').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = document.getElementById('mimg');
+        const src = italiaPhotos[card.dataset.city];
+        if (!img || !src) return;
+        img.src = src;
+        img.alt = card.dataset.city;
+        img.style.display = 'block';
+      });
+    });
+  }
+
+  /* --- Норвегия: фото остановок --- */
+  if (body.classList.contains('page-norway')) {
+    const norwayPhotos = {
+      bergen: 'images/bergen.webp',
+      geiranger: 'images/geiranger.jpg',
+      tromso: 'images/tromso.jpg'
+    };
+
+    document.querySelectorAll('.nk-stop').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = document.getElementById('nkCityPhoto');
+        const src = norwayPhotos[card.dataset.stop];
+        if (!img || !src) return;
+        img.src = src;
+        img.alt = card.querySelector('.nk-stop-city')?.textContent || card.dataset.stop;
+        img.style.display = 'block';
+      });
+    });
+  }
+});
+
+/* ========================================================================
+   10. PIZZA CANVAS — пицца рисуется из выбранных ингредиентов
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.classList.contains('page-italia')) return;
+
+  const canvas = document.getElementById('pizzaCanvas');
+  if (!canvas || !canvas.getContext) return;
+
+  const ctx = canvas.getContext('2d');
+  const chosen = [];
+  const result = document.getElementById('pizzaResult');
+  const feedback = document.getElementById('pizzaFeedback');
+
+  const positions = [
+    [0, -58], [52, -30], [52, 32], [0, 62], [-52, 32], [-52, -30],
+    [28, -8], [-28, 8], [8, 30], [-8, -30], [62, 0], [-62, 0]
+  ];
+
+  function drawPizza() {
+    const cx = 180;
+    const cy = 180;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // корочка
+    ctx.beginPath();
+    ctx.arc(cx, cy, 150, 0, Math.PI * 2);
+    ctx.fillStyle = '#e6b465';
+    ctx.fill();
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = '#c99040';
+    ctx.stroke();
+
+    // соус
+    ctx.beginPath();
+    ctx.arc(cx, cy, 132, 0, Math.PI * 2);
+    ctx.fillStyle = '#c74330';
+    ctx.fill();
+
+    // сыр
+    ctx.beginPath();
+    ctx.arc(cx, cy, 116, 0, Math.PI * 2);
+    ctx.fillStyle = '#f4dc91';
+    ctx.fill();
+
+    // линии разреза
+    ctx.strokeStyle = 'rgba(180, 130, 50, 0.35)';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < 8; i++) {
+      const angle = i * Math.PI / 4;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(angle) * 116, cy + Math.sin(angle) * 116);
+      ctx.stroke();
+    }
+
+    // ингредиенты
+    chosen.forEach((item, i) => {
+      const emoji = item.split(' ')[0];
+      const pos = positions[i % positions.length];
+      const offset = i >= positions.length ? 12 : 0;
+      ctx.font = '30px Arial, "Segoe UI Emoji", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(emoji, cx + pos[0] + offset, cy + pos[1] - offset);
+    });
+
+    // блик по краю
+    ctx.beginPath();
+    ctx.arc(cx, cy, 150, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+
+  window.add = function (x) {
+    chosen.push(x);
+    if (result) result.textContent = 'Ваш выбор: ' + chosen.join(' · ');
+    if (feedback) {
+      feedback.textContent = chosen.length >= 4
+        ? 'Шефы одобряют! Рецепт уникален — почти секретный.'
+        : 'Добавлено! Можно выбрать ещё.';
+    }
+    drawPizza();
+  };
+
+  window.resetPizza = function () {
+    chosen.length = 0;
+    if (result) result.textContent = 'Пока пусто — выберите ингредиенты.';
+    if (feedback) feedback.textContent = '';
+    drawPizza();
+  };
+
+  drawPizza();
+});
+
+/* ========================================================================
+   11. STAMP HEART · GELATO · POLAR COMPASS
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body;
+
+  /* --- одинаковый штамп-сердце на письмах всех трёх стран --- */
+  window.stampHeart = function () {
+    document.querySelectorAll('.heart-stamp').forEach(stamp => {
+      if (!stamp.classList.contains('stamped')) stamp.classList.add('stamped');
+    });
+  };
+
+  /* --- Италия: мороженое в конусе --- */
+  if (body.classList.contains('page-italia')) {
+    const canvas = document.getElementById('gelatoCanvas');
+    if (canvas && canvas.getContext) {
+      const ctx = canvas.getContext('2d');
+      const scoops = [];
+      const result = document.getElementById('gelatoResult');
+      const colors = {
+        '🍓': '#e86a86',
+        '🍫': '#7a4a2b',
+        '🍋': '#f0d764',
+        '🥜': '#a8c46a',
+        '🥥': '#f2ead8'
+      };
+
+      function drawGelato() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // вафельный конус
+        ctx.beginPath();
+        ctx.moveTo(150, 120);
+        ctx.lineTo(100, 320);
+        ctx.lineTo(200, 320);
+        ctx.closePath();
+        ctx.fillStyle = '#d7a35c';
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(120, 75, 25, 0.35)';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 5; i++) {
+          ctx.beginPath();
+          ctx.moveTo(112 + i * 18, 132);
+          ctx.lineTo(96 + i * 26, 316);
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(96, 118);
+        ctx.lineTo(204, 118);
+        ctx.strokeStyle = '#b9833f';
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        // шарики
+        scoops.forEach((flavor, i) => {
+          const emoji = flavor.split(' ')[0];
+          const x = 150 + (i % 2 === 0 ? -16 : 16);
+          const y = 100 - i * 48;
+
+          ctx.beginPath();
+          ctx.arc(x, y, 36, 0, Math.PI * 2);
+          ctx.fillStyle = colors[emoji] || '#f2e6c8';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(90, 60, 30, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.font = '26px Arial, "Segoe UI Emoji", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(emoji, x, y + 2);
+        });
+      }
+
+      window.addGelato = function (flavor) {
+        scoops.push(flavor);
+        if (result) result.textContent = 'В конусе: ' + scoops.map(x => x.split(' ')[0]).join(' · ');
+        drawGelato();
+      };
+
+      window.resetGelato = function () {
+        scoops.length = 0;
+        if (result) result.textContent = 'Конус пока пуст — выбери вкус.';
+        drawGelato();
+      };
+
+      drawGelato();
+    }
+  }
+
+  /* --- Норвегия: подсветка краёв страницы --- */
+  if (body.classList.contains('page-norway')) {
+    const edge = document.querySelector('.nk-edge-glow');
+    const hueInput = document.getElementById('nkHue');
+    const glowInput = document.getElementById('nkGlow');
+
+    function updateEdge() {
+      if (!edge) return;
+      const hue = hueInput ? hueInput.value : 210;
+      const glow = glowInput ? Number(glowInput.value) : 35;
+      edge.style.setProperty('--edge-hue', hue);
+      edge.style.setProperty('--edge-alpha', (glow / 100 * 0.28).toFixed(3));
+    }
+
+    if (hueInput) hueInput.addEventListener('input', updateEdge);
+    if (glowInput) glowInput.addEventListener('input', updateEdge);
+    updateEdge();
+  }
+
+  /* --- Норвегия: полярный компас --- */
+  if (body.classList.contains('page-norway')) {
+    const dial = document.getElementById('compassDial');
+    const needle = document.getElementById('compassNeedle');
+    const reading = document.getElementById('compassReading');
+    const turn = document.getElementById('compassTurn');
+
+    if (dial && needle && reading && turn) {
+      const directions = [
+        { deg: 0, label: 'EAST', text: 'Стрелка на EAST. Ветер с моря, фьорд всё ещё впереди.' },
+        { deg: 90, label: 'SOUTH', text: 'Стрелка на SOUTH. Дорога возвращается к лесу и тишине.' },
+        { deg: 180, label: 'WEST', text: 'Стрелка на WEST. Где-то там Берген и последний кофе в порту.' },
+        { deg: 270, label: 'NORTH', text: 'Север! Смотри вверх — небо сегодня светится. Это и есть наш маршрут.' }
+      ];
+      let index = 0;
+
+      turn.addEventListener('click', () => {
+        index = (index + 1) % directions.length;
+        const current = directions[index];
+        needle.style.transform = 'rotate(' + current.deg + 'deg)';
+        reading.textContent = current.text;
+        reading.classList.toggle('points-north', current.label === 'NORTH');
+      });
+    }
+  }
+});
+
+/* ========================================================================
+   12. GATED TRANSITIONS — переход появляется после действия
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body;
+
+  window.showChapterNext = function () {
+    const el = document.querySelector('.chapter-next.is-gated');
+    if (!el || el.classList.contains('is-visible')) return;
+    el.classList.add('is-visible');
+  };
+
+  /* War Thunder — после открытия запечатанного личного дела */
+  if (body.classList.contains('page-wt')) {
+    const dossierButton = [...document.querySelectorAll('button')]
+      .find(btn => btn.textContent.includes('ЗАПЕЧАТАННОЕ ЛИЧНОЕ ДЕЛО'));
+    if (dossierButton) {
+      dossierButton.addEventListener('click', () => window.showChapterNext());
+    }
+  }
+
+  /* Voyager — после сообщения со словом «люблю» в бортовой компьютер */
+  if (body.classList.contains('page-voyager')) {
+    const originalAsk = window.askComputer;
+    window.askComputer = function () {
+      const input = document.getElementById('computerInput');
+      const query = input ? input.value.toLowerCase() : '';
+      if (query.includes('люблю')) window.showChapterNext();
+      return originalAsk ? originalAsk() : null;
+    };
+  }
+});
+
+/* ========================================================================
+   13. ROUTE MAP INTRO — самолёт летит по карте между странами
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const overlay = document.querySelector('.plane-transition[data-from][data-to]');
+  if (!overlay) return;
+
+  const svg = overlay.querySelector('.route-map');
+  if (!svg) return;
+
+  const places = {
+    russia: { x: 500, y: 70, label: 'РОССИЯ', code: 'RU' },
+    germany: { x: 300, y: 130, label: 'ГЕРМАНИЯ', code: 'DE' },
+    italy: { x: 330, y: 200, label: 'ИТАЛИЯ', code: 'IT' },
+    norway: { x: 300, y: 50, label: 'НОРВЕГИЯ', code: 'NO' }
+  };
+
+  const routes = {
+    'russia-germany': 'M 500 70 Q 400 96 300 130',
+    'germany-italy': 'M 300 130 Q 330 165 330 200',
+    'italy-norway': 'M 330 200 Q 250 120 300 50',
+    'norway-russia': 'M 300 50 Q 420 38 500 70'
+  };
+
+  const from = overlay.dataset.from;
+  const to = overlay.dataset.to;
+  const path = routes[from + '-' + to] || routes['russia-germany'];
+
+  const grid = [];
+  for (let x = 60; x < 600; x += 60) {
+    grid.push('<line class="route-grid" x1="' + x + '" y1="20" x2="' + x + '" y2="240"/>');
+  }
+  for (let y = 40; y < 260; y += 40) {
+    grid.push('<line class="route-grid" x1="30" y1="' + y + '" x2="570" y2="' + y + '"/>');
+  }
+
+  const order = ['russia', 'germany', 'italy', 'norway'];
+  const returning = to === 'russia';
+  const toIndex = returning ? order.length - 1 : order.indexOf(to);
+  const visited = order.slice(0, Math.max(0, toIndex) + 1);
+
+  const pastLegs = [];
+  const pastLimit = returning ? order.length - 1 : toIndex - 1;
+  for (let i = 0; i < pastLimit; i++) {
+    const key = order[i] + '-' + order[i + 1];
+    if (key === from + '-' + to) continue;
+    const leg = routes[key];
+    if (leg) {
+      pastLegs.push('<path class="route-line route-line--past" d="' + leg + '"/>');
+    }
+  }
+
+  const nodes = visited.map(key => {
+    const place = places[key];
+    const active = key === from || key === to;
+    const start = key === from;
+    const labelY = key === 'norway' ? place.y - 16 : place.y + 26;
+    return '<circle class="route-node' + (active ? ' route-node--active' : '') + '" cx="' + place.x + '" cy="' + place.y + '" r="' + (active ? 7 : 5) + '"/>' +
+      '<text class="route-label' + (start ? ' route-label--start' : '') + '" x="' + place.x + '" y="' + labelY + '" text-anchor="middle">' + place.label + '</text>';
+  }).join('');
+
+  svg.innerHTML =
+    '<path class="route-land" d="M110 80 C150 40 240 30 300 45 C350 30 430 45 520 70 C540 100 500 140 430 160 C400 200 340 230 300 220 C240 230 170 190 140 150 C110 130 95 100 110 80 Z"/>' +
+    grid.join('') +
+    pastLegs.join('') +
+    '<path class="route-line" d="' + path + '"/>' +
+    nodes +
+    '<g class="route-plane"><text x="0" y="0" text-anchor="middle">✈</text>' +
+    '<animateMotion dur="1.7s" begin="0.1s" fill="freeze" rotate="auto" path="' + path + '"/></g>';
+});
+
+/* ========================================================================
+   14. ZODIAC MERGE — Близнецы + Рыбы = Лев
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.classList.contains('page-us')) return;
+
+  const stage = document.getElementById('zodiacStage');
+  const result = document.getElementById('zodiacResult');
+  const mergeButton = document.getElementById('mergeSigns');
+  const resetButton = document.getElementById('resetSigns');
+
+  if (!stage || !result || !mergeButton) return;
+
+  mergeButton.addEventListener('click', () => {
+    stage.classList.add('is-merged');
+    result.hidden = false;
+    setTimeout(() => result.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+  });
+
+  if (resetButton) {
+    resetButton.addEventListener('click', () => {
+      stage.classList.remove('is-merged');
+      result.hidden = true;
+      stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+});
+
+/* ========================================================================
+   15. DOCUMENTS — паспорта, декларация, свидетельство
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.classList.contains('page-documents')) return;
+
+  const STORAGE_KEY = 'karupoeg_documents';
+
+  function readState() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveState() {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { }
+  }
+
+  const state = readState();
+  state.checked = Array.isArray(state.checked) ? state.checked : [];
+  state.verified = Array.isArray(state.verified) ? state.verified : [];
+  state.intlVerified = Array.isArray(state.intlVerified) ? state.intlVerified : [];
+  state.surnames = state.surnames && typeof state.surnames === 'object' ? state.surnames : {};
+  state.approved = Boolean(state.approved);
+
+  const people = {
+    uliana: {
+      name: 'Махнева Ульяна Викторовна',
+      rows: [
+        ['ДАТА РОЖДЕНИЯ', '20.06.2008'],
+        ['ГРАЖДАНСТВО', 'Российская Федерация'],
+        ['СЕРИЯ / НОМЕР', '45 12 № 000008'],
+        ['КОД ПОДРАЗДЕЛЕНИЯ', '000-008'],
+        ['СТАТУС', 'ПАССАЖИР 01']
+      ]
+    },
+    pavel: {
+      name: 'Чураков Павел Александрович',
+      rows: [
+        ['ДАТА РОЖДЕНИЯ', '29.02.2008'],
+        ['ГРАЖДАНСТВО', 'Российская Федерация'],
+        ['СЕРИЯ / НОМЕР', '45 12 № 000029'],
+        ['КОД ПОДРАЗДЕЛЕНИЯ', '000-029'],
+        ['СТАТУС', 'ПАССАЖИР 02']
+      ]
+    }
+  };
+
+  /* --- паспорта и модальное досье --- */
+  const modal = document.getElementById('docModal');
+  const modalName = document.getElementById('docModalName');
+  const modalData = document.getElementById('docModalData');
+  const modalClose = document.getElementById('docModalClose');
+  const verifyButton = document.getElementById('verifyPassport');
+  let activePerson = null;
+
+  function updatePassportStatus() {
+    Object.keys(people).forEach(key => {
+      const card = document.querySelector('.passport-card[data-person="' + key + '"]');
+      const status = document.getElementById('status-' + key);
+      const verified = state.verified.includes(key);
+      if (card) card.classList.toggle('is-verified', verified);
+      if (status) status.textContent = verified ? 'ПРОВЕРЕН ✓' : 'НЕ ПРОВЕРЕН';
+    });
+  }
+
+  function openDossier(key) {
+    const person = people[key];
+    if (!person || !modal || !modalName || !modalData) return;
+
+    activePerson = key;
+    modalName.textContent = person.name;
+    modalData.innerHTML = person.rows.map(row =>
+      '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>'
+    ).join('');
+
+    const alreadyVerified = state.verified.includes(key);
+    verifyButton.textContent = alreadyVerified ? 'ДОКУМЕНТ УЖЕ ПРОВЕРЕН ✓' : 'ПОСТАВИТЬ ОТМЕТКУ ПРОВЕРКИ ✓';
+    verifyButton.disabled = alreadyVerified;
+    modal.hidden = false;
+    verifyButton.focus();
+  }
+
+  function closeDossier() {
+    if (modal) modal.hidden = true;
+    activePerson = null;
+  }
+
+  document.querySelectorAll('.passport-card').forEach(card => {
+    card.addEventListener('click', () => openDossier(card.dataset.person));
+  });
+
+  if (modalClose) modalClose.addEventListener('click', closeDossier);
+  if (modal) {
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeDossier();
+    });
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal && !modal.hidden) closeDossier();
+  });
+
+  if (verifyButton) {
+    verifyButton.addEventListener('click', () => {
+      if (!activePerson) return;
+      if (!state.verified.includes(activePerson)) state.verified.push(activePerson);
+      saveState();
+      updatePassportStatus();
+      closeDossier();
+    });
+  }
+
+  updatePassportStatus();
+
+  /* --- декларация --- */
+  const checks = [...document.querySelectorAll('.decl-check')];
+  const declBar = document.getElementById('declBar');
+  const declCount = document.getElementById('declCount');
+  const declStatus = document.getElementById('declStatus');
+  const certificate = document.getElementById('certificate');
+  const approveButton = document.getElementById('approveCert');
+  const certResult = document.getElementById('certResult');
+  const certStamp = document.getElementById('certStamp');
+  const certAgreement = document.getElementById('certAgreement');
+  const certBody = document.getElementById('certBody');
+  const fullCertificate = document.getElementById('fullCertificate');
+  const intlSection = document.getElementById('international');
+  const intlStatus = document.getElementById('intlStatus');
+  const intlButtons = [...document.querySelectorAll('.intl-verify')];
+  const intlNames = {
+    uliana: document.getElementById('intl-name-uliana'),
+    pavel: document.getElementById('intl-name-pavel')
+  };
+
+  function declarationComplete() {
+    return checks.length > 0 && checks.every(item => item.checked);
+  }
+
+  function updateDeclaration() {
+    state.checked = checks.filter(item => item.checked).map(item => item.dataset.item);
+    saveState();
+
+    const count = checks.filter(item => item.checked).length;
+    if (declBar) declBar.style.width = (count / checks.length * 100) + '%';
+    if (declCount) declCount.textContent = count + ' / ' + checks.length + ' позиций собрано';
+
+    const complete = declarationComplete();
+    if (declStatus) {
+      declStatus.textContent = complete
+        ? 'Декларация принята. Доступ к свидетельству открыт.'
+        : 'Ожидание: заполни декларацию, чтобы открыть свидетельство.';
+      declStatus.classList.toggle('is-ready', complete);
+    }
+    if (certificate) certificate.classList.toggle('is-locked', !complete && !state.approved);
+    if (approveButton) approveButton.disabled = !complete || state.approved;
+  }
+
+  checks.forEach(item => {
+    item.checked = state.checked.includes(item.dataset.item);
+    item.addEventListener('change', updateDeclaration);
+  });
+
+  /* --- свидетельство --- */
+  const radios = [...document.querySelectorAll('input[type="radio"][name^="surname-"]')];
+  const surnameOptions = {
+    uliana: ['Махнева', 'Чуракова', 'Махнева-Чуракова'],
+    pavel: ['Чураков', 'Махнев', 'Махнев-Чураков']
+  };
+
+  // старые сохранённые варианты, которые не подходят по роду, заменяем на корректные
+  Object.keys(surnameOptions).forEach(person => {
+    if (!surnameOptions[person].includes(state.surnames[person])) {
+      state.surnames[person] = surnameOptions[person][0];
+    }
+  });
+  saveState();
+
+  function selectedSurname(person) {
+    const checked = document.querySelector('input[name="surname-' + person + '"]:checked');
+    return checked ? checked.value : '';
+  }
+
+  function buildFullCertificate() {
+    if (!fullCertificate) return;
+
+    const u = state.surnames.uliana || 'Махнева';
+    const p = state.surnames.pavel || 'Чураков';
+    const uFull = u + ' Ульяна Викторовна';
+    const pFull = p + ' Павел Александрович';
+
+    fullCertificate.innerHTML =
+      '<div class="fc-head">' +
+        '<span>СВИДЕТЕЛЬСТВО О ЗАКЛЮЧЕНИИ БРАКА</span>' +
+        '<small>СЕРИЯ I-АБ · № 2026 / 05</small>' +
+      '</div>' +
+      '<div class="fc-meta">' +
+        '<div><small>ДАТА РЕГИСТРАЦИИ</small><b>31.12.2026</b></div>' +
+        '<div><small>ОРГАН ЗАПИСИ АКТОВ ГРАЖДАНСКОГО СОСТОЯНИЯ</small><b>ЗАГС · 2026</b></div>' +
+      '</div>' +
+      '<div class="fc-section-title">1. СВЕДЕНИЯ О ЛИЦАХ, ВСТУПИВШИХ В БРАК</div>' +
+      '<div class="fc-person-row">' +
+        '<span>ЖЕНА · ДО РЕГИСТРАЦИИ</span><b>Махнева Ульяна Викторовна</b>' +
+        '<span>ЖЕНА · ПОСЛЕ РЕГИСТРАЦИИ</span><b>' + uFull + '</b>' +
+      '</div>' +
+      '<div class="fc-person-row">' +
+        '<span>МУЖ · ДО РЕГИСТРАЦИИ</span><b>Чураков Павел Александрович</b>' +
+        '<span>МУЖ · ПОСЛЕ РЕГИСТРАЦИИ</span><b>' + pFull + '</b>' +
+      '</div>' +
+      '<div class="fc-section-title">2. ЗАКЛЮЧЕНИЕ БРАКА</div>' +
+      '<p class="fc-text">Брак между <b>' + uFull + '</b> и <b>' + pFull + '</b> зарегистрирован 31 декабря 2026. Настоящее свидетельство выдано в подтверждение заключения брака и хранится в нашей маленькой вселенной.</p>' +
+      '<p class="fc-text">Фамилии согласованы сторонами и внесены в запись акта гражданского состояния. После регистрации они не изменяются — как и обещание оставаться одной командой.</p>' +
+      '<div class="fc-signatures">' +
+        '<div class="fc-signature">ПОДПИСЬ ЖЕНЫ · ' + uFull + '</div>' +
+        '<div class="fc-signature">ПОДПИСЬ МУЖА · ' + pFull + '</div>' +
+      '</div>' +
+      '<div class="fc-stamp">СОГЛАСОВАНО<br><small>ЗАГС · 2026</small></div>';
+
+    fullCertificate.hidden = false;
+  }
+
+  function updateInternational(announce) {
+    const uFull = (state.surnames.uliana || 'Махнева') + ' Ульяна Викторовна';
+    const pFull = (state.surnames.pavel || 'Чураков') + ' Павел Александрович';
+
+    if (intlNames.uliana) intlNames.uliana.textContent = uFull;
+    if (intlNames.pavel) intlNames.pavel.textContent = pFull;
+
+    intlButtons.forEach(button => {
+      const person = button.dataset.person;
+      const verified = state.intlVerified.includes(person);
+      button.textContent = verified ? 'ПАСПОРТ ПРОВЕРЕН ✓' : 'ПРОВЕРИТЬ ПАСПОРТ ✓';
+      button.disabled = !state.approved || verified;
+
+      const card = button.closest('.intl-card');
+      if (card) card.classList.toggle('is-verified', verified);
+      const badge = document.querySelector('[data-badge="' + person + '"]');
+      if (badge) badge.hidden = !verified;
+    });
+
+    const ready = state.approved && intlButtons.length > 0 &&
+      intlButtons.every(button => state.intlVerified.includes(button.dataset.person));
+
+    if (intlStatus) {
+      if (!state.approved) {
+        intlStatus.textContent = 'Ожидание: сначала согласуйте свидетельство.';
+      } else if (ready) {
+        intlStatus.textContent = 'Оба загранпаспорта проверены. Документы приняты — можно отправляться.';
+      } else {
+        intlStatus.textContent = 'Ожидание: проверьте оба загранпаспорта (' + state.intlVerified.length + ' / ' + intlButtons.length + ').';
+      }
+      intlStatus.classList.toggle('is-ready', ready);
+    }
+
+    if (ready) {
+      if (announce && window.showChapterNext) {
+        window.showChapterNext();
+      } else {
+        const gated = document.querySelector('.chapter-next.is-gated');
+        if (gated) gated.classList.add('is-visible');
+      }
+    }
+  }
+
+  function unlockInternational() {
+    if (!intlSection) return;
+    intlSection.classList.remove('is-locked');
+    updateInternational();
+    setTimeout(() => intlSection.scrollIntoView({ behavior: 'smooth', block: 'center' }), 160);
+  }
+
+  function updateCertResult() {
+    if (!certResult) return;
+    if (state.approved) {
+      certResult.textContent = 'Ульяна — ' + (state.surnames.uliana || '—') + ' · Павел — ' + (state.surnames.pavel || '—') + '. Фамилии зафиксированы в документе.';
+    } else {
+      certResult.textContent = 'Ульяна — ' + (selectedSurname('uliana') || '—') + ' · Павел — ' + (selectedSurname('pavel') || '—') + '. Нажми «Согласовать», чтобы зафиксировать выбор.';
+    }
+  }
+
+  function lockCertificate() {
+    radios.forEach(radio => { radio.disabled = true; });
+    if (approveButton) {
+      approveButton.disabled = true;
+      approveButton.textContent = 'ДОКУМЕНТ СОГЛАСОВАН ✓';
+    }
+    if (certStamp) certStamp.hidden = false;
+    if (certAgreement) certAgreement.hidden = false;
+    if (certificate) certificate.classList.remove('is-locked');
+    if (certBody) certBody.hidden = true;
+    buildFullCertificate();
+    if (intlSection) intlSection.classList.remove('is-locked');
+    updateInternational();
+    updateCertResult();
+  }
+
+  radios.forEach(radio => {
+    const saved = state.surnames[radio.name.replace('surname-', '')];
+    if (saved && radio.value === saved) radio.checked = true;
+    radio.addEventListener('change', () => {
+      if (!state.approved) updateCertResult();
+    });
+  });
+
+  if (approveButton) {
+    approveButton.addEventListener('click', () => {
+      if (!declarationComplete() || state.approved) return;
+      state.surnames = {
+        uliana: selectedSurname('uliana'),
+        pavel: selectedSurname('pavel')
+      };
+      state.approved = true;
+      saveState();
+      lockCertificate();
+      unlockInternational();
+    });
+  }
+
+  intlButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const person = button.dataset.person;
+      if (!state.approved || state.intlVerified.includes(person)) return;
+      state.intlVerified.push(person);
+      saveState();
+      updateInternational(true);
+    });
+  });
+
+  if (state.approved) {
+    lockCertificate();
+  } else {
+    updateCertResult();
+  }
+
+  updateInternational();
+  updateDeclaration();
+});
+
+/* ========================================================================
+   16. ORIGIN DOT — на странице документов только точка России
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const overlay = document.querySelector('.plane-transition--origin[data-origin]');
+  if (!overlay) return;
+
+  const svg = overlay.querySelector('.route-map');
+  if (!svg) return;
+
+  const grid = [];
+  for (let x = 60; x < 600; x += 60) {
+    grid.push('<line class="route-grid" x1="' + x + '" y1="20" x2="' + x + '" y2="240"/>');
+  }
+  for (let y = 40; y < 260; y += 40) {
+    grid.push('<line class="route-grid" x1="30" y1="' + y + '" x2="570" y2="' + y + '"/>');
+  }
+
+  svg.innerHTML =
+    '<path class="route-land" d="M110 80 C150 40 240 30 300 45 C350 30 430 45 520 70 C540 100 500 140 430 160 C400 200 340 230 300 220 C240 230 170 190 140 150 C110 130 95 100 110 80 Z"/>' +
+    grid.join('') +
+    '<circle class="route-node route-node--origin" cx="500" cy="70" r="9"/>' +
+    '<text class="route-label route-label--start" x="500" y="42" text-anchor="middle">РОССИЯ</text>';
+});
+
+/* ========================================================================
+   17. DECEPTICON COMMAND NETWORK — подсветка связей при наведении
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.classList.contains('page-decepticon')) return;
+
+  const network = document.querySelector('.command-network');
+  if (!network) return;
+
+  document.querySelectorAll('#command .card[data-unit]').forEach(card => {
+    const unit = card.dataset.unit;
+    card.addEventListener('mouseenter', () => network.classList.add('is-' + unit));
+    card.addEventListener('mouseleave', () => network.classList.remove('is-' + unit));
+  });
+});
+
+/* ========================================================================
+   18. ATLAS — штампы, блокнот, альбом будущего
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.classList.contains('page-atlas')) return;
+
+  /* штампы переворачиваются */
+  document.querySelectorAll('.stamp-card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+  });
+
+  /* перелистывание блокнотов */
+  function setupNotebook(root) {
+    if (!root) return;
+    const sheets = [...root.querySelectorAll('.notebook-sheet')];
+    const counter = root.querySelector('[data-counter]');
+    const buttons = [...root.querySelectorAll('.notebook-nav')];
+    if (!sheets.length || !counter) return;
+
+    let current = 0;
+
+    function render() {
+      sheets.forEach((sheet, index) => sheet.classList.toggle('is-active', index === current));
+      counter.textContent = (current + 1) + ' / ' + sheets.length;
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.action;
+        if (action === 'flip') {
+          sheets[current].classList.toggle('is-flipped');
+        } else if (action === 'prev') {
+          sheets[current].classList.remove('is-flipped');
+          current = (current - 1 + sheets.length) % sheets.length;
+          render();
+        } else if (action === 'next') {
+          sheets[current].classList.remove('is-flipped');
+          current = (current + 1) % sheets.length;
+          render();
+        }
+      });
+    });
+
+    render();
+  }
+
+  setupNotebook(document.getElementById('travelNotebook'));
+
+  /* перелистывание фотоальбомов — путешествий и семьи */
+  document.querySelectorAll('.photo-album').forEach(album => {
+    const spreads = [...album.querySelectorAll('.album-spread')];
+    const albumCounter = album.querySelector('[data-album-counter]');
+    if (!spreads.length) return;
+
+    let spreadIndex = 0;
+
+    function renderAlbum() {
+      spreads.forEach((spread, index) => spread.classList.toggle('is-active', index === spreadIndex));
+      if (albumCounter) albumCounter.textContent = (spreadIndex + 1) + ' / ' + spreads.length;
+    }
+
+    album.querySelectorAll('[data-album-action]').forEach(button => {
+      button.addEventListener('click', () => {
+        const action = button.dataset.albumAction;
+        if (action === 'prev') spreadIndex = (spreadIndex - 1 + spreads.length) % spreads.length;
+        if (action === 'next') spreadIndex = (spreadIndex + 1) % spreads.length;
+        renderAlbum();
+      });
+    });
+
+    renderAlbum();
+  });
+
+  const girlName = document.getElementById('girlName');
+  const boyName = document.getElementById('boyName');
+  const girlSurname = document.getElementById('girlSurname');
+  const boySurname = document.getElementById('boySurname');
+  const confirmButton = document.getElementById('confirmFamily');
+  const result = document.getElementById('familyResult');
+  const childrenAlbum = document.getElementById('childrenAlbum');
+  const poemSection = document.getElementById('poem');
+  const girlNameSpans = [...document.querySelectorAll('.js-girl-name')];
+  const boyNameSpans = [...document.querySelectorAll('.js-boy-name')];
+
+  if (!girlName || !boyName || !girlSurname || !boySurname || !confirmButton || !result) return;
+
+  /* фамилии родителей подставляем из страницы документов, если они есть */
+  try {
+    const docState = JSON.parse(sessionStorage.getItem('karupoeg_documents') || '{}');
+    const parentSurnames = docState.surnames || {};
+    const girlOptions = ['Махнева', 'Чуракова', 'Махнева-Чуракова'];
+    const boyOptions = ['Чураков', 'Махнев', 'Махнев-Чураков'];
+    if (girlOptions.includes(parentSurnames.uliana)) girlSurname.value = parentSurnames.uliana;
+    if (boyOptions.includes(parentSurnames.pavel)) boySurname.value = parentSurnames.pavel;
+  } catch (e) { }
+
+  const STORAGE_KEY = 'karupoeg_atlas';
+
+  function readState() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveState() {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { }
+  }
+
+  let state = readState();
+
+  function renderResult() {
+    const girl = state.girlName || '—';
+    const boy = state.boyName || '—';
+    const fullGirl = girl + ' ' + (state.girlSurname || 'Махнева') + ' Павловна';
+    const fullBoy = boy + ' ' + (state.boySurname || 'Чураков') + ' Павлович';
+
+    result.innerHTML =
+      '<b>Дочка:</b> ' + fullGirl + '<br>' +
+      '<b>Сын:</b> ' + fullBoy + '<br>' +
+      '<small>Имена и фамилии выбраны. Отчества — Павловна и Павлович, от Паши. Ниже — блокнот их будущих историй.</small>';
+    result.hidden = false;
+
+    girlNameSpans.forEach(span => { span.textContent = girl; });
+    boyNameSpans.forEach(span => { span.textContent = boy; });
+    if (childrenAlbum) childrenAlbum.hidden = false;
+    if (poemSection) poemSection.classList.add('is-visible');
+  }
+
+  function applyState() {
+    girlName.value = state.girlName || '';
+    boyName.value = state.boyName || '';
+    if (state.girlSurname) girlSurname.value = state.girlSurname;
+    if (state.boySurname) boySurname.value = state.boySurname;
+
+    if (state.confirmed) {
+      renderResult();
+      const gated = document.querySelector('.chapter-next.is-gated');
+      if (gated) gated.classList.add('is-visible');
+    }
+  }
+
+  confirmButton.addEventListener('click', () => {
+    const girl = girlName.value.trim();
+    const boy = boyName.value.trim();
+
+    if (!girl || !boy) {
+      alert('Введи имена обоих детей, чтобы подтвердить выбор.');
+      return;
+    }
+
+    state = {
+      girlName: girl,
+      boyName: boy,
+      girlSurname: girlSurname.value,
+      boySurname: boySurname.value,
+      confirmed: true
+    };
+    saveState();
+    renderResult();
+    if (window.showChapterNext) window.showChapterNext();
+  });
+
+  applyState();
+});
+
+/* ========================================================================
+   19. NEXT HINTS — общие микродетали следующих глав
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body;
+
+  const hints = {
+    'page-main': {
+      icon: '❄', color: '#eaff00',
+      text: 'Снег, позывные и знакомый низкий силуэт в ангаре.'
+    },
+    'page-wt': {
+      icon: '✧', color: '#ff9d3d',
+      text: 'Координаты пока вне карты. Варп-ядро слышит тебя.'
+    },
+    'page-voyager': {
+      icon: '◈', color: '#b9a7ff',
+      text: 'В архиве оставили канал без подписи.'
+    },
+    'page-decepticon': {
+      icon: '▤', color: '#ff4d6d',
+      text: 'Билет без печати недействителен. Допуск ждёт.'
+    },
+    'page-documents': {
+      icon: '✈', color: '#245a8c',
+      text: 'Gate 06. Посадка объявлена, места рядом.'
+    },
+    'page-deutschland': {
+      icon: '🍦', color: '#d00000',
+      text: 'Где-то ждут ложку и медленную прогулку.'
+    },
+    'page-italia': {
+      icon: '🧭', color: '#008c45',
+      text: 'Возьми плед — понадобится.'
+    },
+    'page-norway': {
+      icon: '▣', color: '#ba0c2f',
+      text: 'Три штампа ищут общий лист.'
+    },
+    'page-atlas': {
+      icon: '✦✦', color: '#e0a92e',
+      text: 'Орбиты сошлись у самого личного места.'
+    },
+    'page-us': {
+      icon: '●', color: '#c8ff36',
+      text: 'Две точки всё ещё мерцают.'
+    }
+  };
+
+  const key = Object.keys(hints).find(className => body.classList.contains(className));
+  if (!key) return;
+
+  const config = hints[key];
+  const container = document.querySelector('.finale, .chapter-next, .next-teaser, .nk-next');
+
+  if (container && !container.querySelector('.next-hint')) {
+    const hint = document.createElement('div');
+    hint.className = 'next-hint';
+    hint.style.setProperty('--hint-color', config.color);
+
+    const icon = document.createElement('span');
+    icon.className = 'next-hint-icon';
+    icon.textContent = config.icon;
+
+    const text = document.createElement('span');
+    text.className = 'next-hint-text';
+    text.textContent = config.text;
+
+    hint.appendChild(icon);
+    hint.appendChild(text);
+    container.appendChild(hint);
+
+    if (window.getComputedStyle(container).position === 'static') {
+      container.style.position = 'relative';
+    }
+  }
+
+  /* главная: температура, снег и радиопомехи */
+  if (key === 'page-main') {
+    const status = document.querySelector('.status-panel');
+    if (status && !status.querySelector('.next-status')) {
+      status.insertAdjacentHTML('beforeend',
+        '<div class="status-cell next-status"><small>ТЕМПЕРАТУРА</small><strong>↓ СНЕГОПАД</strong></div>');
+    }
+    const planetHint = document.querySelector('.planet-hint');
+    if (planetHint && !planetHint.querySelector('.micro-bars')) {
+      planetHint.insertAdjacentHTML('beforeend', '<span class="micro-bars">▂▄▆▃</span>');
+    }
+  }
+
+  /* War Thunder: звёздная дата в радиоканале */
+  if (key === 'page-wt') {
+    const radio = document.querySelector('.radio.panel');
+    if (radio && !radio.querySelector('.micro-startdate')) {
+      radio.insertAdjacentHTML('beforeend', '<div class="micro-startdate">СТАРДАТА: НЕ УСТАНОВЛЕНА</div>');
+    }
+  }
+
+  /* Voyager: глитч в выводе компьютера */
+  if (key === 'page-voyager') {
+    const response = document.getElementById('computerResponse');
+    if (response && !response.parentElement.querySelector('.micro-glitch')) {
+      const glitch = document.createElement('div');
+      glitch.className = 'micro-glitch';
+      glitch.textContent = '[SIGNAL UNKNOWN]';
+      response.insertAdjacentElement('afterend', glitch);
+    }
+  }
+
+  /* Документы: гейт и багажный ярлык */
+  if (key === 'page-documents') {
+    const ticket = document.querySelector('.doc-ticket');
+    if (ticket && !ticket.querySelector('.micro-gate')) {
+      ticket.insertAdjacentHTML('beforeend', '<div class="micro-gate">GATE 06 · ПОСАДКА ОБЪЯВЛЕНА</div>');
+      ticket.insertAdjacentHTML('beforeend', '<span class="mini-flags" aria-hidden="true"></span>');
+    }
+  }
+
+  /* Финал: мерцание двух точек */
+  if (key === 'page-us') {
+    const finale = document.querySelector('.finale');
+    if (finale && !finale.querySelector('.finale-dots')) {
+      finale.insertAdjacentHTML('beforeend',
+        '<div class="finale-dots"><span>MARS</span><span>TITAN</span></div>');
+    }
+  }
+});
+
+/* ========================================================================
+   20. GATED COUNTRY TRANSITIONS + MUSIC PLAYERS
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body;
+
+  /* Италия — переход после открытия секретной остановки */
+  if (body.classList.contains('page-italia')) {
+    const originalToggleSecret = window.toggleSecret;
+    window.toggleSecret = function () {
+      if (originalToggleSecret) originalToggleSecret();
+      const secret = document.getElementById('secret');
+      const next = document.querySelector('.next-teaser--it');
+      if (secret && secret.classList.contains('show') && next) {
+        next.classList.add('is-visible');
+      }
+    };
+  }
+
+  /* Норвегия — переход после штампа на письме */
+  if (body.classList.contains('page-norway')) {
+    const originalStampHeart = window.stampHeart;
+    window.stampHeart = function () {
+      if (originalStampHeart) originalStampHeart();
+      setTimeout(() => {
+        const stamped = document.querySelector('.heart-stamp.stamped');
+        const next = document.querySelector('.nk-next.is-gated');
+        if (stamped && next) next.classList.add('is-visible');
+      }, 60);
+    };
+  }
+
+  /* Общий плеер с регулировкой громкости */
+  document.querySelectorAll('.music-player').forEach(player => {
+    const audio = player.querySelector('[data-music]');
+    const toggle = player.querySelector('[data-music-toggle]');
+    const slider = player.querySelector('[data-music-volume]');
+    const icon = toggle ? toggle.querySelector('.music-icon') : null;
+
+    if (!audio || !toggle) return;
+
+    audio.volume = slider ? Number(slider.value) / 100 : 0.3;
+
+    if (slider) {
+      slider.addEventListener('input', () => {
+        audio.volume = Number(slider.value) / 100;
+      });
+    }
+
+    toggle.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          toggle.classList.add('playing');
+          if (icon) icon.textContent = '🔊';
+          toggle.setAttribute('aria-label', 'Выключить музыку');
+        } catch (error) {
+          console.warn('Не удалось воспроизвести музыку:', error);
+        }
+      } else {
+        audio.pause();
+        toggle.classList.remove('playing');
+        if (icon) icon.textContent = '🔇';
+        toggle.setAttribute('aria-label', 'Включить музыку');
+      }
+    });
+  });
+});
+
+/* ========================================================================
+   21. OUR SONG — плеер с текстом, который появляется по мере песни
+   ======================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.body.classList.contains('page-us')) return;
+
+  const audio = document.getElementById('ourSong');
+  const playButton = document.getElementById('songPlay');
+  const playIcon = playButton ? playButton.querySelector('.song-icon') : null;
+  const seek = document.getElementById('songSeek');
+  const volume = document.getElementById('songVolume');
+  const timeLabel = document.getElementById('songTime');
+  const lyricsBox = document.getElementById('lyrics');
+  const offsetDown = document.getElementById('songOffsetDown');
+  const offsetUp = document.getElementById('songOffsetUp');
+  const offsetValue = document.getElementById('songOffsetValue');
+  const jumpButton = document.getElementById('songJump');
+
+  if (!audio || !playButton || !lyricsBox) return;
+
+  const rawLyrics = `(Интро)
+Раз, два, три
+Раз, два, три
+Раз, два, три
+И я тебя люблю
+
+Раз, два, три
+Раз, два, три
+Раз, два, три
+И я тебя не отпущу
+
+Раз, два, три
+Раз, два, три
+Раз, два, три
+И я тебя люблю
+
+Раз, два, три
+Раз, два, три
+Раз, два, три
+И я тебя не отпущу
+
+Куплет
+Сидим мы на балконе
+И нет в душе покоя
+Как же разобраться с этим?
+Уйти домой без слова
+
+Но ведь в душе всё одиноко
+Ни капли света в темноте
+Но чтобы её сделать
+Придётся перед этим
+Оставить боль на душе
+
+(Предприпев)
+И пусть в душе всё тяжело
+Но всё равно
+Как бы мы не были в говно
+Мы будем вдвоём
+Как прочное решето
+
+Припев
+Ну как же так
+Почему же так
+Получилось что
+Я тебя люблю
+
+Ну как же так
+Почему же так
+Решилось что
+Мы с тобой вдвоём
+
+Ну как же так
+Почему же так
+Получилось что
+Я тебя люблю
+
+Ну как же так
+Почему же так
+Решилось что
+Я тебя не отпущу
+
+Куплет 2
+Спокойно мы сидим
+И ни о чём не говорим
+Ведь оно нам не нужно
+Хочется лишь думать о лучшем
+
+Оно точно всплывёт
+И никуда не убудет
+и мы лишь вдвоём
+Вместе с тобой будем
+
+Бридж небольшой
+(Ну как же так)
+(Почему же так)
+(Ну как же так)
+(Почему же так)
+(Ну как же так)
+(Почему же так)
+(Ну как же так)
+(Почему же так)
+
+Бридж
+И пусть в душе всё тяжело
+Но всё равно
+Как бы мы не были в говно
+Мы будем вдвоём
+Как прочное решето
+
+Припев
+Ну как же так
+Почему же так
+Получилось что
+Я тебя люблю
+
+Ну как же так
+Почему же так
+Решилось что
+Мы с тобой вдвоём
+
+Ну как же так
+Почему же так
+Получилось что
+Я тебя люблю
+
+Ну как же так
+Почему же так
+Решилось что
+Я тебя не отпущу`;
+
+  const lines = rawLyrics.split('\n').map(line => line.trim()).filter(Boolean);
+  const sectionNames = ['(Интро)', 'Куплет', '(Предприпев)', 'Припев', 'Куплет 2', 'Бридж небольшой', 'Бридж'];
+  const isSection = text => sectionNames.includes(text) || /^\((Ну как же так|Почему же так)\)$/.test(text);
+
+  let cues = [];
+  let activeIndex = -1;
+  let seeking = false;
+
+  // При заходе на страницу всегда стартуем с нулевого общего сдвига:
+  // все необходимые сдвиги уже заданы по разделам в sectionOffsets.
+  let lyricOffset = 0;
+  try {
+    sessionStorage.removeItem('karupoeg_song_offset');
+  } catch (error) { }
+
+  function duration() {
+    return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 190;
+  }
+
+  function formatTime(seconds) {
+    const value = Math.max(0, Math.floor(seconds || 0));
+    const minutes = Math.floor(value / 60);
+    const rest = String(value % 60).padStart(2, '0');
+    return minutes + ':' + rest;
+  }
+
+  function buildCues() {
+    const total = duration();
+
+    // Первые слова песни звучат на 14-й секунде — это подтвердил пользователь.
+    const start = 14;
+    const end = Math.max(start + 10, total - 3);
+    const span = end - start;
+    const baseTotal = 188;
+
+    // Примерные границы разделов: интро, куплет, предприпев, припев,
+    // второй куплет, короткий бридж, бридж и финальный припев.
+    const groups = [
+      { from: 0, to: 26, count: 17 },
+      { from: 26, to: 54, count: 10 },
+      { from: 54, to: 68, count: 6 },
+      { from: 68, to: 96, count: 17 },
+      { from: 96, to: 118, count: 9 },
+      { from: 118, to: 132, count: 9 },
+      { from: 132, to: 146, count: 6 },
+      { from: 146, to: 188, count: 17 }
+    ];
+
+    const planned = groups.reduce((sum, group) => sum + group.count, 0);
+    cues = [];
+    let lineIndex = 0;
+
+    if (planned === lines.length) {
+      groups.forEach((group, groupIndex) => {
+        const groupStart = start + (group.from / baseTotal) * span;
+        const groupEnd = start + (group.to / baseTotal) * span;
+        const groupLines = lines.slice(lineIndex, lineIndex + group.count);
+
+        // «Раз, два, три» в интро держится 2 секунды.
+        // «И я тебя люблю» и «И я тебя не отпущу» — самые важные строки,
+        // поэтому везде получают 3 секунды. Строки куплетов чуть медленнее обычных.
+        const weightOf = text => {
+          if (groupIndex === 0 && text === 'Раз, два, три') return 4;
+          if (text === 'И я тебя люблю' || text === 'И я тебя не отпущу') return 5;
+          if (groupIndex === 1 || groupIndex === 4) return 1.5;
+          return 1;
+        };
+
+        const totalWeight = groupLines.reduce((sum, text) => sum + weightOf(text), 0);
+        const step = (groupEnd - groupStart) / totalWeight;
+        let cursor = groupStart;
+
+        // Начальные сдвиги по разделам: куплет, предприпев, припев,
+        // второй куплет и бриджи звучат раньше метки.
+        const sectionOffsets = [-0.5, -2, -2.5, -4, -6, -1.5, -1.5, -4];
+        const sectionOffset = sectionOffsets[groupIndex] || 0;
+
+        groupLines.forEach(text => {
+          cues.push({ time: cursor, text, offset: sectionOffset });
+          cursor += step * weightOf(text);
+          lineIndex++;
+        });
+      });
+    } else {
+      const step = span / lines.length;
+      lines.forEach((text, index) => cues.push({ time: start + index * step, text, offset: 0 }));
+    }
+  }
+
+  function renderLyrics() {
+    lyricsBox.innerHTML = '';
+    cues.forEach((cue, index) => {
+      const line = document.createElement('div');
+      line.className = 'lyric-line' + (isSection(cue.text) ? ' is-section' : '');
+      line.textContent = cue.text;
+      line.dataset.index = String(index);
+      lyricsBox.appendChild(line);
+    });
+    activeIndex = -1;
+  }
+
+  function highlightLyric() {
+    const position = audio.currentTime + lyricOffset;
+    let nextIndex = -1;
+    for (let i = 0; i < cues.length; i++) {
+      if (position >= cues[i].time + (cues[i].offset || 0)) nextIndex = i;
+      else break;
+    }
+    if (nextIndex === activeIndex) return;
+    activeIndex = nextIndex;
+
+    const items = lyricsBox.querySelectorAll('.lyric-line');
+    items.forEach((item, index) => item.classList.toggle('is-active', index === activeIndex));
+  }
+
+  function updateUI() {
+    const total = duration();
+    highlightLyric();
+    if (timeLabel) timeLabel.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(total);
+    if (seek && !seeking) seek.value = String((audio.currentTime / total) * 100);
+  }
+
+  function applyOffset(value) {
+    lyricOffset = Math.max(-10, Math.min(10, Math.round(value * 10) / 10));
+    try {
+      sessionStorage.setItem('karupoeg_song_offset', String(lyricOffset));
+    } catch (error) { }
+    if (offsetValue) offsetValue.textContent = 'сдвиг ' + (lyricOffset >= 0 ? '+' : '') + lyricOffset.toFixed(1) + 'с';
+    activeIndex = -1;
+    updateUI();
+  }
+
+  if (offsetDown) offsetDown.addEventListener('click', () => applyOffset(lyricOffset - 0.5));
+  if (offsetUp) offsetUp.addEventListener('click', () => applyOffset(lyricOffset + 0.5));
+
+  if (jumpButton) {
+    jumpButton.addEventListener('click', () => {
+      const active = lyricsBox.querySelector('.lyric-line.is-active');
+      if (!active) return;
+      const target = active.offsetTop - lyricsBox.clientHeight / 2 + active.offsetHeight / 2;
+      lyricsBox.scrollTop = Math.max(0, target);
+    });
+  }
+
+  if (offsetValue) {
+    offsetValue.textContent = 'сдвиг ' + (lyricOffset >= 0 ? '+' : '') + lyricOffset.toFixed(1) + 'с';
+  }
+
+  audio.volume = volume ? Number(volume.value) / 100 : 0.6;
+
+  if (volume) {
+    volume.addEventListener('input', () => {
+      audio.volume = Number(volume.value) / 100;
+    });
+  }
+
+  if (seek) {
+    seek.addEventListener('input', () => {
+      seeking = true;
+      audio.currentTime = (Number(seek.value) / 100) * duration();
+    });
+    seek.addEventListener('change', () => { seeking = false; });
+  }
+
+  playButton.addEventListener('click', async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+      } catch (error) {
+        console.warn('Не удалось воспроизвести песню:', error);
+      }
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener('play', () => {
+    playButton.classList.add('is-playing');
+    if (playIcon) playIcon.textContent = '❚❚';
+    playButton.setAttribute('aria-label', 'Выключить песню');
+  });
+  audio.addEventListener('pause', () => {
+    playButton.classList.remove('is-playing');
+    if (playIcon) playIcon.textContent = '♥';
+    playButton.setAttribute('aria-label', 'Включить песню');
+  });
+  audio.addEventListener('ended', () => {
+    playButton.classList.remove('is-playing');
+    if (playIcon) playIcon.textContent = '♥';
+  });
+  audio.addEventListener('loadedmetadata', () => {
+    buildCues();
+    renderLyrics();
+    updateUI();
+  });
+  audio.addEventListener('timeupdate', updateUI);
+
+  buildCues();
+  renderLyrics();
+  updateUI();
+});
