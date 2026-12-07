@@ -8018,3 +8018,68 @@ body.page-us .song-tools .song-jump { border-color: rgba(255, 95, 158, 0.5); col
   .chapter-next { padding: 34px 22px 32px !important; }
 }
 
+/* ==========================================================================
+   PAGE 35: MOBILE ADAPTATION
+   ========================================================================== */
+@media (max-width: 820px) {
+  /* шапки country-страниц */
+  .doc-header,
+  .atlas-header,
+  .nk-header { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
+  .doc-header .brand b,
+  .atlas-header .brand b,
+  .nk-header .brand-name { font-size: 11px; letter-spacing: 0.08em; }
+  .flag-strip { width: 140px; height: 12px; }
+
+  /* Deutsche Bahn — две станции в ряд */
+  body.page-deutschland .maproute {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+  }
+  body.page-deutschland .maproute .stop {
+    min-width: 0;
+    padding: 12px 8px;
+    border-right: 1px solid #817b70 !important;
+  }
+  body.page-deutschland .maproute .arrow { display: none; }
+
+  /* Italia — тоже две остановки в ряд */
+  body.page-italia .route {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+  }
+  body.page-italia .route .station {
+    min-width: 0;
+    padding: 12px 8px;
+    transform: none !important;
+  }
+  body.page-italia .route .arrow { display: none; }
+
+  /* мороженое не выходит за карточку */
+  .gelato-stage { overflow: hidden; border-radius: 12px; }
+  #gelatoCanvas { max-width: 100%; max-height: 300px; height: auto; }
+
+  /* общие слои */
+  .doc-layer,
+  .atlas-layer,
+  .next-teaser,
+  .chapter-next,
+  .poem-card { padding-left: 20px !important; padding-right: 20px !important; }
+
+  .chapter-next > a,
+  .next-teaser > a,
+  .next-teaser > .btn { max-width: 100%; }
+
+  .music-player { display: flex !important; flex-wrap: wrap; }
+  .song-player { grid-template-columns: auto 1fr !important; }
+  .song-player input[type="range"] { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+  body.page-deutschland .maproute,
+  body.page-italia .route { grid-template-columns: 1fr 1fr; }
+  .chapter-badge { font-size: 0.56rem; padding: 6px 10px; }
+}
+
