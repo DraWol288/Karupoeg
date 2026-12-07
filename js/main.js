@@ -1545,24 +1545,31 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.lineWidth = 8;
         ctx.stroke();
 
-        // шарики
+        // шарики — раскладываем компактно, чтобы не вылезать за край холста
+        const scoopPositions = [
+          [150, 112], [119, 84], [181, 84], [150, 58],
+          [110, 58], [190, 58], [133, 34], [167, 34],
+          [102, 34], [198, 34], [150, 34], [120, 34]
+        ];
+
         scoops.forEach((flavor, i) => {
           const emoji = flavor.split(' ')[0];
-          const x = 150 + (i % 2 === 0 ? -16 : 16);
-          const y = 100 - i * 48;
+          const position = scoopPositions[i % scoopPositions.length];
+          const x = position[0];
+          const y = position[1];
 
           ctx.beginPath();
-          ctx.arc(x, y, 36, 0, Math.PI * 2);
+          ctx.arc(x, y, 28, 0, Math.PI * 2);
           ctx.fillStyle = colors[emoji] || '#f2e6c8';
           ctx.fill();
           ctx.strokeStyle = 'rgba(90, 60, 30, 0.35)';
           ctx.lineWidth = 2;
           ctx.stroke();
 
-          ctx.font = '26px Arial, "Segoe UI Emoji", sans-serif';
+          ctx.font = '22px Arial, "Segoe UI Emoji", sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(emoji, x, y + 2);
+          ctx.fillText(emoji, x, y + 1);
         });
       }
 
