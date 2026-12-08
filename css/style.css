@@ -5715,13 +5715,13 @@ body.page-norway .nk-stop-stamp { position: static; display: block; margin-top: 
    Свои курсоры на страницах стран
    ========================================================================== */
 body.page-deutschland,
-body.page-deutschland * { cursor: url('../images/cursor-beer.svg') 14 4, auto !important; }
+body.page-deutschland * { cursor: url('../images/cursor-beer.png') 14 4, url('../images/cursor-beer.svg') 14 4, auto !important; }
 
 body.page-italia,
-body.page-italia * { cursor: url('../images/cursor-pizza.svg') 6 4, auto !important; }
+body.page-italia * { cursor: url('../images/cursor-pizza.png') 6 4, url('../images/cursor-pizza.svg') 6 4, auto !important; }
 
 body.page-norway,
-body.page-norway * { cursor: url('../images/cursor-skis.svg') 16 16, auto !important; }
+body.page-norway * { cursor: url('../images/cursor-skis.png') 16 16, url('../images/cursor-skis.svg') 16 16, auto !important; }
 
 @media (max-width: 800px) {
   body.page-deutschland .city-grid,
@@ -7633,7 +7633,7 @@ body.page-documents,
 body.page-documents *,
 body.page-atlas,
 body.page-atlas * {
-  cursor: url('../images/cursor-pen.svg') 6 26, auto !important;
+  cursor: url('../images/cursor-pen.png') 6 26, url('../images/cursor-pen.svg') 6 26, auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
